@@ -1,0 +1,68 @@
+{
+  "buildings": [
+    {
+      "id": "b1",
+      "name": "Main Academic Building",
+      "types": [
+        {
+          "type": "Classroom",
+          "rooms": ["Room-101", "Room-102", "Room-201", "Room-202", "Room-301"]
+        },
+        {
+          "type": "Laboratory",
+          "rooms": ["Lab-1104", "Lab-1019A", "Lab-1016", "Lab-302"]
+        },
+        {
+          "type": "Seminar Hall",
+          "rooms": ["Seminar-Hall-1", "Seminar-Hall-2"]
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "name": "Instrumentation Engineering Building",
+      "types": [
+        {
+          "type": "Laboratory",
+          "rooms": ["Lab-A", "Lab-B", "Lab-C", "Project-Lab"]
+        },
+        {
+          "type": "Faculty Office",
+          "rooms": ["HOD-Cabin", "Staff-Room-1", "Staff-Room-2"]
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "name": "Library & Administration Block",
+      "types": [
+        {
+          "type": "Library",
+          "rooms": ["Central-Library", "Reading-Hall-1", "Digital-Library"]
+        },
+        {
+          "type": "Administrative Office",
+          "rooms": ["Accounts-Office", "Admission-Office", "Dean-Office"]
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "name": "Amenities & Student Center",
+      "types": [
+        {
+          "type": "Cafeteria",
+          "rooms": ["Main-Cafeteria", "Coffee-Store", "Juice-Center", "Breakfast-Center"]
+        },
+        {
+          "type": "Auditorium",
+          "rooms": ["Main-Auditorium", "Mini-Auditorium"]
+        },
+        {
+          "type": "Medical",
+          "rooms": ["Health-Center"]
+        }
+      ]
+    }
+  ]
+}
