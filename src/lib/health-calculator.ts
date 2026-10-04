@@ -142,6 +142,14 @@ export function calculateRoomHealth(complaints: any[]): number {
 }
 
 /**
+ * Canonical Health Score formula across buildings and rooms:
+ * Health Score = clamp(100 - (8 * active) - (2 * resolved), 0, 100)
+ */
+export function calculateHealthScore(complaints: any[]): number {
+  return calculateRoomHealth(complaints);
+}
+
+/**
  * Canonical Building Health Score:
  * Building score = average of all rooms in the building
  */

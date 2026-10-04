@@ -39,18 +39,31 @@ export function getComplaintBeforeImageUrl(complaint: any): string | null {
 
 /**
  * Resolves the After / Repair Photo URL deterministically across canonical and legacy aliases.
+ * Order of precedence:
+ * 1. afterPhotoUrl (canonical)
+ * 2. after_photo_url
+ * 3. afterImageUrl
+ * 4. after_image_url
+ * Returns null if none exists, empty, or invalid.
  */
 export function getComplaintAfterImageUrl(complaint: any): string | null {
   if (!complaint) return null;
-  const url = 
-    complaint.after_photo_url || 
-    complaint.after_image_url || 
-    complaint.afterImageUrl || 
-    complaint.afterPhotoUrl;
-  
-  if (typeof url === 'string' && url.trim().length > 0) {
-    return url.trim();
+  const candidates = [
+    complaint.afterPhotoUrl,
+    complaint.after_photo_url,
+    complaint.afterImageUrl,
+    complaint.after_image_url
+  ];
+
+  for (const candidate of candidates) {
+    if (typeof candidate === 'string') {
+      const trimmed = candidate.trim();
+      if (trimmed.length > 0 && trimmed !== 'null' && trimmed !== 'undefined') {
+        return trimmed;
+      }
+    }
   }
+
   return null;
 }
 

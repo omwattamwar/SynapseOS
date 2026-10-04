@@ -9,6 +9,7 @@ import RoomDetailModal from "./RoomDetailModal";
 import { 
   calculateRoomHealth, 
   calculateBuildingHealth, 
+  calculateHealthScore,
   matchComplaintToRoom, 
   matchComplaintToBuilding, 
   isActiveComplaint 
@@ -103,7 +104,7 @@ export default function CampusOverviewClient({ uid }: CampusOverviewClientProps)
       
       const bComplaints = complaints.filter(c => matchComplaintToBuilding(c, b));
       const active_issue_count = bComplaints.filter(c => isActiveComplaint(c.status)).length;
-      const calculated_health = calculateBuildingHealth(bRooms);
+      const calculated_health = calculateHealthScore(bComplaints);
 
       return {
         ...b,

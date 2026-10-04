@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { db } from "@/lib/firebase";
+import { db, storage, auth } from "@/lib/firebase";
+import { ref as storageRef, uploadBytesResumable, getDownloadURL } from "firebase/storage";
 import { 
   collection, 
   query, 
@@ -49,6 +50,9 @@ export default function MaintenanceJobDetail({ params }: { params: { id: string 
   // Form states for Resolution
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
+  const [uploadedAfterUrl, setUploadedAfterUrl] = useState<string | null>(null);
+  const [uploadProgress, setUploadProgress] = useState<number>(0);
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState<boolean>(false);
   const [notes, setNotes] = useState("");
   const [updating, setUpdating] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
@@ -182,24 +186,82 @@ export default function MaintenanceJobDetail({ params }: { params: { id: string 
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
-    if (f) {
-      setFile(f);
-      const reader = new FileReader();
-      reader.onloadend = () => setPreview(reader.result as string);
-      reader.readAsDataURL(f);
+    if (!f) return;
+    if (f.size > 10 * 1024 * 1024) {
+      setToast({ message: "File must be less than 10MB.", type: "error" });
+      return;
+    }
+
+    setFile(f);
+    const reader = new FileReader();
+    reader.onloadend = () => setPreview(reader.result as string);
+    reader.readAsDataURL(f);
+
+    // Direct client upload to Firebase Storage with progress tracking
+    setIsUploadingPhoto(true);
+    setUploadProgress(0);
+    const ext = f.name?.split(".").pop() || "jpg";
+    const filePath = `complaints/${params.id}/after_${Date.now()}_${Math.random().toString(36).substring(7)}.${ext}`;
+
+    try {
+      const sRef = storageRef(storage, filePath);
+      const uploadTask = uploadBytesResumable(sRef, f, { contentType: f.type || "image/jpeg" });
+
+      uploadTask.on(
+        "state_changed",
+        (snapshot) => {
+          if (snapshot.totalBytes > 0) {
+            const progress = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+            setUploadProgress(progress);
+          }
+        },
+        (uploadErr) => {
+          console.warn("Client storage upload failed, server action will handle upload:", uploadErr);
+          setIsUploadingPhoto(false);
+          setToast({ message: "Browser upload failed. The photo will be uploaded directly through the server action.", type: "error" });
+        },
+        async () => {
+          try {
+            const downloadUrl = await getDownloadURL(uploadTask.snapshot.ref);
+            if (downloadUrl && downloadUrl.startsWith("http")) {
+              setUploadedAfterUrl(downloadUrl);
+              setIsUploadingPhoto(false);
+              setToast({ message: "Repair photo uploaded to storage. Ready to complete job.", type: "success" });
+            } else {
+              throw new Error("Invalid download URL");
+            }
+          } catch (urlErr) {
+            console.warn("Could not retrieve download URL:", urlErr);
+            setIsUploadingPhoto(false);
+            setToast({ message: "Unable to verify uploaded photo URL. Please try again.", type: "error" });
+          }
+        }
+      );
+    } catch (initErr) {
+      console.warn("Storage upload init failed:", initErr);
+      setIsUploadingPhoto(false);
     }
   };
 
   const handleResolve = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!file) return setToast({ message: "After repair photo is mandatory.", type: "error" });
+    if (isUploadingPhoto) {
+      return setToast({ message: "Please wait for the repair photo upload to finish.", type: "error" });
+    }
+    if (!notes.trim()) {
+      return setToast({ message: "Please provide repair notes detailing the completed work.", type: "error" });
+    }
+    if (!file && !uploadedAfterUrl) {
+      return setToast({ message: "Please upload and successfully save an After Repair Photo before completing this job.", type: "error" });
+    }
     setUpdating(true);
     setToast(null);
 
     try {
       const formData = new FormData();
-      formData.append("file", file);
-      formData.append("notes", notes);
+      if (file) formData.append("file", file);
+      if (uploadedAfterUrl) formData.append("afterPhotoUrl", uploadedAfterUrl);
+      formData.append("notes", notes.trim());
       formData.append("beforePhotoUrl", getComplaintBeforeImageUrl(c) || "");
       formData.append("roomId", c.room_id || "");
       formData.append("category", c.category || "General Maintenance");
@@ -212,9 +274,14 @@ export default function MaintenanceJobDetail({ params }: { params: { id: string 
         setToast({ message: `Job resolved. Submitted for Admin verification.`, type: "success" });
         setFile(null);
         setPreview(null);
+        setUploadedAfterUrl(null);
+        setUploadProgress(0);
+        setNotes("");
+      } else {
+        setToast({ message: (res as any)?.error || "Failed to submit resolution.", type: "error" });
       }
     } catch (err: any) {
-      setToast({ message: err.message, type: "error" });
+      setToast({ message: err?.message || "Failed to resolve job.", type: "error" });
     }
     setUpdating(false);
   };
@@ -435,30 +502,82 @@ export default function MaintenanceJobDetail({ params }: { params: { id: string 
                               ref={fileInputRef} 
                               type="file" 
                               className="sr-only" 
-                              accept="image/png, image/jpeg" 
+                              accept="image/png, image/jpeg, image/webp" 
                               onChange={handleFile} 
                             />
                           </div>
-                          <p className="text-[11px] text-slate-400 mt-1">PNG, JPG up to 10MB</p>
+                          <p className="text-[11px] text-slate-400 mt-1">PNG, JPG, WEBP up to 10MB</p>
                         </div>
                       </div>
                     ) : (
-                      <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 inline-block bg-slate-100 dark:bg-slate-950">
-                        <img src={preview} alt="After Preview" className="max-h-64 object-contain rounded-xl" />
-                        <button 
-                          type="button" 
-                          onClick={() => { setPreview(null); setFile(null); }} 
-                          className="absolute top-2 right-2 p-1.5 bg-black/60 hover:bg-black/80 rounded-full text-white"
-                        >
-                          ✕
-                        </button>
+                      <div className="space-y-3">
+                        <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 inline-block bg-slate-100 dark:bg-slate-950">
+                          <img src={preview} alt="After Preview" className="max-h-64 object-contain rounded-xl" />
+                          <button 
+                            type="button" 
+                            onClick={() => { 
+                              setPreview(null); 
+                              setFile(null); 
+                              setUploadedAfterUrl(null); 
+                              setUploadProgress(0); 
+                              if (fileInputRef.current) fileInputRef.current.value = "";
+                            }} 
+                            className="absolute top-2 right-2 p-1.5 bg-black/60 hover:bg-black/80 rounded-full text-white text-xs font-bold transition-colors"
+                            title="Remove photo"
+                          >
+                            ✕
+                          </button>
+                        </div>
+
+                        {/* Upload progress state */}
+                        {isUploadingPhoto && (
+                          <div className="space-y-1.5 max-w-sm">
+                            <div className="flex justify-between text-xs text-slate-600 dark:text-slate-400 font-medium">
+                              <span className="flex items-center gap-1.5">
+                                <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-600" />
+                                Uploading evidence to cloud...
+                              </span>
+                              <span className="font-bold text-indigo-600">{uploadProgress}%</span>
+                            </div>
+                            <div className="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                              <div 
+                                className="bg-indigo-600 h-full transition-all duration-200 rounded-full" 
+                                style={{ width: `${uploadProgress}%` }}
+                              ></div>
+                            </div>
+                          </div>
+                        )}
+
+                        {uploadedAfterUrl && (
+                          <div className="flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/30 p-2.5 rounded-xl border border-emerald-200 dark:border-emerald-900/40 w-fit">
+                            <CheckCircle className="h-4 w-4 shrink-0 text-emerald-600" />
+                            <span>Photo uploaded to storage &amp; verified</span>
+                          </div>
+                        )}
+
+                        <div>
+                          <button
+                            type="button"
+                            onClick={() => fileInputRef.current?.click()}
+                            className="text-xs font-bold text-indigo-600 hover:text-indigo-500 underline inline-flex items-center gap-1"
+                          >
+                            Replace with different photo
+                          </button>
+                          <input 
+                            ref={fileInputRef} 
+                            type="file" 
+                            className="sr-only" 
+                            accept="image/png, image/jpeg, image/webp" 
+                            onChange={handleFile} 
+                          />
+                        </div>
                       </div>
                     )}
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                      Repair Notes & Work Performed
+                      Repair Notes &amp; Work Performed
                     </label>
                     <textarea
                       rows={3}
@@ -471,13 +590,18 @@ export default function MaintenanceJobDetail({ params }: { params: { id: string 
 
                   <button
                     type="submit"
-                    disabled={updating || !file}
+                    disabled={updating || isUploadingPhoto || (!file && !uploadedAfterUrl)}
                     className="w-full inline-flex justify-center items-center rounded-xl bg-emerald-600 hover:bg-emerald-700 px-8 py-3 text-sm font-bold text-white shadow-md shadow-emerald-600/20 disabled:opacity-50 disabled:bg-slate-400 transition-colors"
                   >
                     {updating ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin mr-2" />
                         <span>Uploading Evidence & Resolving...</span>
+                      </>
+                    ) : isUploadingPhoto ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                        <span>Uploading Evidence ({uploadProgress}%)...</span>
                       </>
                     ) : (
                       <>
@@ -608,21 +732,29 @@ export default function MaintenanceJobDetail({ params }: { params: { id: string 
                 After Photo (Repair Evidence)
               </h3>
               {afterPhoto ? (
-                <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
+                <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 relative min-h-[12rem]">
                   <img 
                     src={afterPhoto} 
                     alt="After repair evidence" 
                     className="w-full h-48 object-cover" 
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
-                      e.currentTarget.parentElement?.classList.add("flex", "items-center", "justify-center", "text-xs", "text-slate-400", "p-8");
-                      e.currentTarget.parentElement!.innerHTML = "Repair photo unavailable";
+                      const errEl = e.currentTarget.nextElementSibling;
+                      if (errEl) {
+                        errEl.classList.remove("hidden");
+                        errEl.classList.add("flex");
+                      }
                     }}
                   />
+                  <div className="hidden absolute inset-0 bg-red-50/90 dark:bg-red-950/40 p-4 flex-col items-center justify-center text-center">
+                    <AlertTriangle className="h-6 w-6 text-red-500 mb-1" />
+                    <span className="text-xs font-bold text-red-700 dark:text-red-400">Repair evidence could not be loaded.</span>
+                    <span className="text-[11px] text-red-600/80 mt-0.5">The image URL could not be resolved.</span>
+                  </div>
                 </div>
               ) : (
                 <div className="w-full h-48 bg-slate-50 dark:bg-slate-950 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 flex items-center justify-center text-xs text-slate-400 text-center p-4">
-                  <span>After photo required upon job completion</span>
+                  <span>After repair photo not available</span>
                 </div>
               )}
             </div>

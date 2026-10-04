@@ -3,7 +3,7 @@
 import { db } from "@/lib/firebase";
 import { doc, getDoc, updateDoc, collection, addDoc } from "firebase/firestore";
 import { cookies } from "next/headers";
-import { sendNotification } from "@/lib/complaint-utils";
+import { sendNotification, getComplaintAfterImageUrl } from "@/lib/complaint-utils";
 
 function getAdminSession() {
   const sessionCookie = cookies().get("synapseos-session")?.value;
@@ -230,6 +230,24 @@ export async function verifyRepairAction(complaintId: string) {
     }
 
     const complaintData = complaintSnap.data();
+
+    // Guard: Must have valid After Repair Photo evidence
+    const afterPhotoUrl = getComplaintAfterImageUrl(complaintData);
+    if (!afterPhotoUrl || !afterPhotoUrl.startsWith("http")) {
+      return {
+        success: false,
+        error: "Repair verification requires valid After Repair Photo evidence. No valid photo was found."
+      };
+    }
+
+    // Guard: Only resolved complaints awaiting verification can be verified
+    if (complaintData.status !== "resolved_pending_verification" && complaintData.status !== "resolved") {
+      return {
+        success: false,
+        error: `Cannot verify repair: Complaint status is '${complaintData.status}'. Only resolved complaints can be verified.`
+      };
+    }
+
     const nowIso = new Date().toISOString();
     const adminUid = session.uid || "admin";
     const adminName = session.full_name || "Administrator";

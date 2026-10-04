@@ -116,7 +116,9 @@ export default function MaintenanceDashboard({ uid, initialName = "Technician" }
     return timestamp ? timestamp.startsWith(today) : false;
   }).length;
 
-  const inProgress = complaints.filter((c) => c.status === "in_progress" || c.status === "need_more_time").length;
+  const inProgress = complaints.filter((c) => c.status === "in_progress").length;
+  const needMoreTime = complaints.filter((c) => c.status === "need_more_time").length;
+  const pendingVerification = complaints.filter((c) => c.status === "resolved_pending_verification").length;
 
   const completedToday = complaints.filter((c) => {
     const isCompleted = ["resolved", "verified"].includes(c.status);
@@ -125,7 +127,7 @@ export default function MaintenanceDashboard({ uid, initialName = "Technician" }
   }).length;
 
   const overdueCount = complaints.filter((c) => {
-    if (["resolved", "verified"].includes(c.status)) return false;
+    if (["resolved", "verified", "resolved_pending_verification"].includes(c.status)) return false;
     if (!c.sla_deadline) return false;
     return new Date(c.sla_deadline).getTime() < nowTime;
   }).length;
@@ -190,11 +192,14 @@ export default function MaintenanceDashboard({ uid, initialName = "Technician" }
       )}
 
       {/* Stats KPI Grid */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {/* Assigned Today */}
-        <div className="relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+        <Link 
+          href="/staff/jobs?filter=all"
+          className="group relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md transition-all cursor-pointer block"
+        >
           <dt>
-            <div className="absolute rounded-xl p-3 bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400">
+            <div className="absolute rounded-xl p-3 bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 group-hover:scale-105 transition-transform">
               <HardHat className="h-6 w-6" />
             </div>
             <p className="ml-16 truncate text-sm font-semibold text-slate-500 dark:text-slate-400">
@@ -204,12 +209,15 @@ export default function MaintenanceDashboard({ uid, initialName = "Technician" }
           <dd className="ml-16 flex items-baseline mt-1">
             <p className="text-3xl font-black text-slate-900 dark:text-white">{assignedToday}</p>
           </dd>
-        </div>
+        </Link>
 
         {/* In Progress */}
-        <div className="relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+        <Link 
+          href="/staff/jobs?filter=progress"
+          className="group relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500 hover:shadow-md transition-all cursor-pointer block"
+        >
           <dt>
-            <div className="absolute rounded-xl p-3 bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400">
+            <div className="absolute rounded-xl p-3 bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 group-hover:scale-105 transition-transform">
               <Activity className="h-6 w-6" />
             </div>
             <p className="ml-16 truncate text-sm font-semibold text-slate-500 dark:text-slate-400">
@@ -218,13 +226,39 @@ export default function MaintenanceDashboard({ uid, initialName = "Technician" }
           </dt>
           <dd className="ml-16 flex items-baseline mt-1">
             <p className="text-3xl font-black text-slate-900 dark:text-white">{inProgress}</p>
+            {needMoreTime > 0 && (
+              <span className="ml-2 text-xs font-bold text-orange-600 dark:text-orange-400">
+                (+{needMoreTime} paused)
+              </span>
+            )}
           </dd>
-        </div>
+        </Link>
+
+        {/* Pending Verification */}
+        <Link 
+          href="/staff/jobs?filter=pending_verification"
+          className="group relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-purple-400 dark:hover:border-purple-500 hover:shadow-md transition-all cursor-pointer block"
+        >
+          <dt>
+            <div className="absolute rounded-xl p-3 bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 group-hover:scale-105 transition-transform">
+              <Clock className="h-6 w-6" />
+            </div>
+            <p className="ml-16 truncate text-sm font-semibold text-slate-500 dark:text-slate-400">
+              Awaiting Verif.
+            </p>
+          </dt>
+          <dd className="ml-16 flex items-baseline mt-1">
+            <p className="text-3xl font-black text-slate-900 dark:text-white">{pendingVerification}</p>
+          </dd>
+        </Link>
 
         {/* Completed Today */}
-        <div className="relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+        <Link 
+          href="/staff/jobs?filter=completed"
+          className="group relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500 hover:shadow-md transition-all cursor-pointer block"
+        >
           <dt>
-            <div className="absolute rounded-xl p-3 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400">
+            <div className="absolute rounded-xl p-3 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform">
               <CheckCircle className="h-6 w-6" />
             </div>
             <p className="ml-16 truncate text-sm font-semibold text-slate-500 dark:text-slate-400">
@@ -234,14 +268,17 @@ export default function MaintenanceDashboard({ uid, initialName = "Technician" }
           <dd className="ml-16 flex items-baseline mt-1">
             <p className="text-3xl font-black text-slate-900 dark:text-white">{completedToday}</p>
           </dd>
-        </div>
+        </Link>
 
         {/* Overdue */}
-        <div className={`relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-sm border ${
-          overdueCount > 0 ? "border-red-300 dark:border-red-900/50 bg-red-50/20" : "border-slate-200 dark:border-slate-800"
-        }`}>
+        <Link 
+          href="/staff/jobs?filter=overdue"
+          className={`group relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-sm border hover:shadow-md transition-all cursor-pointer block ${
+            overdueCount > 0 ? "border-red-300 dark:border-red-900/50 bg-red-50/20 hover:border-red-500" : "border-slate-200 dark:border-slate-800 hover:border-slate-400"
+          }`}
+        >
           <dt>
-            <div className={`absolute rounded-xl p-3 ${
+            <div className={`absolute rounded-xl p-3 group-hover:scale-105 transition-transform ${
               overdueCount > 0 ? "bg-red-100 dark:bg-red-900/50 text-red-600 dark:text-red-400" : "bg-slate-100 dark:bg-slate-800 text-slate-400"
             }`}>
               <AlertCircle className="h-6 w-6" />
@@ -255,7 +292,7 @@ export default function MaintenanceDashboard({ uid, initialName = "Technician" }
               {overdueCount}
             </p>
           </dd>
-        </div>
+        </Link>
       </div>
 
       {/* Main Grid: Priority Queue & Recent Completions */}

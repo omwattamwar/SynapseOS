@@ -90,9 +90,23 @@ export default function DigitalTwinTabs({ buildings, floors, rooms, complaints, 
                     </div>
                     <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2">
                       <div 
-                        className={`h-2 rounded-full ${selectedBuilding.healthScore > 85 ? 'bg-green-500' : selectedBuilding.healthScore > 60 ? 'bg-yellow-500' : 'bg-red-500'}`}
+                        className={`h-2 rounded-full ${selectedBuilding.healthScore >= 80 ? 'bg-emerald-500' : selectedBuilding.healthScore >= 50 ? 'bg-amber-500' : 'bg-rose-500'}`}
                         style={{ width: `${selectedBuilding.healthScore || 0}%` }}
                       ></div>
+                    </div>
+                    <div className="flex justify-between items-center mt-2 text-xs">
+                      <span className={`px-2 py-0.5 rounded font-bold uppercase ${
+                        selectedBuilding.healthScore >= 80 
+                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' 
+                          : selectedBuilding.healthScore >= 50 
+                            ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' 
+                            : 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300'
+                      }`}>
+                        {selectedBuilding.healthScore >= 80 ? 'Healthy' : selectedBuilding.healthScore >= 50 ? 'Attention' : 'Critical'}
+                      </span>
+                      <span className="text-slate-500 dark:text-slate-400 font-medium">
+                        {selectedBuilding.active_issue_count ?? 0} active issues
+                      </span>
                     </div>
                   </div>
 

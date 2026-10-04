@@ -1,7 +1,7 @@
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
-import { getStorage } from "firebase/storage";
+import { getStorage, connectStorageEmulator } from "firebase/storage";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -16,5 +16,20 @@ const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 const auth = getAuth(app);
 const db = getFirestore(app);
 const storage = getStorage(app);
+
+const useStorageEmulator = process.env.NEXT_PUBLIC_USE_FIREBASE_STORAGE_EMULATOR === "true";
+
+if (useStorageEmulator) {
+  try {
+    if (!(storage as any)._isUsingEmulator) {
+      const emulatorHost = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_EMULATOR_HOST || "127.0.0.1";
+      const emulatorPort = parseInt(process.env.NEXT_PUBLIC_FIREBASE_STORAGE_EMULATOR_PORT || "9199", 10);
+      connectStorageEmulator(storage, emulatorHost, emulatorPort);
+      (storage as any)._isUsingEmulator = true;
+    }
+  } catch (e) {
+    // Ignore if already connected
+  }
+}
 
 export { app, auth, db, storage };

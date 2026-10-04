@@ -1,8 +1,8 @@
 "use server";
 
-import { db, app } from "@/lib/firebase";
+import { db, storage } from "@/lib/firebase";
 import { doc, getDoc, updateDoc, addDoc, collection } from "firebase/firestore";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { cookies } from "next/headers";
 import { GoogleGenAI } from "@google/genai";
 import { awardPoints } from "@/lib/reward-engine";
@@ -121,14 +121,16 @@ export async function resumeWork(complaintId: string) {
 export async function resolveJob(complaintId: string, formData: FormData) {
   const user = getTechnicianUser();
 
-  const file = formData.get("file") as File;
-  const notes = (formData.get("notes") as string) || "";
+  const file = formData.get("file") as File | null;
+  const notes = ((formData.get("notes") as string) || "").trim();
   const beforePhotoUrl = formData.get("beforePhotoUrl") as string;
   const roomId = formData.get("roomId") as string;
   const category = formData.get("category") as string;
   const severityScore = parseInt((formData.get("severityScore") as string) || "5", 10);
 
-  if (!file || file.size === 0) throw new Error("After repair photo is mandatory.");
+  if (!notes) {
+    throw new Error("Repair notes detailing the completed work are required.");
+  }
 
   // Verify ownership
   const complaintRef = doc(db, "complaints", complaintId);
@@ -139,41 +141,30 @@ export async function resolveJob(complaintId: string, formData: FormData) {
     throw new Error("Not authorized. You can only update jobs assigned to your account.");
   }
 
-  // 1. Upload After Photo
-  const arrayBuffer = await file.arrayBuffer();
+  // 1. Process After Photo: strictly require valid HTTP storage URL
   let afterPhotoUrl: string | null = (formData.get("afterPhotoUrl") as string | null) || null;
-  const fileExt = file.name ? file.name.split(".").pop() || "jpg" : "jpg";
-
-  if (!afterPhotoUrl) {
-    try {
-      const fileName = `complaints/${complaintId}/after_${Date.now()}.${fileExt}`;
-      const storage = getStorage(app);
-      const storageRef = ref(storage, fileName);
-      const buffer = new Uint8Array(arrayBuffer);
-
-      await uploadBytes(storageRef, buffer, { contentType: file.type });
-      afterPhotoUrl = await getDownloadURL(storageRef);
-    } catch (uploadError: any) {
-      console.warn("After photo upload to Firebase Storage failed; saving to local uploads:", uploadError.message);
-      try {
-        const fs = await import("fs");
-        const path = await import("path");
-        const uploadsDir = path.join(process.cwd(), "public", "uploads", "complaints");
-        if (!fs.existsSync(uploadsDir)) {
-          fs.mkdirSync(uploadsDir, { recursive: true });
-        }
-        const filePath = path.join(uploadsDir, `after_${complaintId}_${Date.now()}.${fileExt}`);
-        fs.writeFileSync(filePath, Buffer.from(arrayBuffer));
-        afterPhotoUrl = `/uploads/complaints/after_${complaintId}_${Date.now()}.${fileExt}`;
-      } catch (localErr: any) {
-        console.error("Local after-photo write failed, using base64 fallback:", localErr);
-        afterPhotoUrl = `data:${file.type};base64,${Buffer.from(arrayBuffer).toString("base64")}`;
-      }
-    }
+  if (afterPhotoUrl && !afterPhotoUrl.startsWith("http")) {
+    afterPhotoUrl = null;
   }
 
+  let arrayBuffer: ArrayBuffer | null = null;
   if (!afterPhotoUrl) {
-    throw new Error("Failed to process repair photo evidence. Please try again.");
+    if (!file || file.size === 0) {
+      throw new Error("After repair photo is mandatory.");
+    }
+
+    const fileExt = file.name ? file.name.split(".").pop() || "jpg" : "jpg";
+    const fileName = `complaints/${complaintId}/after_${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
+    const storageRef = ref(storage, fileName);
+    arrayBuffer = await file.arrayBuffer();
+    const buffer = new Uint8Array(arrayBuffer);
+
+    await uploadBytes(storageRef, buffer, { contentType: file.type || "image/jpeg" });
+    afterPhotoUrl = await getDownloadURL(storageRef);
+  }
+
+  if (!afterPhotoUrl || !afterPhotoUrl.startsWith("http")) {
+    throw new Error("Failed to process repair photo evidence. Valid storage URL is required.");
   }
 
   // 2. Optional Gemini Vision Verification Pipeline
@@ -181,8 +172,9 @@ export async function resolveJob(complaintId: string, formData: FormData) {
   let verificationStatus = "pending_verification";
   let reasoningText = "Submitted by technician; awaiting administrator verification.";
 
-  if (process.env.GEMINI_API_KEY) {
+  if (process.env.GEMINI_API_KEY && file) {
     try {
+      if (!arrayBuffer) arrayBuffer = await file.arrayBuffer();
       const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
       const prompt = `Compare these two images of a campus infrastructure issue. The first is before repair, the second is after repair. 
 Return JSON strictly in this format: { "resolution_confidence": number (0-100), "verdict": "verified" | "flagged_for_review", "reasoning_text": "string" }.`;
@@ -237,6 +229,13 @@ Return JSON strictly in this format: { "resolution_confidence": number (0-100), 
     resolvedAt: nowIso,
     updated_at: nowIso
   });
+
+  // Read-back verification to guarantee persistent storage in Firestore
+  const verifySnap = await getDoc(complaintRef);
+  const verifyData = verifySnap.data();
+  if (!verifyData?.afterPhotoUrl || !verifyData.afterPhotoUrl.startsWith("http")) {
+    throw new Error("Database verification failed: After repair photo URL could not be confirmed in Firestore.");
+  }
 
   // Notify Admin for Verification
   try {

@@ -49,6 +49,14 @@ Answer in clear, professional English. Use bullet points if helpful. Do NOT use 
   } catch (error: any) {
     console.error('GEMINI FULL ERROR:', error);
     console.error('GEMINI ERROR MESSAGE:', error.message);
+    const msg = error.message || '';
+    if (msg.includes('429') || msg.includes('RESOURCE_EXHAUSTED') || msg.includes('quota') || msg.includes('Too Many Requests')) {
+      return NextResponse.json({ 
+        answer: "AI assistant is temporarily unavailable because the current AI quota has been reached. Core campus data and complaint management remain available.",
+        isQuotaExceeded: true,
+        sources: ["system"]
+      }, { status: 200 });
+    }
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }

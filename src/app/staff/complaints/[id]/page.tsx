@@ -41,6 +41,7 @@ export default function ComplaintDetailAdmin({ params }: { params: { id: string 
   const [isEscalateModalOpen, setIsEscalateModalOpen] = useState(false);
   const [isMarkSpamModalOpen, setIsMarkSpamModalOpen] = useState(false);
   const [verifying, setVerifying] = useState(false);
+  const [afterPhotoFailed, setAfterPhotoFailed] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
 
   useEffect(() => {
@@ -49,6 +50,7 @@ export default function ComplaintDetailAdmin({ params }: { params: { id: string 
     const unsubscribe = onSnapshot(docRef, (snap) => {
       if (snap.exists()) {
         setComplaint({ id: snap.id, ...snap.data() });
+        setAfterPhotoFailed(false);
       } else {
         setComplaint(null);
       }
@@ -401,31 +403,39 @@ export default function ComplaintDetailAdmin({ params }: { params: { id: string 
           <div>
             <h3 className="font-semibold mb-2 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center justify-between">
               <span>AFTER REPAIR (Technician Evidence)</span>
-              {afterPhoto && (
+              {afterPhoto && !afterPhotoFailed && (
                 <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full">
                   Evidence Submitted
                 </span>
               )}
+              {afterPhoto && afterPhotoFailed && (
+                <span className="text-[10px] font-bold text-rose-600 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-full">
+                  Evidence Load Failed
+                </span>
+              )}
             </h3>
             {afterPhoto ? (
-              <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
-                <img 
-                  src={afterPhoto} 
-                  alt="After repair verification" 
-                  className="w-full h-64 object-cover" 
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                    e.currentTarget.nextElementSibling?.classList.remove('hidden');
-                    e.currentTarget.nextElementSibling?.classList.add('flex');
-                  }}
-                />
-                <div className="hidden w-full h-64 flex-col items-center justify-center text-xs text-slate-400">
-                  <span>After repair photo not available</span>
-                </div>
+              <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 relative min-h-[16rem]">
+                {!afterPhotoFailed ? (
+                  <img 
+                    src={afterPhoto} 
+                    alt="After repair verification" 
+                    className="w-full h-64 object-cover" 
+                    onError={() => setAfterPhotoFailed(true)}
+                  />
+                ) : (
+                  <div className="w-full h-64 bg-red-50/90 dark:bg-red-950/40 p-4 flex flex-col items-center justify-center text-center">
+                    <AlertTriangle className="h-8 w-8 text-red-500 mb-2" />
+                    <span className="text-sm font-bold text-red-800 dark:text-red-400">Repair evidence could not be loaded.</span>
+                    <span className="text-xs text-red-600 dark:text-red-300 mt-1 max-w-xs">
+                      The image file could not be retrieved from the storage server or URL is unreachable.
+                    </span>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="w-full h-64 bg-slate-50 dark:bg-slate-950 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center text-xs text-slate-400 p-4 text-center">
-                <span>After repair photo not available</span>
+                <span className="font-medium text-slate-500">After repair photo not available</span>
                 <span className="mt-1 text-[11px] text-slate-400">The assigned technician will upload repair evidence upon work completion.</span>
               </div>
             )}
@@ -574,24 +584,32 @@ export default function ComplaintDetailAdmin({ params }: { params: { id: string 
 
           {/* Admin Verification Action if repair completed */}
           {isPendingVerification && !isVerified && (
-            <button
-              type="button"
-              onClick={handleVerifyRepair}
-              disabled={verifying}
-              className="px-5 py-2.5 bg-emerald-600 text-white rounded-xl font-bold text-sm hover:bg-emerald-700 shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2 disabled:opacity-50"
-            >
-              {verifying ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Verifying...</span>
-                </>
-              ) : (
-                <>
-                  <ShieldCheck className="h-4 w-4" />
-                  <span>Verify Repair</span>
-                </>
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+              <button
+                type="button"
+                onClick={handleVerifyRepair}
+                disabled={verifying || !afterPhoto || afterPhotoFailed}
+                className="px-5 py-2.5 bg-emerald-600 text-white rounded-xl font-bold text-sm hover:bg-emerald-700 shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2 disabled:opacity-50 disabled:bg-slate-400 disabled:cursor-not-allowed"
+                title={!afterPhoto ? "Cannot verify: After repair photo is missing" : afterPhotoFailed ? "Cannot verify: Repair evidence image failed to load" : "Verify repair and close ticket"}
+              >
+                {verifying ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>Verifying...</span>
+                  </>
+                ) : (
+                  <>
+                    <ShieldCheck className="h-4 w-4" />
+                    <span>Verify Repair</span>
+                  </>
+                )}
+              </button>
+              {(!afterPhoto || afterPhotoFailed) && (
+                <span className="text-xs text-amber-600 dark:text-amber-400 font-semibold">
+                  ⚠️ Verifiable After Repair Photo required to confirm repair
+                </span>
               )}
-            </button>
+            </div>
           )}
 
           {isVerified && (

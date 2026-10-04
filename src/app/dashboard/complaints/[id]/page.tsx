@@ -37,6 +37,7 @@ export default function ComplaintDetail({ params }: { params: { id: string } }) 
   const [reporter, setReporter] = useState<any>(null);
   const [timeLeft, setTimeLeft] = useState<string>("—");
   const [updating, setUpdating] = useState(false);
+  const [afterPhotoFailed, setAfterPhotoFailed] = useState(false);
 
   useEffect(() => {
     // Real-time onSnapshot listener for instant updates without page refresh
@@ -45,6 +46,7 @@ export default function ComplaintDetail({ params }: { params: { id: string } }) 
       if (snap.exists()) {
         const data = { id: snap.id, ...snap.data() } as any;
         setC(data);
+        setAfterPhotoFailed(false);
 
         // Fetch location names if needed
         const locMap: Record<string, string> = {};
@@ -423,28 +425,33 @@ export default function ComplaintDetail({ params }: { params: { id: string } }) 
             <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
               <h3 className="font-semibold text-slate-900 dark:text-white mb-3 text-sm flex items-center justify-between">
                 <span>AFTER REPAIR (Completed Work)</span>
-                {afterPhoto && (
+                {afterPhoto && !afterPhotoFailed && (
                   <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full">
                     Evidence Uploaded
+                  </span>
+                )}
+                {afterPhoto && afterPhotoFailed && (
+                  <span className="text-[10px] font-bold text-rose-600 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-full">
+                    Evidence Load Failed
                   </span>
                 )}
               </h3>
               {afterPhoto ? (
                 <div className="relative w-full h-48 rounded-md overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
-                  <img 
-                    src={afterPhoto} 
-                    alt="After repair verification" 
-                    className="w-full h-48 object-cover" 
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                      e.currentTarget.nextElementSibling?.classList.remove('hidden');
-                      e.currentTarget.nextElementSibling?.classList.add('flex');
-                    }}
-                  />
-                  <div className="hidden absolute inset-0 bg-slate-50 dark:bg-slate-950 flex-col items-center justify-center text-slate-500 dark:text-slate-400">
-                    <ImageIcon className="h-8 w-8 mb-2 opacity-50" />
-                    <span className="text-xs font-medium">After repair photo not available</span>
-                  </div>
+                  {!afterPhotoFailed ? (
+                    <img 
+                      src={afterPhoto} 
+                      alt="After repair verification" 
+                      className="w-full h-48 object-cover" 
+                      onError={() => setAfterPhotoFailed(true)}
+                    />
+                  ) : (
+                    <div className="w-full h-48 bg-red-50/90 dark:bg-red-950/40 p-4 flex flex-col items-center justify-center text-center">
+                      <AlertTriangle className="h-6 w-6 text-red-500 mb-1" />
+                      <span className="text-xs font-bold text-red-800 dark:text-red-400">Repair evidence could not be loaded.</span>
+                      <span className="text-[11px] text-red-600/80 mt-0.5">The photo could not be fetched from the storage server.</span>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="w-full h-48 bg-slate-50 dark:bg-slate-950 rounded-md border border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center text-center p-4">

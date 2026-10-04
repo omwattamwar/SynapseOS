@@ -40,12 +40,26 @@ export default function AdminChatbot() {
       const data = await res.json();
       
       if (!res.ok) {
+        if (res.status === 429 || data.error?.includes('429') || data.error?.includes('RESOURCE_EXHAUSTED') || data.error?.includes('quota')) {
+          setMessages(prev => [...prev, { 
+            role: "ai", 
+            content: "AI assistant is temporarily unavailable because the current AI quota has been reached. Core campus data and complaint management remain available." 
+          }]);
+          return;
+        }
         throw new Error(data.error || "Failed to get a response");
       }
       
       setMessages(prev => [...prev, { role: "ai", content: data.answer }]);
     } catch (err: any) {
-      setMessages(prev => [...prev, { role: "ai", content: `Error: ${err.message}`, isError: true }]);
+      if (err.message?.includes('429') || err.message?.includes('RESOURCE_EXHAUSTED') || err.message?.includes('quota')) {
+        setMessages(prev => [...prev, { 
+          role: "ai", 
+          content: "AI assistant is temporarily unavailable because the current AI quota has been reached. Core campus data and complaint management remain available." 
+        }]);
+      } else {
+        setMessages(prev => [...prev, { role: "ai", content: `Error: ${err.message}`, isError: true }]);
+      }
     } finally {
       setIsLoading(false);
     }

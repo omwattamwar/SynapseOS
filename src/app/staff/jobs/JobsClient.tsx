@@ -4,18 +4,31 @@ import { auth, db } from "@/lib/firebase";
 import { collection, query, where, onSnapshot, getDocs } from "firebase/firestore";
 import { ClipboardList, Search, ChevronRight, Clock, AlertTriangle, CheckCircle } from "lucide-react"
 import Link from "next/link"
+import { useSearchParams } from "next/navigation";
 import { getStatusDisplay } from "@/lib/complaint-utils";
 
 export default function JobsClient({ uid }: { uid: string }) {
+  const searchParams = useSearchParams();
+  const filterParam = searchParams?.get("filter");
+
   const [authLoading, setAuthLoading] = useState(false);
   const [jobs, setJobs] = useState<any[]>([]);
   const [jobsLoading, setJobsLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   
   const [search, setSearch] = useState("");
-  const [activeFilter, setActiveFilter] = useState<'all' | 'high' | 'progress' | 'need_time' | 'pending_verification' | 'overdue' | 'completed'>('all');
+  const [activeFilter, setActiveFilter] = useState<'all' | 'high' | 'progress' | 'need_time' | 'pending_verification' | 'overdue' | 'completed'>(
+    (filterParam as any) || 'all'
+  );
   const [sort, setSort] = useState("PRIORITY");
   const [locations, setLocations] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    const f = searchParams?.get("filter");
+    if (f && ['all', 'high', 'progress', 'need_time', 'pending_verification', 'overdue', 'completed'].includes(f)) {
+      setActiveFilter(f as any);
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     if (!uid) {
