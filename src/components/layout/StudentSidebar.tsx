@@ -1,12 +1,12 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { LayoutDashboard, PlusCircle, FileText, Map as MapIcon, User, Activity, LogOut } from "lucide-react"
 import { useEffect, useState } from "react"
-import { db, auth } from "@/lib/firebase"
+import { db } from "@/lib/firebase"
 import { doc, getDoc } from "firebase/firestore"
-import { signOut } from "firebase/auth"
+import { clientLogout } from "@/lib/client-auth"
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -17,12 +17,9 @@ const navigation = [
   { name: "Profile", href: "/dashboard/profile", icon: User },
 ]
 
-import { logout } from "@/app/login/actions"
-
 export function StudentSidebar({ uid }: { uid?: string }) {
   const pathname = usePathname()
-  const router = useRouter()
-  const [profile, setProfile] = useState<{ full_name?: string; role?: string } | null>(null)
+  const [profile, setProfile] = useState<{ full_name?: string; role?: string; userType?: string } | null>(null)
 
   useEffect(() => {
     async function loadData() {
@@ -30,7 +27,7 @@ export function StudentSidebar({ uid }: { uid?: string }) {
       
       const pDoc = await getDoc(doc(db, 'profiles', uid))
       if (pDoc.exists()) {
-        setProfile(pDoc.data() as any)
+        setProfile(pDoc.data() as { full_name?: string; role?: string })
       }
     }
     loadData()
@@ -39,8 +36,7 @@ export function StudentSidebar({ uid }: { uid?: string }) {
   const handleLogout = async (e: React.MouseEvent) => {
     e.preventDefault()
     e.stopPropagation()
-    try { await signOut(auth) } catch(e) {}
-    await logout()
+    await clientLogout()
   }
 
   const getInitials = (name?: string) => {
@@ -101,7 +97,7 @@ export function StudentSidebar({ uid }: { uid?: string }) {
                 {profile?.full_name || 'Loading...'}
               </span>
               <span className="truncate text-[12px] text-slate-500 dark:text-slate-400 capitalize">
-                {(profile as any)?.userType || profile?.role?.toLowerCase() || 'Student'}
+                {profile?.userType || profile?.role?.toLowerCase() || 'Student'}
               </span>
             </div>
           </Link>

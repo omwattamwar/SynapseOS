@@ -1,41 +1,53 @@
-import { db } from "@/lib/firebase"
-import { collection, getDocs, query, orderBy, limit } from "firebase/firestore"
+import { getAdminDb } from "@/lib/firebase-admin"
 import { Building2, Activity, Clock, ShieldAlert, Users, TrendingUp, Sparkles, ChevronRight, Award, CheckCircle, AlertCircle, Building, Target } from "lucide-react"
 import Link from "next/link"
 import ExecutiveChart from "./ExecutiveChart"
 
 export default async function SuperAdminDashboard() {
-  // Fetch overarching data
-  const complaintsSnap = await getDocs(collection(db, 'complaints'));
-  const roomsSnap = await getDocs(collection(db, 'rooms'));
-  const bldgsSnap = await getDocs(collection(db, 'buildings'));
-  const profsSnap = await getDocs(collection(db, 'profiles'));
+  const adminDb = getAdminDb();
 
-  const complaints = complaintsSnap.docs.map(d => ({ id: d.id, ...d.data() } as any));
-  complaints.sort((a,b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+  let complaints: any[] = [];
+  let rooms: any[] = [];
+  let bldgs: any[] = [];
+  let profs: any[] = [];
 
-  const rooms = roomsSnap.docs.map(d => ({ id: d.id, ...d.data() } as any));
-  const bldgs = bldgsSnap.docs.map(d => ({ id: d.id, ...d.data() } as any));
-  const profs = profsSnap.docs.map(d => ({ id: d.id, ...d.data() } as any));
+  if (adminDb) {
+    const [complaintsSnap, roomsSnap, bldgsSnap, profsSnap] = await Promise.all([
+      adminDb.collection("complaints").get(),
+      adminDb.collection("rooms").get(),
+      adminDb.collection("buildings").get(),
+      adminDb.collection("profiles").get(),
+    ]);
+
+    complaints = complaintsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    complaints.sort((a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime());
+
+    rooms = roomsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    bldgs = bldgsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    profs = profsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  }
 
   const allC = complaints || []
   
   // 1. Stats Calculation
   const totalComplaints = allC.length
   
-  const resolved = allC.filter(c => ['resolved', 'verified'].includes(c.status))
+  const resolved = allC.filter(c => ['resolved', 'resolved_pending_verification', 'verified'].includes(c.status))
   const resRate = totalComplaints > 0 ? (resolved.length / totalComplaints) * 100 : 0
   
   let avgResTime = "—"
   if (resolved.length > 0) {
-    const totalMs = resolved.reduce((acc, c) => acc + (new Date(c.updated_at).getTime() - new Date(c.created_at).getTime()), 0)
+    const totalMs = resolved.reduce((acc, c) => acc + (new Date(c.updated_at || c.created_at).getTime() - new Date(c.created_at).getTime()), 0)
     avgResTime = (totalMs / resolved.length / (1000 * 60 * 60)).toFixed(1) + " hrs"
   }
 
   const activeEscalations = allC.filter(c => c.status === 'escalated')
   
   const profMap: Record<string, string> = {}
-  profs?.forEach(p => { if (p.raw_user_meta_data?.department) profMap[p.id] = p.raw_user_meta_data.department })
+  profs?.forEach(p => {
+    const dept = p.department || p.raw_user_meta_data?.department;
+    if (dept) profMap[p.id] = dept;
+  })
   
   const activeDepts = new Set(allC.map(c => c.assigned_to ? profMap[c.assigned_to] : null).filter(Boolean))
   
@@ -194,7 +206,14 @@ export default async function SuperAdminDashboard() {
               <Link href="/staff/campus-analytics" className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline">Full Analytics</Link>
             </div>
             {/* Client Chart Component */}
-            <ExecutiveChart complaints={allC} type="health" />
+            <ExecutiveChart
+              complaints={allC.map((c) => ({
+                created_at: typeof c.created_at === "string" ? c.created_at : "",
+                updated_at: typeof c.updated_at === "string" ? c.updated_at : "",
+                status: typeof c.status === "string" ? c.status : "",
+              }))}
+              type="health"
+            />
           </div>
 
           <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">

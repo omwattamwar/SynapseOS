@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { sendPasswordResetEmail, signOut } from "firebase/auth";
+import { sendPasswordResetEmail } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
-import { doc, getDoc, setDoc, updateDoc, serverTimestamp } from "firebase/firestore";
+import { doc, getDoc, updateDoc } from "firebase/firestore";
+import { clientLogout } from "@/lib/client-auth";
 import { User as UserIcon, Briefcase, Clock, Bell, Shield, Info, AlertTriangle, CheckCircle, Loader2 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 
@@ -45,19 +46,7 @@ export default function StaffProfileClient({ uid }: { uid: string }) {
         let pData: any = null;
 
         if (!docSnap.exists()) {
-          pData = {
-            uid: uid,
-            email: "staff@synapseos.local",
-            full_name: "Staff Member",
-            accountType: "staff",
-            staffRole: "maintenance", // fallback
-            department: "",
-            createdAt: serverTimestamp(),
-            profile_completion: 50,
-            availability_status: "available",
-            preferences: { email: true, sms: false, push: true }
-          };
-          await setDoc(docRef, pData);
+          throw new Error("Staff profile not found. Please contact a Super Admin to provision your staff account.");
         } else {
           pData = docSnap.data();
           if (!pData.preferences) pData.preferences = { email: true, sms: false, push: true };
@@ -341,7 +330,7 @@ export default function StaffProfileClient({ uid }: { uid: string }) {
               </div>
               <div className="pt-4 border-t border-slate-200 dark:border-slate-800">
                 <p className="text-xs text-slate-500 mb-3">Active Sessions: 1 device</p>
-                <button onClick={() => { signOut(auth); window.location.href='/login' }} className="w-full text-left px-4 py-2 border border-slate-300 dark:border-slate-700 rounded-md text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-center">
+                <button onClick={() => clientLogout()} className="w-full text-left px-4 py-2 border border-slate-300 dark:border-slate-700 rounded-md text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-center">
                   Sign Out of All Devices
                 </button>
               </div>

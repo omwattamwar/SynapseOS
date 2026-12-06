@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { db } from "@/lib/firebase";
-import { collection, getDocs } from "firebase/firestore";
+import { collection, getDocs, query, where } from "firebase/firestore";
+import { getClientAuthHeaders } from "@/lib/client-auth";
 import { 
   calculateRoomHealth, 
   calculateBuildingHealth, 
@@ -46,17 +47,31 @@ export default function CampusMapClient({ uid }: CampusMapClientProps) {
   useEffect(() => {
     async function load() {
       try {
-        const [bSnap, fSnap, rSnap, cSnap] = await Promise.all([
-          getDocs(collection(db, "buildings")),
-          getDocs(collection(db, "floors")),
-          getDocs(collection(db, "rooms")),
-          getDocs(collection(db, "complaints"))
-        ]);
+        let rawBldgs: any[] = [];
+        let rawFloors: any[] = [];
+        let rawRooms: any[] = [];
+        let complaints: any[] = [];
 
-        const rawBldgs = bSnap.docs.map(d => ({ id: d.id, ...d.data() as any }));
-        const rawFloors = fSnap.docs.map(d => ({ id: d.id, ...d.data() as any }));
-        const rawRooms = rSnap.docs.map(d => ({ id: d.id, ...d.data() as any }));
-        const complaints = cSnap.docs.map(d => ({ id: d.id, ...d.data() as any }));
+        const headers = await getClientAuthHeaders();
+        const apiRes = await fetch("/api/campus-health", { headers }).catch(() => null);
+        if (apiRes && apiRes.ok) {
+          const data = await apiRes.json();
+          rawBldgs = data.buildings || [];
+          rawFloors = data.floors || [];
+          rawRooms = data.rooms || [];
+          complaints = data.complaints || [];
+        } else {
+          const [bSnap, fSnap, rSnap, ownSnap] = await Promise.all([
+            getDocs(collection(db, "buildings")),
+            getDocs(collection(db, "floors")),
+            getDocs(collection(db, "rooms")),
+            uid ? getDocs(query(collection(db, "complaints"), where("user_id", "==", uid))) : Promise.resolve(null),
+          ]);
+          rawBldgs = bSnap.docs.map(d => ({ id: d.id, ...d.data() as any }));
+          rawFloors = fSnap.docs.map(d => ({ id: d.id, ...d.data() as any }));
+          rawRooms = rSnap.docs.map(d => ({ id: d.id, ...d.data() as any }));
+          complaints = ownSnap ? ownSnap.docs.map(d => ({ id: d.id, ...d.data() as any })) : [];
+        }
 
         const pRooms = rawRooms.map(r => {
           const rComps = complaints.filter(c => matchComplaintToRoom(c, r));
@@ -87,7 +102,7 @@ export default function CampusMapClient({ uid }: CampusMapClientProps) {
       }
     }
     load();
-  }, []);
+  }, [uid]);
 
   if (loading) {
     return (

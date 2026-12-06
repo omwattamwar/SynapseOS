@@ -1,23 +1,26 @@
 "use client"
 
-import { Bell, LogOut, User } from "lucide-react"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { db, auth } from "@/lib/firebase"
-import { collection, query, where, orderBy, limit, getDocs, doc, getDoc } from "firebase/firestore"
-import { signOut } from "firebase/auth"
-import { useRouter } from "next/navigation"
-import { useEffect, useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
+import { Bell, LogOut } from "lucide-react"
+import { ThemeToggle } from "@/components/theme-toggle"
+import { db } from "@/lib/firebase"
+import { collection, query, where, getDocs, doc, getDoc } from "firebase/firestore"
+import { clientLogout } from "@/lib/client-auth"
 
-import { logout } from "@/app/login/actions"
+interface TopBarNotification {
+  id: string;
+  category?: string;
+  status?: string;
+  updated_at?: string;
+}
 
 export function TopBar({ uid }: { uid?: string }) {
-  const router = useRouter()
   const [notificationCount, setNotificationCount] = useState(0)
   const [initials, setInitials] = useState<string>("U")
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
   const [showNotifications, setShowNotifications] = useState(false)
-  const [notifications, setNotifications] = useState<any[]>([])
+  const [notifications, setNotifications] = useState<TopBarNotification[]>([])
 
   useEffect(() => {
     async function loadData() {
@@ -38,8 +41,11 @@ export function TopBar({ uid }: { uid?: string }) {
         where('user_id', '==', uid)
       )
       const cSnap = await getDocs(q)
-      const allDocs = cSnap.docs.map(d => ({ id: d.id, ...d.data() } as any))
-      const filtered = allDocs.filter(d => ['assigned', 'in_progress', 'resolved'].includes(d.status))
+      const allDocs: TopBarNotification[] = cSnap.docs.map(d => ({
+        id: d.id,
+        ...(d.data() as Omit<TopBarNotification, "id">),
+      }))
+      const filtered = allDocs.filter(d => ['assigned', 'in_progress', 'resolved'].includes(d.status || ''))
       filtered.sort((a, b) => {
         const aTime = a.updated_at ? new Date(a.updated_at).getTime() : 0
         const bTime = b.updated_at ? new Date(b.updated_at).getTime() : 0
@@ -56,8 +62,7 @@ export function TopBar({ uid }: { uid?: string }) {
   }, [uid])
 
   const handleLogout = async () => {
-    try { await signOut(auth) } catch(e) {}
-    await logout()
+    await clientLogout()
   }
 
   return (

@@ -4,9 +4,6 @@
  * assignment fields, and notifications across Student, Faculty, Admin, and Maintenance.
  */
 
-import { db } from "@/lib/firebase";
-import { collection, addDoc } from "firebase/firestore";
-
 export type ComplaintStatus = 
   | 'submitted'
   | 'open' 
@@ -218,32 +215,5 @@ export function getStatusDisplay(
         borderClass: 'border-slate-200 dark:border-slate-800',
         description: ''
       };
-  }
-}
-
-/**
- * Creates in-app notifications in Firestore notifications collection.
- */
-export async function sendNotification(params: {
-  userId?: string;
-  targetRole?: 'admin' | 'maintenance' | 'student';
-  title: string;
-  message: string;
-  type: string;
-  complaintId?: string;
-}) {
-  try {
-    await addDoc(collection(db, "notifications"), {
-      userId: params.userId || null,
-      targetRole: params.targetRole || null,
-      title: params.title,
-      message: params.message,
-      type: params.type,
-      complaintId: params.complaintId || null,
-      read: false,
-      createdAt: new Date().toISOString()
-    });
-  } catch (err) {
-    console.warn("Failed to create in-app notification:", err);
   }
 }

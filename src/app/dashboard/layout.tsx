@@ -1,30 +1,31 @@
-import { cookies } from "next/headers"
-import { StudentSidebar } from "@/components/layout/StudentSidebar"
-import { StudentTopBar } from "@/components/layout/StudentTopBar"
+import { redirect } from "next/navigation";
+import { StudentSidebar } from "@/components/layout/StudentSidebar";
+import { StudentTopBar } from "@/components/layout/StudentTopBar";
+import { AuthSyncProvider } from "@/components/AuthSyncProvider";
+import { getServerActor } from "@/lib/server-auth";
 
-export default function StudentLayout({
+export default async function StudentLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
-  const sessionCookie = cookies().get("synapseos-session")?.value;
-  let uid = "";
-  if (sessionCookie) {
-    try {
-      uid = JSON.parse(sessionCookie).uid;
-    } catch(e) {}
+  const actor = await getServerActor();
+  if (!actor) {
+    redirect("/login");
+  }
+  if (actor.accountType !== "user") {
+    redirect("/staff/dashboard");
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-50 dark:bg-slate-950">
-      <StudentSidebar uid={uid} />
-      <div className="flex flex-1 flex-col overflow-hidden">
-        <StudentTopBar uid={uid} />
-        <main className="flex-1 overflow-y-auto p-6 md:p-8">
-          {children}
-        </main>
+    <AuthSyncProvider expectedUid={actor.uid}>
+      <div className="flex h-screen overflow-hidden bg-slate-50 dark:bg-slate-950">
+        <StudentSidebar uid={actor.uid} />
+        <div className="flex flex-1 flex-col overflow-hidden">
+          <StudentTopBar uid={actor.uid} />
+          <main className="flex-1 overflow-y-auto p-6 md:p-8">{children}</main>
+        </div>
       </div>
-    </div>
-  )
+    </AuthSyncProvider>
+  );
 }
-

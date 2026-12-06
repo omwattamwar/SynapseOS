@@ -1,10 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { LayoutDashboard, Radio, Map, BarChart3, Users, LogOut } from "lucide-react"
-import { auth } from "@/lib/firebase"
-import { signOut } from "firebase/auth"
+import { clientLogout } from "@/lib/client-auth"
 
 const navigation = [
   { name: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
@@ -14,14 +13,10 @@ const navigation = [
   { name: "Department Performance", href: "/admin/departments", icon: Users },
 ]
 
-import { logout } from "@/app/login/actions"
-
 export function AdminSidebar() {
   const pathname = usePathname()
-  const router = useRouter()
   const handleLogout = async () => {
-    try { await signOut(auth) } catch(e) {}
-    await logout()
+    await clientLogout()
   }
 
   return (

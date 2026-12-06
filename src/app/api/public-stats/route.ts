@@ -1,20 +1,35 @@
-import { NextResponse } from 'next/server';
-import { db } from '@/lib/firebase';
-import { collection, getDocs } from 'firebase/firestore';
+import { NextResponse } from "next/server";
+import { getAdminDb } from "@/lib/firebase-admin";
 
-export const runtime = 'nodejs';
-export const dynamic = 'force-dynamic';
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const complaintsSnap = await getDocs(collection(db, 'complaints'));
-    const buildingsSnap = await getDocs(collection(db, 'buildings'));
-    const roomsSnap = await getDocs(collection(db, 'rooms'));
+    const adminDb = getAdminDb();
+    if (!adminDb) {
+      return NextResponse.json(
+        {
+          error:
+            "Public statistics service requires Firebase Admin SDK credentials to aggregate data securely without exposing user records.",
+        },
+        { status: 503 }
+      );
+    }
 
-    const complaints = complaintsSnap.docs.map(d => d.data());
-    
+    const [complaintsSnap, buildingsSnap, roomsSnap] = await Promise.all([
+      adminDb.collection("complaints").get(),
+      adminDb.collection("buildings").get(),
+      adminDb.collection("rooms").get(),
+    ]);
+
+    const complaints = complaintsSnap.docs.map((d) => d.data());
+
     const buildingMap: Record<string, string> = {};
-    buildingsSnap.docs.forEach(b => buildingMap[b.id] = b.data().name);
+    buildingsSnap.docs.forEach((b) => {
+      const name = b.data().name;
+      if (typeof name === "string") buildingMap[b.id] = name;
+    });
 
     let resolvedCount = 0;
     let totalResolutionTimeMs = 0;
@@ -22,12 +37,9 @@ export async function GET() {
     const complaintsByBuildingRaw: Record<string, number> = {};
     const categoriesRaw: Record<string, number> = {};
 
-    complaints.forEach(c => {
-      // Resolution rate & time
-      if (c.status === 'resolved' || c.status === 'verified') {
+    complaints.forEach((c) => {
+      if (c.status === "resolved" || c.status === "verified") {
         resolvedCount++;
-        
-        // Calculate resolution time
         if (c.created_at && c.updated_at) {
           const created = new Date(c.created_at || c.createdAt).getTime();
           const resolved = new Date(c.updated_at).getTime();
@@ -39,34 +51,40 @@ export async function GET() {
         }
       }
 
-      // Building counts
-      const bName = buildingMap[c.building_id] || 'Unknown Building';
-      complaintsByBuildingRaw[bName] = (complaintsByBuildingRaw[bName] || 0) + 1;
+      const bName = buildingMap[c.building_id] || "Unknown Building";
+      complaintsByBuildingRaw[bName] =
+        (complaintsByBuildingRaw[bName] || 0) + 1;
 
-      // Categories
-      const cat = c.category || 'Other';
+      const cat = typeof c.category === "string" ? c.category : "Other";
       categoriesRaw[cat] = (categoriesRaw[cat] || 0) + 1;
     });
 
     const totalComplaints = complaints.length;
-    const resolutionRate = totalComplaints > 0 ? Math.round((resolvedCount / totalComplaints) * 100) : 0;
-    const avgResolutionHours = timedResolvedCount > 0 
-      ? Number((totalResolutionTimeMs / timedResolvedCount / (1000 * 60 * 60)).toFixed(1)) 
-      : 0;
+    const resolutionRate =
+      totalComplaints > 0
+        ? Math.round((resolvedCount / totalComplaints) * 100)
+        : 0;
+    const avgResolutionHours =
+      timedResolvedCount > 0
+        ? Number(
+            (totalResolutionTimeMs / timedResolvedCount / (1000 * 60 * 60)).toFixed(
+              1
+            )
+          )
+        : 0;
 
-    // Campus Health Score avg from rooms
     let totalRoomHealth = 0;
     let roomCount = 0;
-    roomsSnap.docs.forEach(r => {
+    roomsSnap.docs.forEach((r) => {
       const h = r.data().health_score;
-      if (h !== undefined) {
+      if (typeof h === "number") {
         totalRoomHealth += h;
         roomCount++;
       }
     });
-    const campusHealthScore = roomCount > 0 ? Math.round(totalRoomHealth / roomCount) : 100;
+    const campusHealthScore =
+      roomCount > 0 ? Math.round(totalRoomHealth / roomCount) : 100;
 
-    // Format top lists
     const complaintsByBuilding = Object.entries(complaintsByBuildingRaw)
       .map(([building, count]) => ({ building, count }))
       .sort((a, b) => b.count - a.count);
@@ -82,11 +100,11 @@ export async function GET() {
       avgResolutionHours,
       campusHealthScore,
       complaintsByBuilding,
-      topCategories
+      topCategories,
     });
-  } catch (error: any) {
-    console.error("Public Stats API Error:", error.message);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : String(error);
+    console.error("Public Stats API Error:", msg);
+    return NextResponse.json({ error: msg }, { status: 500 });
   }
 }
-

@@ -1,12 +1,19 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenAI } from '@google/genai';
+import { getServerActor } from '@/lib/server-auth';
 
 export const runtime = 'nodejs';
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
-
 export async function POST(req: Request) {
   try {
+    const actor = await getServerActor(req);
+    if (!actor) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (!process.env.GEMINI_API_KEY) {
+      return NextResponse.json({ error: 'GEMINI_API_KEY is not configured' }, { status: 503 });
+    }
+
     const { transcript, language } = await req.json();
 
     if (!transcript || transcript.trim().length === 0) {
@@ -16,8 +23,7 @@ export async function POST(req: Request) {
       );
     }
 
-    console.log('Analyzing voice complaint:', transcript);
-    console.log('Gemini key loaded:', process.env.GEMINI_API_KEY ? 'YES' : 'NO - MISSING');
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
     const prompt = `Analyze the following campus infrastructure complaint. The complaint is in ${language}.
 
@@ -37,7 +43,7 @@ The JSON must have exactly these fields:
 Return ONLY the JSON. Start your response with { and end with }`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.6-flash',
+      model: 'gemini-3.5-flash-lite',
       contents: prompt,
     });
 
@@ -67,12 +73,12 @@ Return ONLY the JSON. Start your response with { and end with }`;
     console.log('PARSED AI ANALYSIS:', parsed);
     return NextResponse.json(parsed);
 
-  } catch (error: any) {
-    console.error('GEMINI FULL ERROR:', error);
-    console.error('GEMINI ERROR MESSAGE:', error.message);
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    console.error('ANALYZE VOICE ERROR:', message);
 
     return NextResponse.json(
-      { error: 'AI analysis failed', details: error.message },
+      { error: 'AI analysis failed', details: message },
       { status: 500 }
     );
   }

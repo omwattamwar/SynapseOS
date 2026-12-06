@@ -1,13 +1,17 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenAI } from '@google/genai';
-import { db } from '@/lib/firebase';
-import { collection, query, where, getDocs } from 'firebase/firestore';
+import { requireAdminDb } from '@/lib/firebase-admin';
+import { getServerActor, isActorAdmin } from '@/lib/server-auth';
 
 export const runtime = 'nodejs';
 
 export async function POST(req: Request) {
-  console.log('Gemini key loaded:', process.env.GEMINI_API_KEY ? 'YES' : 'NO');
   try {
+    const actor = await getServerActor(req);
+    if (!actor || !isActorAdmin(actor)) {
+      return NextResponse.json({ error: 'Forbidden: Admin access required' }, { status: actor ? 403 : 401 });
+    }
+
     const { month, year } = await req.json();
 
     if (!month || !year) {
@@ -15,22 +19,26 @@ export async function POST(req: Request) {
     }
 
     if (!process.env.GEMINI_API_KEY) {
-      console.error('GEMINI_API_KEY is missing');
-      return NextResponse.json({ error: 'GEMINI_API_KEY is missing' }, { status: 500 });
+      return NextResponse.json({ error: 'GEMINI_API_KEY is not configured' }, { status: 503 });
     }
+
+    const adminDb = requireAdminDb();
 
     // Determine the start and end of the requested month
     const monthIndex = new Date(`${month} 1, ${year}`).getMonth();
-    const startDate = new Date(year, monthIndex, 1).toISOString();
-    const endDate = new Date(year, monthIndex + 1, 0, 23, 59, 59, 999).toISOString();
+    if (Number.isNaN(monthIndex)) {
+      return NextResponse.json({ error: 'Invalid month or year' }, { status: 400 });
+    }
+    const numericYear = Number(year);
+    const startDate = new Date(numericYear, monthIndex, 1).toISOString();
+    const endDate = new Date(numericYear, monthIndex + 1, 0, 23, 59, 59, 999).toISOString();
 
-    const q = query(
-      collection(db, 'complaints'),
-      where('created_at', '>=', startDate),
-      where('created_at', '<=', endDate)
-    );
+    const snapshot = await adminDb
+      .collection('complaints')
+      .where('created_at', '>=', startDate)
+      .where('created_at', '<=', endDate)
+      .get();
 
-    const snapshot = await getDocs(q);
     const totalComplaints = snapshot.size;
 
     if (totalComplaints === 0) {
@@ -65,7 +73,7 @@ export async function POST(req: Request) {
       if (c.room_id) roomCounts[c.room_id] = (roomCounts[c.room_id] || 0) + 1;
 
       // Resolution time
-      if (['resolved', 'verified'].includes(status) && c.resolved_at) {
+      if (['resolved', 'resolved_pending_verification', 'verified'].includes(status) && c.resolved_at) {
         const created = new Date(c.created_at).getTime();
         const resolved = new Date(c.resolved_at).getTime();
         if (resolved > created) {
@@ -120,10 +128,10 @@ Write the report in this structure:
 
 Write in clear, professional English. Do NOT invent numbers. Only use the data provided. If a data point is missing, skip it. Do NOT include markdown code fences - just return the plain text report.`;
 
-    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     
     const response = await ai.models.generateContent({
-      model: 'gemini-3.6-flash',
+      model: 'gemini-3.5-flash-lite',
       contents: prompt
     });
 
@@ -134,10 +142,11 @@ Write in clear, professional English. Do NOT invent numbers. Only use the data p
       generatedAt: new Date().toISOString()
     });
 
-  } catch (error: any) {
-    console.error('GEMINI FULL ERROR:', error);
-    console.error('GEMINI ERROR MESSAGE:', error.message);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Failed to generate report';
+    console.error('GENERATE REPORT ERROR:', message);
+    const status = message.includes('Admin SDK is not configured') ? 503 : 500;
+    return NextResponse.json({ error: message }, { status });
   }
 }
 

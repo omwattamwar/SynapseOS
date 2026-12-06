@@ -3,17 +3,13 @@
 import { useEffect, useState } from "react"
 import { Moon, Sun, LogOut, Bell, Building } from "lucide-react"
 import { useTheme } from "next-themes"
-import { db, auth } from "@/lib/firebase"
+import { db } from "@/lib/firebase"
 import { collection, query, where, getDocs, doc, getDoc } from "firebase/firestore"
-import { signOut } from "firebase/auth"
-import { useRouter } from "next/navigation"
-
-import { logout } from "@/app/login/actions"
+import { clientLogout } from "@/lib/client-auth"
 
 export function SuperAdminTopBar({ uid }: { uid?: string }) {
   const { theme, setTheme } = useTheme()
-  const router = useRouter()
-  const [profile, setProfile] = useState<any>(null)
+  const [profile, setProfile] = useState<{ full_name?: string } | null>(null)
   const [escalations, setEscalations] = useState(0)
 
   useEffect(() => {
@@ -31,8 +27,7 @@ export function SuperAdminTopBar({ uid }: { uid?: string }) {
   }, [uid])
 
   const handleLogout = async () => {
-    try { await signOut(auth) } catch(e) {}
-    await logout()
+    await clientLogout()
   }
 
   return (

@@ -16,18 +16,19 @@ const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 const auth = getAuth(app);
 const db = getFirestore(app);
 const storage = getStorage(app);
+storage.maxUploadRetryTime = 5000;
+storage.maxOperationRetryTime = 5000;
 
 const useStorageEmulator = process.env.NEXT_PUBLIC_USE_FIREBASE_STORAGE_EMULATOR === "true";
+let storageEmulatorConnected = false;
 
-if (useStorageEmulator) {
+if (useStorageEmulator && !storageEmulatorConnected) {
   try {
-    if (!(storage as any)._isUsingEmulator) {
-      const emulatorHost = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_EMULATOR_HOST || "127.0.0.1";
-      const emulatorPort = parseInt(process.env.NEXT_PUBLIC_FIREBASE_STORAGE_EMULATOR_PORT || "9199", 10);
-      connectStorageEmulator(storage, emulatorHost, emulatorPort);
-      (storage as any)._isUsingEmulator = true;
-    }
-  } catch (e) {
+    const emulatorHost = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_EMULATOR_HOST || "127.0.0.1";
+    const emulatorPort = parseInt(process.env.NEXT_PUBLIC_FIREBASE_STORAGE_EMULATOR_PORT || "9199", 10);
+    connectStorageEmulator(storage, emulatorHost, emulatorPort);
+    storageEmulatorConnected = true;
+  } catch {
     // Ignore if already connected
   }
 }

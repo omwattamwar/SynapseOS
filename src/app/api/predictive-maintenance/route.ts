@@ -1,16 +1,32 @@
 import { NextResponse } from 'next/server';
-import { db } from '@/lib/firebase';
-import { collection, getDocs } from 'firebase/firestore';
+import { requireAdminDb } from '@/lib/firebase-admin';
+import { getServerActor, isActorStaff } from '@/lib/server-auth';
 import { predictRoomFailures } from '@/lib/predictive-maintenance';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+interface RoomDoc {
+  id: string;
+  roomNumber?: string;
+  name?: string;
+  buildingName?: string;
+}
+
+export async function GET(req: Request) {
   try {
-    const roomsSnap = await getDocs(collection(db, "rooms"));
-    const rooms = roomsSnap.docs.map(d => ({ id: d.id, ...d.data() as any }));
-    
+    const actor = await getServerActor(req);
+    if (!actor || !isActorStaff(actor)) {
+      return NextResponse.json({ error: 'Forbidden: Staff access required' }, { status: actor ? 403 : 401 });
+    }
+
+    const adminDb = requireAdminDb();
+    const roomsSnap = await adminDb.collection('rooms').get();
+    const rooms: RoomDoc[] = roomsSnap.docs.map((d) => ({
+      id: d.id,
+      ...(d.data() as Omit<RoomDoc, 'id'>),
+    }));
+
     // Limit to 50 for performance
     const topRooms = rooms.slice(0, 50);
     const results = [];
@@ -29,11 +45,13 @@ export async function GET() {
     }
 
     results.sort((a, b) => b.riskScore - a.riskScore);
-    
+
     return NextResponse.json({ rooms: results.slice(0, 5) });
-  } catch (e: any) {
-    console.error("Predictive Maintenance API Error:", e.message);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+  } catch (e: unknown) {
+    const message = e instanceof Error ? e.message : 'Failed to compute predictive maintenance';
+    console.error('Predictive Maintenance API Error:', message);
+    const status = message.includes('Admin SDK is not configured') ? 503 : 500;
+    return NextResponse.json({ error: message }, { status });
   }
 }
 

@@ -1,7 +1,8 @@
 "use client";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { db } from "@/lib/firebase";
-import { collection, getDocs, onSnapshot } from "firebase/firestore";
+import { collection, getDocs, onSnapshot, query, where } from "firebase/firestore";
+import { getClientAuthHeaders } from "@/lib/client-auth";
 import BuildingCard from "./BuildingCard";
 import StudentSidebar from "./StudentSidebar";
 import BuildingDetailModal from "./BuildingDetailModal";
@@ -30,56 +31,72 @@ export default function CampusOverviewClient({ uid }: CampusOverviewClientProps)
   const [selectedBuildingId, setSelectedBuildingId] = useState<string | null>(null);
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
 
-  // 1. Load static structural topology once
-  useEffect(() => {
-    let isMounted = true;
-
-    async function loadCampusTopology() {
-      try {
-        const [bSnap, fSnap, rSnap] = await Promise.all([
-          getDocs(collection(db, "buildings")),
-          getDocs(collection(db, "floors")),
-          getDocs(collection(db, "rooms"))
-        ]);
-
-        if (!isMounted) return;
-
-        setRawBuildings(bSnap.docs.map(d => ({ id: d.id, ...d.data() as any })));
-        setRawFloors(fSnap.docs.map(d => ({ id: d.id, ...d.data() as any })));
-        setRawRooms(rSnap.docs.map(d => ({ id: d.id, ...d.data() as any })));
-      } catch (err) {
-        console.error("Failed to load campus structural topology:", err);
-      }
-    }
-
-    loadCampusTopology();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  // 2. Real-time live Firestore subscription for complaints
-  useEffect(() => {
-    const complaintsRef = collection(db, "complaints");
-    const unsubscribe = onSnapshot(
-      complaintsRef,
-      (snapshot) => {
-        const docs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() as any }));
-        setComplaints(docs);
+  const loadHealthSummary = useCallback(async () => {
+    try {
+      const headers = await getClientAuthHeaders();
+      const res = await fetch("/api/campus-health", { headers });
+      if (res.ok) {
+        const data = await res.json();
+        setRawBuildings(data.buildings || []);
+        setRawFloors(data.floors || []);
+        setRawRooms(data.rooms || []);
+        setComplaints(data.complaints || []);
         setLastUpdated(new Date());
         setLoading(false);
+        return;
+      }
+    } catch (err) {
+      console.warn("Falling back to scoped topology + own complaints:", err);
+    }
+
+    try {
+      const [bSnap, fSnap, rSnap, ownSnap] = await Promise.all([
+        getDocs(collection(db, "buildings")),
+        getDocs(collection(db, "floors")),
+        getDocs(collection(db, "rooms")),
+        uid ? getDocs(query(collection(db, "complaints"), where("user_id", "==", uid))) : Promise.resolve(null),
+      ]);
+      setRawBuildings(bSnap.docs.map(d => ({ id: d.id, ...d.data() as any })));
+      setRawFloors(fSnap.docs.map(d => ({ id: d.id, ...d.data() as any })));
+      setRawRooms(rSnap.docs.map(d => ({ id: d.id, ...d.data() as any })));
+      if (ownSnap) {
+        setComplaints(ownSnap.docs.map(d => ({ id: d.id, ...d.data() as any })));
+      }
+      setLastUpdated(new Date());
+    } catch (err) {
+      console.error("Failed to load campus health data:", err);
+    } finally {
+      setLoading(false);
+    }
+  }, [uid]);
+
+  useEffect(() => {
+    loadHealthSummary();
+  }, [loadHealthSummary]);
+
+  // Listen to the user's own complaints so new submissions refresh health immediately
+  useEffect(() => {
+    if (!uid) return;
+    const ownQuery = query(collection(db, "complaints"), where("user_id", "==", uid));
+    let isFirst = true;
+    const unsubscribe = onSnapshot(
+      ownQuery,
+      () => {
+        if (isFirst) {
+          isFirst = false;
+          return;
+        }
+        loadHealthSummary();
       },
       (error) => {
-        console.error("Complaints real-time synchronization error:", error.message);
-        setLoading(false);
+        console.warn("Own complaints subscription notice:", error.message);
       }
     );
 
     return () => {
       unsubscribe();
     };
-  }, []);
+  }, [uid, loadHealthSummary]);
 
   // 3. Reactive in-memory derivation of rooms and building metrics
   const processedRooms = useMemo(() => {

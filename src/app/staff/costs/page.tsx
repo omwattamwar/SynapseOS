@@ -19,8 +19,9 @@ export default function CostReportsPage() {
       const pSnap = await getDocs(collection(db, 'profiles'))
       const pMap: Record<string, string> = {}
       pSnap.docs.forEach(p => { 
-        const meta = p.data().raw_user_meta_data
-        if (meta?.department) pMap[p.id] = meta.department 
+        const data = p.data()
+        const dept = data.department || data.raw_user_meta_data?.department
+        if (dept) pMap[p.id] = dept 
       })
       setProfiles(pMap)
       

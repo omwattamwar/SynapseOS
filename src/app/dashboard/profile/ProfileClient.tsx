@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react"
 import { auth, db } from "@/lib/firebase"
 import { doc, getDoc, setDoc, collection, query, where, getDocs, updateDoc, serverTimestamp } from "firebase/firestore"
-import { sendPasswordResetEmail, signOut } from "firebase/auth"
+import { sendPasswordResetEmail } from "firebase/auth"
+import { clientLogout } from "@/lib/client-auth"
 import { User, Mail, Phone, Building2, Bell, Smartphone, Send, Lock, Loader2, CheckCircle, AlertTriangle, GraduationCap, Shield, LogOut, Camera } from "lucide-react"
 
 export default function ProfileClient({ uid }: { uid: string }) {
@@ -47,9 +48,14 @@ export default function ProfileClient({ uid }: { uid: string }) {
         if (!docSnap.exists()) {
           profileData = {
             uid: uid,
-            email: "",
+            email: auth.currentUser?.email || "",
             full_name: "Student Name",
-            role: 'student',
+            accountType: "user",
+            userType: "student",
+            role: "student",
+            campusCoins: 0,
+            trustScore: 70,
+            disabled: false,
             department: "",
             phone: "",
             gender: "",
@@ -60,7 +66,7 @@ export default function ProfileClient({ uid }: { uid: string }) {
             bio: "",
             preferences: { email: true, sms: false, push: true },
             profile_completion: 40,
-            created_at: serverTimestamp()
+            created_at: new Date().toISOString()
           }
           await setDoc(docRef, profileData);
         } else {
@@ -175,8 +181,7 @@ export default function ProfileClient({ uid }: { uid: string }) {
   }
 
   const handleLogout = async () => {
-    await signOut(auth);
-    window.location.href = '/login';
+    await clientLogout();
   }
 
   const handlePrefToggle = (key: keyof typeof formData.preferences) => {

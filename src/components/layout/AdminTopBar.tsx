@@ -5,43 +5,36 @@ import { Moon, Sun, LogOut, Bell } from "lucide-react"
 import { useTheme } from "next-themes"
 import { db, auth } from "@/lib/firebase"
 import { collection, query, where, getDocs, doc, getDoc } from "firebase/firestore"
-import { signOut } from "firebase/auth"
-import { useRouter } from "next/navigation"
+import { onAuthStateChanged } from "firebase/auth"
+import { clientLogout } from "@/lib/client-auth"
 
 export function AdminTopBar() {
   const { theme, setTheme } = useTheme()
-  const router = useRouter()
-  const [profile, setProfile] = useState<any>(null)
+  const [profile, setProfile] = useState<{ full_name?: string } | null>(null)
   const [notificationCount, setNotificationCount] = useState(0)
 
   useEffect(() => {
-    async function loadData() {
-      const match = document.cookie.match(new RegExp('(^| )synapseos-session=([^;]+)'))
-      let session = null
-      if (match) {
-        try { session = JSON.parse(decodeURIComponent(match[2])) } catch(e) {}
-      }
-      const user = session?.uid ? { id: session.uid } : null
-      
-      if (user) {
-        const pDoc = await getDoc(doc(db, 'profiles', user.id))
+    const unsub = onAuthStateChanged(auth, async (user) => {
+      if (!user) return
+      try {
+        const pDoc = await getDoc(doc(db, 'profiles', user.uid))
         if (pDoc.exists()) setProfile(pDoc.data())
-      }
 
-      const q = query(
-        collection(db, 'complaints'),
-        where('status', 'in', ['open', 'escalated'])
-      )
-      const cSnap = await getDocs(q)
-      setNotificationCount(cSnap.size)
-    }
-    loadData()
+        const q = query(
+          collection(db, 'complaints'),
+          where('status', 'in', ['open', 'escalated'])
+        )
+        const cSnap = await getDocs(q)
+        setNotificationCount(cSnap.size)
+      } catch (e) {
+        console.warn("AdminTopBar load error:", e)
+      }
+    })
+    return () => unsub()
   }, [])
 
   const handleLogout = async () => {
-    document.cookie = "synapseos-session=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT"
-    try { await signOut(auth) } catch(e) {}
-    router.push("/login")
+    await clientLogout()
   }
 
   return (

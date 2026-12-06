@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase";
-import { collection, getDocs, doc, updateDoc } from "firebase/firestore";
+import { collection, getDocs } from "firebase/firestore";
+import { getClientAuthHeaders } from "@/lib/client-auth";
 import { ShieldCheck, ShieldAlert, Users, PowerOff, UserCheck, Settings, Plus, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -34,17 +35,18 @@ export default function ManageUsers() {
   const handleAction = async (uid: string, action: string) => {
     setActionLoading(uid);
     try {
-      const ref = doc(db, "profiles", uid);
-      if (action === "PROMOTE_ADMIN") {
-        await updateDoc(ref, { accountType: "staff", staffRole: "admin", role: "admin" });
-      } else if (action === "PROMOTE_SUPER") {
-        await updateDoc(ref, { accountType: "staff", staffRole: "super_admin", role: "super_admin" });
-      } else if (action === "DEMOTE_USER") {
-        await updateDoc(ref, { accountType: "user", userType: "faculty", staffRole: null, role: "faculty" });
-      } else if (action === "DEACTIVATE") {
-        await updateDoc(ref, { disabled: true });
-      } else if (action === "ACTIVATE") {
-        await updateDoc(ref, { disabled: false });
+      const headers = await getClientAuthHeaders();
+      const res = await fetch("/api/admin/manage-users", {
+        method: "POST",
+        headers: {
+          ...headers,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ targetUid: uid, action }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Action failed");
       }
       await loadUsers();
     } catch (e: any) {

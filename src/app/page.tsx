@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { cookies } from "next/headers"
+import { getServerActor } from "@/lib/server-auth"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { 
   Brain, 
@@ -55,14 +55,8 @@ const features = [
   },
 ]
 
-export default function LandingPage() {
-  const sessionCookie = cookies().get("synapseos-session")?.value
-  let session: any = null
-  if (sessionCookie) {
-    try {
-      session = JSON.parse(sessionCookie)
-    } catch (e) {}
-  }
+export default async function LandingPage() {
+  const session = await getServerActor()
 
   const dashboardHref = session?.accountType === "user" ? "/dashboard" : "/staff/dashboard"
 

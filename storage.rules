@@ -1,13 +1,22 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    match /complaints/{allPaths=**} {
-      // Complaint visual evidence is readable by campus users and admins
-      allow read: if true;
-      // Writes require authenticated account and valid image content up to 10MB
-      allow write: if request.auth != null 
-                   && request.resource.size < 10 * 1024 * 1024
-                   && request.resource.contentType.matches('image/.*');
+    match /complaints/{folder}/{fileName} {
+      // Evidence images require authenticated user; download tokens still serve <img> URLs cleanly
+      allow read: if request.auth != null;
+
+      // Owners upload under complaints/{uid}/{file}; technicians upload after_* evidence under complaints/{complaintId}/{file}
+      allow write: if request.auth != null
+        && request.resource != null
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*')
+        && (folder == request.auth.uid || fileName.matches('after_.*'));
+
+      allow delete: if false;
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
     }
   }
 }

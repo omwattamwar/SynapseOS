@@ -1,54 +1,79 @@
-import { db } from "@/lib/firebase"
-import { collection, getDocs, getDoc, doc, query, where } from "firebase/firestore"
-import { cookies } from "next/headers"
-import { Clock, CheckCircle, FileText, AlertTriangle, Activity, ShieldCheck, Map as MapIcon, ChevronRight, PlusCircle, LayoutDashboard } from "lucide-react"
+import { getAdminDb } from "@/lib/firebase-admin"
+import { getServerActor } from "@/lib/server-auth"
+import { Clock, CheckCircle, FileText, AlertTriangle, Activity, Map as MapIcon, PlusCircle } from "lucide-react"
 import Link from "next/link"
 import { PageHeader } from "@/components/layout/PageHeader"
 
+interface DashboardComplaint {
+  id: string;
+  status?: string;
+  ai_severity?: string;
+  created_at?: string;
+  category?: string;
+  description?: string;
+  pointsAwarded?: number;
+  building?: string;
+  room?: string;
+}
+
 export default async function StudentDashboard() {
-  const sessionStr = cookies().get("synapseos-session")?.value;
-  const session = sessionStr ? JSON.parse(sessionStr) : null;
-  const user = { id: session?.uid };
+  const actor = await getServerActor();
+  const adminDb = getAdminDb();
 
-  let fullName = "Student"
-  if (user?.id) {
-    const profileSnap = await getDoc(doc(db, 'profiles', user.id));
-    if (profileSnap.exists()) {
-      fullName = profileSnap.data().full_name || "Student"
+  let fullName = actor?.full_name || "Student";
+  let allComplaints: DashboardComplaint[] = [];
+  let campusData: Array<{ status?: string; ai_severity?: string }> = [];
+
+  if (adminDb && actor?.uid) {
+    const [profileSnap, userComplaintsSnap, allCampusSnap] = await Promise.all([
+      adminDb.collection("profiles").doc(actor.uid).get(),
+      adminDb.collection("complaints").where("user_id", "==", actor.uid).get(),
+      adminDb.collection("complaints").get(),
+    ]);
+
+    if (profileSnap.exists) {
+      const pData = profileSnap.data() as Record<string, unknown>;
+      if (typeof pData.full_name === "string" && pData.full_name) {
+        fullName = pData.full_name;
+      }
     }
-  }
 
-  const firstName = fullName.split(' ')[0]
-
-  let allComplaints: Array<any> = []
-  if (user?.id) {
-    const q = query(
-      collection(db, 'complaints'),
-      where('user_id', '==', user.id)
+    allComplaints = userComplaintsSnap.docs.map((d) => ({
+      id: d.id,
+      ...(d.data() as Omit<DashboardComplaint, "id">),
+    }));
+    allComplaints.sort(
+      (a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
     );
-    const snapshot = await getDocs(q);
-    allComplaints = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-    allComplaints.sort((a,b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime());
-  }
-  
-  const inProgressCount = allComplaints.filter(c => ['open', 'assigned', 'in_progress'].includes(c.status)).length
-  const resolvedCount = allComplaints.filter(c => ['resolved', 'verified'].includes(c.status)).length
 
-  const allCampusSnap = await getDocs(collection(db, 'complaints'));
-  const allCampusComplaints = allCampusSnap.docs.map(d => d.data());
-  
-  let campusHealth = 100
-  const campusData = allCampusComplaints || []
-  const hasAnyData = campusData.length > 0
-  if (hasAnyData) {
-    const severityWeights: {[key: string]: number} = { CRITICAL: 10, HIGH: 7, MEDIUM: 4, LOW: 2 }
+    campusData = allCampusSnap.docs.map((d) => {
+      const data = d.data() as Record<string, unknown>;
+      return {
+        status: typeof data.status === "string" ? data.status : undefined,
+        ai_severity: typeof data.ai_severity === "string" ? data.ai_severity : undefined,
+      };
+    });
+  }
+
+  const firstName = fullName.split(" ")[0];
+  const inProgressCount = allComplaints.filter((c) =>
+    ["open", "submitted", "assigned", "in_progress", "need_more_time", "escalated"].includes(c.status || "")
+  ).length;
+  const resolvedCount = allComplaints.filter((c) =>
+    ["resolved", "resolved_pending_verification", "verified"].includes(c.status || "")
+  ).length;
+
+  const hasAnyData = campusData.length > 0;
+  let campusHealth = 100;
+  if (campusData.length > 0) {
+    const severityWeights: { [key: string]: number } = { CRITICAL: 10, HIGH: 7, MEDIUM: 4, LOW: 2 };
     const totalPenalty = campusData
-      .filter(c => !['resolved', 'verified'].includes(c.status))
-      .reduce((sum, c) => sum + (severityWeights[c.ai_severity] || 3), 0)
-    campusHealth = Math.max(0, Math.round(100 - Math.min(totalPenalty * 2, 100)))
+      .filter((c) => !["resolved", "resolved_pending_verification", "verified", "withdrawn", "spam"].includes(c.status || ""))
+      .reduce((sum, c) => sum + (severityWeights[c.ai_severity || ""] || 3), 0);
+    campusHealth = Math.max(0, Math.round(100 - Math.min(totalPenalty * 2, 100)));
   }
 
-  const recentActivity = allComplaints.slice(0, 5)
+  const recentActivity = allComplaints.slice(0, 5);
 
   return (
     <div className="mx-auto max-w-7xl pb-12">
@@ -139,7 +164,7 @@ export default async function StudentDashboard() {
                       </div>
                       <div className="flex flex-col items-end gap-2 shrink-0">
                         <div className="flex items-center gap-2">
-                          {complaint.pointsAwarded > 0 && (
+                          {(complaint.pointsAwarded ?? 0) > 0 && (
                             <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-400 border border-amber-300 dark:border-amber-700">
                               +{complaint.pointsAwarded} CC
                             </span>
@@ -148,7 +173,7 @@ export default async function StudentDashboard() {
                             ${complaint.status === 'open' ? 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 border border-amber-200 dark:border-amber-800' : ''}
                             ${complaint.status === 'resolved' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800' : ''}
                             ${complaint.status === 'in_progress' ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 border border-blue-200 dark:border-blue-800' : ''}
-                            ${['open', 'resolved', 'in_progress'].includes(complaint.status) ? '' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700'}
+                            ${['open', 'resolved', 'in_progress'].includes(complaint.status || '') ? '' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700'}
                           `}>
                             {complaint.status}
                           </span>

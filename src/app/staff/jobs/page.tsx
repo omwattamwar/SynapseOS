@@ -1,15 +1,7 @@
-import JobsClient from "./JobsClient"
-import { cookies } from "next/headers"
+import JobsClient from "./JobsClient";
+import { getServerActor } from "@/lib/server-auth";
 
-export default function JobsPage() {
-  const session = cookies().get("synapseos-session")?.value
-  let uid = ""
-  if (session) {
-    try {
-      uid = JSON.parse(session).uid
-    } catch(e) {}
-  }
-
-  return <JobsClient uid={uid} />
+export default async function JobsPage() {
+  const actor = await getServerActor();
+  return <JobsClient uid={actor?.uid || ""} />;
 }
-

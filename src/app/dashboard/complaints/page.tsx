@@ -1,15 +1,7 @@
-import ComplaintsClient from "./ComplaintsClient"
-import { cookies } from "next/headers"
+import ComplaintsClient from "./ComplaintsClient";
+import { getServerActor } from "@/lib/server-auth";
 
-export default function ComplaintsPage() {
-  const session = cookies().get("synapseos-session")?.value
-  let uid = ""
-  if (session) {
-    try {
-      uid = JSON.parse(session).uid
-    } catch(e) {}
-  }
-
-  return <ComplaintsClient uid={uid} />
+export default async function ComplaintsPage() {
+  const actor = await getServerActor();
+  return <ComplaintsClient uid={actor?.uid || ""} />;
 }
-

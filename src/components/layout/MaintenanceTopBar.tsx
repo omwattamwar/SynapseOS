@@ -3,17 +3,19 @@
 import { useEffect, useState } from "react"
 import { Moon, Sun, LogOut } from "lucide-react"
 import { useTheme } from "next-themes"
-import { db, auth } from "@/lib/firebase"
+import { db } from "@/lib/firebase"
 import { doc, getDoc, updateDoc } from "firebase/firestore"
-import { signOut } from "firebase/auth"
-import { useRouter } from "next/navigation"
+import { clientLogout } from "@/lib/client-auth"
 
-import { logout } from "@/app/login/actions"
+interface MaintenanceProfile {
+  id: string;
+  availability_status?: boolean | string;
+  full_name?: string;
+}
 
 export function MaintenanceTopBar({ uid }: { uid?: string }) {
   const { theme, setTheme } = useTheme()
-  const router = useRouter()
-  const [profile, setProfile] = useState<any>(null)
+  const [profile, setProfile] = useState<MaintenanceProfile | null>(null)
   const [isAvailable, setIsAvailable] = useState(true)
 
   useEffect(() => {
@@ -21,9 +23,13 @@ export function MaintenanceTopBar({ uid }: { uid?: string }) {
       if (uid) {
         const pDoc = await getDoc(doc(db, 'profiles', uid))
         if (pDoc.exists()) {
-          const p = { id: pDoc.id, ...pDoc.data() } as any
+          const p: MaintenanceProfile = { id: pDoc.id, ...(pDoc.data() as Omit<MaintenanceProfile, "id">) }
           setProfile(p)
-          setIsAvailable(p.availability_status ?? true)
+          setIsAvailable(
+            p.availability_status === undefined
+              ? true
+              : p.availability_status === true || p.availability_status === "available"
+          )
         }
       }
     }
@@ -32,14 +38,14 @@ export function MaintenanceTopBar({ uid }: { uid?: string }) {
 
   const toggleAvailability = async () => {
     if (!profile) return
-    const newState = !isAvailable
-    setIsAvailable(newState) // Optimistic update
-    await updateDoc(doc(db, 'profiles', profile.id), { availability_status: newState })
+    const nextBool = !isAvailable
+    const newStatus = nextBool ? "available" : "busy"
+    setIsAvailable(nextBool) // Optimistic update
+    await updateDoc(doc(db, 'profiles', profile.id), { availability_status: newStatus })
   }
 
   const handleLogout = async () => {
-    try { await signOut(auth) } catch(e) {}
-    await logout()
+    await clientLogout()
   }
 
   return (

@@ -1,17 +1,22 @@
-import { db } from "@/lib/firebase";
-import { collection, query, where, getDocs } from "firebase/firestore";
+import { requireAdminDb } from "@/lib/firebase-admin";
 
-export async function predictRoomFailures(roomId: string): Promise<{ riskScore: number; reasons: string[] }> {
+export async function predictRoomFailures(
+  roomId: string
+): Promise<{ riskScore: number; reasons: string[] }> {
   try {
-    const q = query(collection(db, "asset_history"), where("roomId", "==", roomId));
-    const snap = await getDocs(q);
-    
-    // Fallback: also check complaints for the room to make it robust
-    const q2 = query(collection(db, "complaints"), where("room_id", "==", roomId));
-    const snap2 = await getDocs(q2);
+    const adminDb = requireAdminDb();
+    const [snapCamel, snapSnake, snapComplaints] = await Promise.all([
+      adminDb.collection("asset_history").where("roomId", "==", roomId).get(),
+      adminDb.collection("asset_history").where("room_id", "==", roomId).get(),
+      adminDb.collection("complaints").where("room_id", "==", roomId).get(),
+    ]);
 
     const now = new Date();
-    const oneYearAgo = new Date(now.getFullYear() - 1, now.getMonth(), now.getDate());
+    const oneYearAgo = new Date(
+      now.getFullYear() - 1,
+      now.getMonth(),
+      now.getDate()
+    );
     const ninetyDaysAgo = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
     const currentMonth = now.getMonth();
 
@@ -19,23 +24,37 @@ export async function predictRoomFailures(roomId: string): Promise<{ riskScore: 
     let recent90Days = 0;
     let sameMonth = 0;
     const categories = new Set<string>();
+    const seenIds = new Set<string>();
 
-    const processDoc = (data: any) => {
-      const dateStr = data.date || data.createdAt || data.created_at || data.timestamp;
-      if (!dateStr) return;
-      const d = new Date(dateStr);
+    const processDoc = (id: string, data: Record<string, unknown>) => {
+      if (seenIds.has(id)) return;
+      seenIds.add(id);
+
+      const dateRaw =
+        data.date ||
+        data.repair_date ||
+        data.incident_date ||
+        data.createdAt ||
+        data.created_at ||
+        data.timestamp;
+      if (!dateRaw || typeof dateRaw !== "string") return;
+
+      const d = new Date(dateRaw);
       if (isNaN(d.getTime())) return;
 
       if (d >= oneYearAgo) {
         totalLast12Months++;
         if (d >= ninetyDaysAgo) recent90Days++;
         if (d.getMonth() === currentMonth) sameMonth++;
-        if (data.category) categories.add(data.category);
+        if (typeof data.category === "string" && data.category) {
+          categories.add(data.category);
+        }
       }
     };
 
-    snap.docs.forEach(doc => processDoc(doc.data()));
-    snap2.docs.forEach(doc => processDoc(doc.data()));
+    snapCamel.docs.forEach((d) => processDoc(`ah_${d.id}`, d.data()));
+    snapSnake.docs.forEach((d) => processDoc(`ah_${d.id}`, d.data()));
+    snapComplaints.docs.forEach((d) => processDoc(`c_${d.id}`, d.data()));
 
     let riskScore = 0;
     const reasons: string[] = [];
@@ -50,7 +69,7 @@ export async function predictRoomFailures(roomId: string): Promise<{ riskScore: 
     }
     if (sameMonth > 0) {
       riskScore += 20;
-      reasons.push(`Historical seasonal pattern detected in this month`);
+      reasons.push("Historical seasonal pattern detected in this month");
     }
     if (categories.size > 5) {
       riskScore += 10;
@@ -60,8 +79,9 @@ export async function predictRoomFailures(roomId: string): Promise<{ riskScore: 
     if (riskScore > 100) riskScore = 100;
 
     return { riskScore, reasons };
-  } catch (error: any) {
-    console.error("Prediction Error:", error.message);
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : String(error);
+    console.error("Prediction Error:", msg);
     return { riskScore: 0, reasons: [] };
   }
 }

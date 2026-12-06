@@ -2,19 +2,16 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, Radio, Map, BarChart3, Users, LogOut, Wrench, Clock, FileText, Brain, ShieldAlert, Download, Settings, MessageSquare, QrCode, User } from "lucide-react"
-import { auth } from "@/lib/firebase"
-import { signOut } from "firebase/auth"
-import { logout } from "@/app/login/actions"
+import { LayoutDashboard, Radio, Map, BarChart3, Users, LogOut, Wrench, Clock, FileText, Brain, Download, Settings, MessageSquare, QrCode, User, type LucideIcon } from "lucide-react"
+import { clientLogout } from "@/lib/client-auth"
 
 export function StaffSidebar({ role }: { role: string }) {
   const pathname = usePathname()
   const handleLogout = async () => {
-    try { await signOut(auth) } catch(e) {}
-    await logout()
+    await clientLogout()
   }
 
-  let navigation: any[] = []
+  let navigation: Array<{ name: string; href: string; icon: LucideIcon }> = []
   
   if (role === "maintenance") {
     navigation = [

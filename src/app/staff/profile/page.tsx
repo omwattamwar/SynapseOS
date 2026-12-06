@@ -1,15 +1,7 @@
-import StaffProfileClient from "./StaffProfileClient"
-import { cookies } from "next/headers"
+import StaffProfileClient from "./StaffProfileClient";
+import { getServerActor } from "@/lib/server-auth";
 
-export default function StaffProfilePage() {
-  const session = cookies().get("synapseos-session")?.value
-  let uid = ""
-  if (session) {
-    try {
-      uid = JSON.parse(session).uid
-    } catch(e) {}
-  }
-
-  return <StaffProfileClient uid={uid} />
+export default async function StaffProfilePage() {
+  const actor = await getServerActor();
+  return <StaffProfileClient uid={actor?.uid || ""} />;
 }
-

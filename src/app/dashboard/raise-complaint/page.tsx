@@ -151,42 +151,15 @@ export default function RaiseComplaint() {
           const user = auth.currentUser;
           if (user) {
             const timestamp = Date.now();
-            const ext = file.name.split('.').pop();
+            const ext = file.name.split('.').pop() || 'jpg';
             const filename = `${timestamp}_${Math.random().toString(36).substring(7)}.${ext}`;
             const storageRef = ref(storage, `complaints/${user.uid}/${filename}`);
             const snapshot = await uploadBytes(storageRef, file);
             const downloadUrl = await getDownloadURL(snapshot.ref);
             formData.append("imageUrl", downloadUrl);
           }
-        } catch (uploadError: any) {
-          console.error("Client image upload failed:", uploadError);
-          // Fallback: Compress image and convert to Base64 to save in Firestore since Storage is failing
-          const base64Url = await new Promise<string>((resolve) => {
-            const reader = new FileReader();
-            reader.onload = (e) => {
-              const img = new Image();
-              img.onload = () => {
-                const canvas = document.createElement('canvas');
-                const MAX_WIDTH = 800;
-                const MAX_HEIGHT = 800;
-                let width = img.width;
-                let height = img.height;
-                if (width > height) {
-                  if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
-                } else {
-                  if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; }
-                }
-                canvas.width = width;
-                canvas.height = height;
-                const ctx = canvas.getContext('2d');
-                ctx?.drawImage(img, 0, 0, width, height);
-                resolve(canvas.toDataURL('image/jpeg', 0.6));
-              };
-              img.src = e.target?.result as string;
-            };
-            reader.readAsDataURL(file);
-          });
-          formData.append("imageUrl", base64Url);
+        } catch (uploadError: unknown) {
+          console.warn("Client Storage upload failed; falling back to server evidence upload:", uploadError);
         }
       }
 

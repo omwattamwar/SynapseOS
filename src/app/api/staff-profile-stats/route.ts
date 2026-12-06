@@ -1,121 +1,183 @@
-import { NextResponse } from 'next/server';
-import { db } from '@/lib/firebase';
-import { collection, query, where, getDocs } from 'firebase/firestore';
+import { NextResponse } from "next/server";
+import { getAdminDb } from "@/lib/firebase-admin";
+import {
+  getServerActor,
+  isActorAdmin,
+  isActorStaff,
+  isActorSuperAdmin,
+} from "@/lib/server-auth";
 
-export const runtime = 'nodejs';
-export const dynamic = 'force-dynamic';
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   try {
-    const { searchParams } = new URL(request.url);
-    const uid = searchParams.get('uid');
-    const role = searchParams.get('role');
-
-    if (!uid || !role) {
-      return NextResponse.json({ error: 'Missing uid or role' }, { status: 400 });
+    const actor = await getServerActor(request);
+    if (!actor) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (!isActorStaff(actor)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
-    const complaintsRef = collection(db, 'complaints');
-    const stats: { label: string, value: string | number }[] = [];
+    const { searchParams } = new URL(request.url);
+    const uid = searchParams.get("uid") || actor.uid;
+    const role = searchParams.get("role") || actor.staffRole || actor.role;
 
-    if (role === 'maintenance') {
-      const q = query(complaintsRef, where('assigned_to', '==', uid));
-      const snaps = await getDocs(q);
-      const docs = snaps.docs.map(d => d.data());
+    if (!uid || !role) {
+      return NextResponse.json(
+        { error: "Missing uid or role" },
+        { status: 400 }
+      );
+    }
 
-      // Assigned Today
+    if (uid !== actor.uid && !isActorAdmin(actor)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+    if (role === "admin" && !isActorAdmin(actor)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+    if (role === "super_admin" && !isActorSuperAdmin(actor)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
+    const adminDb = getAdminDb();
+    if (!adminDb) {
+      return NextResponse.json({ stats: [] });
+    }
+
+    const complaintsRef = adminDb.collection("complaints");
+    const stats: { label: string; value: string | number }[] = [];
+
+    if (role === "maintenance") {
+      const snaps = await complaintsRef.where("assigned_to", "==", uid).get();
+      const docs = snaps.docs.map((d) => d.data());
+
       const today = new Date().toDateString();
-      const assignedToday = docs.filter(c => c.created_at && new Date(c.created_at).toDateString() === today).length;
+      const assignedToday = docs.filter(
+        (c) => c.created_at && new Date(c.created_at).toDateString() === today
+      ).length;
 
-      // Completed Total
-      const completed = docs.filter(c => c.status === 'resolved' || c.status === 'verified');
-      
-      // Avg Resolution Time
+      const completed = docs.filter(
+        (c) => c.status === "resolved" || c.status === "verified"
+      );
+
       let totalTime = 0;
       let timeCount = 0;
       let onTimeCount = 0;
-      
-      completed.forEach(c => {
+
+      completed.forEach((c) => {
         if (c.created_at && c.updated_at) {
           const start = new Date(c.created_at).getTime();
           const end = new Date(c.updated_at).getTime();
           if (end > start) {
-            totalTime += (end - start);
+            totalTime += end - start;
             timeCount++;
           }
         }
         if (c.sla_deadline && c.updated_at) {
-          if (new Date(c.updated_at).getTime() <= new Date(c.sla_deadline).getTime()) {
+          if (
+            new Date(c.updated_at).getTime() <=
+            new Date(c.sla_deadline).getTime()
+          ) {
             onTimeCount++;
           }
         }
       });
 
-      const avgRes = timeCount > 0 ? (totalTime / timeCount / (1000 * 60 * 60)).toFixed(1) : "—";
-      const onTimeRate = completed.length > 0 ? Math.round((onTimeCount / completed.length) * 100) + "%" : "—";
+      const avgRes =
+        timeCount > 0 ? (totalTime / timeCount / (1000 * 60 * 60)).toFixed(1) : "—";
+      const onTimeRate =
+        completed.length > 0
+          ? Math.round((onTimeCount / completed.length) * 100) + "%"
+          : "—";
 
       stats.push(
         { label: "Assigned Today", value: assignedToday || "—" },
         { label: "Completed Total", value: completed.length || "—" },
-        { label: "Avg Resolution Time", value: avgRes !== "—" ? `${avgRes}h` : "—" },
+        {
+          label: "Avg Resolution Time",
+          value: avgRes !== "—" ? `${avgRes}h` : "—",
+        },
         { label: "On-Time Rate", value: onTimeRate }
       );
-    } else if (role === 'admin') {
-      const snaps = await getDocs(complaintsRef);
-      const docs = snaps.docs.map(d => d.data());
+    } else if (role === "admin") {
+      const snaps = await complaintsRef.get();
+      const docs = snaps.docs.map((d) => d.data());
 
-      // Complaints Managed (status != 'open')
-      const managed = docs.filter(c => c.status !== 'open').length;
-      
-      // Active Escalations
-      const escalations = docs.filter(c => c.status === 'escalated').length;
+      const managed = docs.filter(
+        (c) => c.status !== "open" && c.status !== "submitted"
+      ).length;
+      const escalations = docs.filter((c) => c.status === "escalated").length;
 
-      // Avg Response Time (created to assigned)
       let totalTime = 0;
       let timeCount = 0;
-      docs.forEach(c => {
+      docs.forEach((c) => {
         if (c.created_at && c.updated_at && c.assigned_to) {
-          // Approximate assigned_at as updated_at for simplification in this prototype
           const start = new Date(c.created_at).getTime();
           const end = new Date(c.updated_at).getTime();
           if (end > start) {
-            totalTime += (end - start);
+            totalTime += end - start;
             timeCount++;
           }
         }
       });
-      const avgRes = timeCount > 0 ? (totalTime / timeCount / (1000 * 60 * 60)).toFixed(1) : "—";
+      const avgRes =
+        timeCount > 0 ? (totalTime / timeCount / (1000 * 60 * 60)).toFixed(1) : "—";
 
-      // Departments
-      const depts = new Set(docs.filter(c => c.status !== 'resolved' && c.status !== 'verified' && c.department).map(c => c.department));
+      const depts = new Set(
+        docs
+          .filter(
+            (c) =>
+              c.status !== "resolved" &&
+              c.status !== "verified" &&
+              c.department
+          )
+          .map((c) => c.department)
+      );
 
       stats.push(
         { label: "Complaints Managed", value: managed || "—" },
         { label: "Active Escalations", value: escalations || "—" },
-        { label: "Avg Response Time", value: avgRes !== "—" ? `${avgRes}h` : "—" },
+        {
+          label: "Avg Response Time",
+          value: avgRes !== "—" ? `${avgRes}h` : "—",
+        },
         { label: "Departments", value: depts.size || "—" }
       );
-    } else if (role === 'super_admin') {
-      const cSnaps = await getDocs(complaintsRef);
-      const cDocs = cSnaps.docs.map(d => d.data());
-      
-      const total = cDocs.length;
-      const resolved = cDocs.filter(c => c.status === 'resolved' || c.status === 'verified').length;
-      const resRate = total > 0 ? Math.round((resolved / total) * 100) + "%" : "—";
+    } else if (role === "super_admin") {
+      const [cSnaps, pSnaps, rSnaps] = await Promise.all([
+        complaintsRef.get(),
+        adminDb
+          .collection("profiles")
+          .where("accountType", "==", "staff")
+          .get(),
+        adminDb.collection("rooms").get(),
+      ]);
 
-      const pSnaps = await getDocs(query(collection(db, 'profiles'), where('accountType', '==', 'staff')));
+      const cDocs = cSnaps.docs.map((d) => d.data());
+      const total = cDocs.length;
+      const resolved = cDocs.filter(
+        (c) => c.status === "resolved" || c.status === "verified"
+      ).length;
+      const resRate =
+        total > 0 ? Math.round((resolved / total) * 100) + "%" : "—";
+
       const activeStaff = pSnaps.size;
 
       let roomHealthTotal = 0;
       let roomHealthCount = 0;
-      const rSnaps = await getDocs(collection(db, 'rooms'));
-      rSnaps.docs.forEach(r => {
-        if (r.data().health_score) {
-          roomHealthTotal += r.data().health_score;
+      rSnaps.docs.forEach((r) => {
+        const h = r.data().health_score;
+        if (typeof h === "number") {
+          roomHealthTotal += h;
           roomHealthCount++;
         }
       });
-      const campusHealth = roomHealthCount > 0 ? Math.round(roomHealthTotal / roomHealthCount) + "%" : "—";
+      const campusHealth =
+        roomHealthCount > 0
+          ? Math.round(roomHealthTotal / roomHealthCount) + "%"
+          : "—";
 
       stats.push(
         { label: "Total Complaints", value: total || "—" },
@@ -126,9 +188,9 @@ export async function GET(request: Request) {
     }
 
     return NextResponse.json({ stats });
-  } catch (error: any) {
-    console.error("Staff Stats API Error:", error.message);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : String(error);
+    console.error("Staff Stats API Error:", msg);
+    return NextResponse.json({ error: msg }, { status: 500 });
   }
 }
-

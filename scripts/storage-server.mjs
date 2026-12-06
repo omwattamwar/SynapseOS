@@ -33,9 +33,37 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
 
   try {
-    // 1. Resumable upload start: POST /v0/b/:bucket/o?name=...
+    // 1. Upload start or simple media upload: POST /v0/b/:bucket/o?name=...
     if (req.method === 'POST' && url.pathname.includes('/o') && !url.searchParams.has('upload_id')) {
       const contentType = req.headers['content-type'] || '';
+
+      // Case A0: Direct media upload (uploadType=media)
+      if (url.searchParams.get('uploadType') === 'media') {
+        const chunks = [];
+        for await (const chunk of req) chunks.push(chunk);
+        const fileBuffer = Buffer.concat(chunks);
+
+        const rawName = url.searchParams.get('name') || 'unnamed';
+        let decodedName = rawName;
+        try { decodedName = decodeURIComponent(rawName); } catch (e) {}
+
+        const fileBase = getSafeFile(decodedName);
+        fs.writeFileSync(fileBase, fileBuffer);
+
+        const token = 'token_' + Date.now() + '_' + Math.random().toString(36).substring(7);
+        const meta = {
+          name: decodedName,
+          bucket: 'synapseos-2cc86.firebasestorage.app',
+          contentType: contentType || 'image/jpeg',
+          size: fileBuffer.length.toString(),
+          downloadTokens: token
+        };
+        fs.writeFileSync(fileBase + '.meta.json', JSON.stringify(meta));
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(meta));
+        return;
+      }
 
       // Case A: Multipart upload (web SDK uploadBytesResumable default)
       if (contentType.includes('multipart/related')) {

@@ -1,19 +1,17 @@
 "use client"
 
 import { useEffect, useState, useRef } from "react"
-import { Moon, Sun, LogOut, Bell, Building, User } from "lucide-react"
+import { Moon, Sun, Bell, Building, User } from "lucide-react"
 import { useTheme } from "next-themes"
-import { db, auth } from "@/lib/firebase"
+import { db } from "@/lib/firebase"
 import { collection, query, where, getDocs, doc, getDoc } from "firebase/firestore"
-import { signOut } from "firebase/auth"
 import { useRouter } from "next/navigation"
-
-import { logout } from "@/app/login/actions"
+import { clientLogout } from "@/lib/client-auth"
 
 export function StaffTopBar({ uid, staffRole }: { uid?: string, staffRole?: string }) {
   const { theme, setTheme } = useTheme()
   const router = useRouter()
-  const [profile, setProfile] = useState<any>(null)
+  const [profile, setProfile] = useState<{ full_name?: string } | null>(null)
   const [escalations, setEscalations] = useState(0)
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
@@ -45,8 +43,7 @@ export function StaffTopBar({ uid, staffRole }: { uid?: string, staffRole?: stri
   }, [])
 
   const handleLogout = async () => {
-    try { await signOut(auth) } catch(e) {}
-    await logout()
+    await clientLogout()
   }
 
   // Determine badge styling based on role

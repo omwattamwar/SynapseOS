@@ -33,17 +33,13 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import NeedMoreTimeModal from "./NeedMoreTimeModal";
-import { 
-  getComplaintBeforeImageUrl, 
-  getComplaintAfterImageUrl, 
-  getStatusDisplay 
-} from "@/lib/complaint-utils";
+import { getComplaintBeforeImageUrl, getComplaintAfterImageUrl, getStatusDisplay } from "@/lib/complaint-utils";
+import { getClientAuthHeaders } from "@/lib/client-auth";
 
 export default function MaintenanceJobDetail({ params }: { params: { id: string } }) {
   const [c, setC] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [locations, setLocations] = useState<Record<string, string>>({});
-  const [reporter, setReporter] = useState<any>(null);
   const [timeLeft, setTimeLeft] = useState<string>("—");
   const [chronicIssue, setChronicIssue] = useState<boolean>(false);
 
@@ -98,24 +94,13 @@ export default function MaintenanceJobDetail({ params }: { params: { id: string 
           const data = { id: docSnap.id, ...docSnap.data() } as any;
           setC(data);
 
-          if (data.user_id && !reporter) {
-            try {
-              const profileSnap = await doc(db, "profiles", data.user_id);
-              // fetch profile if needed
-            } catch {}
-          }
-
           // Infrastructure Memory Check
           if (data.room_id && data.category) {
             try {
-              const eightMonthsAgo = new Date();
-              eightMonthsAgo.setMonth(eightMonthsAgo.getMonth() - 8);
-
               const qHistory = query(
                 collection(db, "asset_history"),
                 where("room_id", "==", data.room_id),
-                where("category", "==", data.category),
-                where("incident_date", ">=", eightMonthsAgo.toISOString())
+                where("category", "==", data.category)
               );
               const countSnap = await getCountFromServer(qHistory);
               if (countSnap.data().count >= 2) {
@@ -124,6 +109,24 @@ export default function MaintenanceJobDetail({ params }: { params: { id: string 
             } catch {
               setChronicIssue(false);
             }
+          }
+
+          // Phase 8: Maintenance Decision Support
+          setMdsLoading(true);
+          try {
+            const headers = await getClientAuthHeaders();
+            const mdsRes = await fetch("/api/maintenance-decision", {
+              method: "POST",
+              headers: { ...headers, "Content-Type": "application/json" },
+              body: JSON.stringify({ complaint: data }),
+            });
+            if (mdsRes.ok) {
+              setMds(await mdsRes.json());
+            }
+          } catch {
+            // Optional decision support
+          } finally {
+            setMdsLoading(false);
           }
         } else {
           setC(null);
@@ -779,6 +782,51 @@ export default function MaintenanceJobDetail({ params }: { params: { id: string 
               </p>
               {c.user_email && <p className="text-xs text-slate-500 mt-0.5">{c.user_email}</p>}
             </div>
+          </div>
+
+          {/* Phase 8: Maintenance Decision Support */}
+          <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="font-semibold text-slate-900 dark:text-white flex items-center text-xs uppercase tracking-wider">
+                <BrainCircuit className="mr-2 h-4 w-4 text-indigo-500" /> Decision Support
+              </h3>
+              {mds?.priority?.tier && (
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                  {mds.priority.tier} ({mds.priority.score}/100)
+                </span>
+              )}
+            </div>
+            {mdsLoading && !mds ? (
+              <p className="text-xs text-slate-400">Calculating priority guidance...</p>
+            ) : mds ? (
+              <div className="space-y-2.5 text-xs">
+                {Array.isArray(mds.driving_factors) && mds.driving_factors.length > 0 && (
+                  <div>
+                    <p className="font-semibold text-slate-600 dark:text-slate-300 mb-1">Driving Factors</p>
+                    <ul className="list-disc list-inside space-y-0.5 text-slate-500 dark:text-slate-400">
+                      {mds.driving_factors.map((f: string, idx: number) => (
+                        <li key={idx}>{f}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {Array.isArray(mds.guidance) && mds.guidance.length > 0 && (
+                  <div>
+                    <p className="font-semibold text-slate-600 dark:text-slate-300 mb-1">Field Guidance</p>
+                    <ul className="list-disc list-inside space-y-0.5 text-slate-500 dark:text-slate-400">
+                      {mds.guidance.map((g: string, idx: number) => (
+                        <li key={idx}>{g}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <p className="text-[11px] text-slate-400 italic pt-1 border-t border-slate-100 dark:border-slate-800">
+                  {mds.notice || "Recommendation — human review required."}
+                </p>
+              </div>
+            ) : (
+              <p className="text-xs text-slate-400">Decision support unavailable for this ticket.</p>
+            )}
           </div>
         </div>
       </div>

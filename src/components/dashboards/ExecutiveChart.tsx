@@ -19,9 +19,9 @@ export default function ExecutiveChart({ complaints, type }: { complaints: any[]
     const dateStr = d.toISOString().split('T')[0]
     
     // find complaints created on this day (decrease health)
-    const createdToday = complaints.filter(c => c.created_at.startsWith(dateStr)).length
+    const createdToday = complaints.filter(c => typeof c.created_at === 'string' && c.created_at.startsWith(dateStr)).length
     // find complaints resolved on this day (increase health)
-    const resolvedToday = complaints.filter(c => c.updated_at.startsWith(dateStr) && ['resolved','verified'].includes(c.status)).length
+    const resolvedToday = complaints.filter(c => typeof c.updated_at === 'string' && c.updated_at.startsWith(dateStr) && ['resolved', 'resolved_pending_verification', 'verified'].includes(c.status)).length
 
     currentHealth = Math.min(100, Math.max(0, currentHealth - (createdToday * 0.5) + (resolvedToday * 1.2)))
     

@@ -2,24 +2,28 @@
 
 import { Activity, Bell, LogOut, PanelLeft, Settings, User } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { db, auth } from "@/lib/firebase"
-import { collection, query, where, orderBy, limit, getDocs, doc, getDoc } from "firebase/firestore"
-import { signOut } from "firebase/auth"
-import { useRouter, usePathname } from "next/navigation"
+import { db } from "@/lib/firebase"
+import { collection, query, where, getDocs, doc, getDoc } from "firebase/firestore"
+import { usePathname } from "next/navigation"
 import { useEffect, useState, useRef } from "react"
 import Link from "next/link"
+import { clientLogout } from "@/lib/client-auth"
 
-import { logout } from "@/app/login/actions"
+interface StudentNotificationItem {
+  id: string;
+  category?: string;
+  status?: string;
+  updated_at?: string;
+}
 
 export function StudentTopBar({ uid }: { uid?: string }) {
-  const router = useRouter()
   const pathname = usePathname()
   const [notificationCount, setNotificationCount] = useState(0)
   const [initials, setInitials] = useState<string>("U")
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
   
   const [showNotifications, setShowNotifications] = useState(false)
-  const [notifications, setNotifications] = useState<any[]>([])
+  const [notifications, setNotifications] = useState<StudentNotificationItem[]>([])
   const [showProfileMenu, setShowProfileMenu] = useState(false)
 
   const [userRoleTitle, setUserRoleTitle] = useState<string>("Student")
@@ -48,8 +52,11 @@ export function StudentTopBar({ uid }: { uid?: string }) {
         where('user_id', '==', uid)
       )
       const cSnap = await getDocs(q)
-      const allDocs = cSnap.docs.map(d => ({ id: d.id, ...d.data() } as any))
-      const filtered = allDocs.filter(d => ['assigned', 'in_progress', 'resolved'].includes(d.status))
+      const allDocs: StudentNotificationItem[] = cSnap.docs.map(d => ({
+        id: d.id,
+        ...(d.data() as Omit<StudentNotificationItem, "id">),
+      }))
+      const filtered = allDocs.filter(d => ['assigned', 'in_progress', 'resolved'].includes(d.status || ''))
       filtered.sort((a, b) => {
         const aTime = a.updated_at ? new Date(a.updated_at).getTime() : 0
         const bTime = b.updated_at ? new Date(b.updated_at).getTime() : 0
@@ -80,8 +87,7 @@ export function StudentTopBar({ uid }: { uid?: string }) {
   }, [])
 
   const handleLogout = async () => {
-    try { await signOut(auth) } catch(e) {}
-    await logout()
+    await clientLogout()
   }
 
   // Generate breadcrumb

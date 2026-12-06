@@ -1,0 +1,182 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function profilePath() {
+      return /databases/$(database)/documents/profiles/$(request.auth.uid);
+    }
+
+    function profileExists() {
+      return isSignedIn() && exists(profilePath());
+    }
+
+    function myProfile() {
+      return get(profilePath()).data;
+    }
+
+    function isActive() {
+      return profileExists() && myProfile().disabled != true;
+    }
+
+    function isStaffRole() {
+      return isActive() && (
+        myProfile().accountType == 'staff' ||
+        myProfile().role in ['maintenance', 'admin', 'super_admin'] ||
+        myProfile().staffRole in ['maintenance', 'admin', 'super_admin']
+      );
+    }
+
+    function isMaintenance() {
+      return isStaffRole() && (
+        myProfile().staffRole == 'maintenance' ||
+        myProfile().role == 'maintenance'
+      );
+    }
+
+    function isAdmin() {
+      return isStaffRole() && (
+        myProfile().staffRole in ['admin', 'super_admin'] ||
+        myProfile().role in ['admin', 'super_admin']
+      );
+    }
+
+    function isSuperAdmin() {
+      return isStaffRole() && (
+        myProfile().staffRole == 'super_admin' ||
+        myProfile().role == 'super_admin'
+      );
+    }
+
+    // Standard self-registered Student / Faculty users cannot assign staff roles or initial coins/trust abuse
+    function isSelfRegistrableUser(data) {
+      return data.accountType == 'user'
+        && (!('staffRole' in data) || data.staffRole == null)
+        && data.userType in ['student', 'faculty']
+        && data.role in ['student', 'faculty']
+        && data.role == data.userType
+        && data.disabled != true
+        && (!('campusCoins' in data) || data.campusCoins == 0)
+        && (!('trustScore' in data) || data.trustScore == 70);
+    }
+
+    function unchangedPrivilegedProfileFields() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+        'role',
+        'staffRole',
+        'accountType',
+        'userType',
+        'disabled',
+        'campusCoins',
+        'trustScore',
+        'reportsSubmitted',
+        'reportsResolved',
+        'uid'
+      ]);
+    }
+
+    // 1. User Profiles
+    match /profiles/{uid} {
+      allow get: if isSignedIn() && (request.auth.uid == uid || isStaffRole());
+      allow list: if isStaffRole();
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && isSelfRegistrableUser(request.resource.data);
+      allow update: if isSuperAdmin() || (
+        isActive()
+        && request.auth.uid == uid
+        && unchangedPrivilegedProfileFields()
+      );
+      allow delete: if isSuperAdmin();
+    }
+
+    // 2. Complaints
+    match /complaints/{complaintId} {
+      allow read: if isActive() && (
+        isAdmin()
+        || resource.data.user_id == request.auth.uid
+        || (isMaintenance() && (
+          resource.data.assigned_to == request.auth.uid ||
+          resource.data.assignedToUid == request.auth.uid
+        ))
+      );
+
+      // Creation must pass through Server Action (Admin SDK) for rate limiting, SLA, and reward integrity
+      allow create: if false;
+
+      // Owners may only withdraw their own open/submitted complaints; Admins may manage operational transitions
+      allow update: if isActive() && (
+        isAdmin()
+        || (
+          resource.data.user_id == request.auth.uid
+          && resource.data.status in ['submitted', 'open']
+          && request.resource.data.status == 'withdrawn'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updated_at'])
+        )
+      );
+
+      allow delete: if isSuperAdmin();
+    }
+
+    // 3. Campus Digital Twin Topology
+    match /buildings/{buildingId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /floors/{floorId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /rooms/{roomId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // 4. Immutable Infrastructure Asset History (written via Admin SDK)
+    match /asset_history/{entryId} {
+      allow read: if isStaffRole();
+      allow create, update, delete: if false;
+    }
+
+    // 5. Immutable Campus Coins Transactions Ledger (written via Admin SDK)
+    match /transactions/{txId} {
+      allow read: if isActive() && (
+        resource.data.userId == request.auth.uid || isAdmin()
+      );
+      allow create, update, delete: if false;
+    }
+
+    // 6. Notifications (created via Admin SDK; recipients can read and mark read)
+    match /notifications/{notificationId} {
+      allow read: if isActive() && (
+        isAdmin()
+        || resource.data.userId == request.auth.uid
+        || (isMaintenance() && resource.data.targetRole == 'maintenance')
+      );
+      allow create, delete: if false;
+      allow update: if isActive()
+        && (
+          isAdmin()
+          || resource.data.userId == request.auth.uid
+          || (isMaintenance() && resource.data.targetRole == 'maintenance')
+        )
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+    }
+
+    // 7. SLA Breaches (system-managed via Admin SDK)
+    match /sla_breaches/{breachId} {
+      allow read: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // Deny everything else by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

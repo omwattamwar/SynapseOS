@@ -54,14 +54,13 @@ export default function ConversationalReport() {
     try {
       const formData = new FormData();
       formData.append('category', finalData.category);
-      formData.append('description', finalData.description);
-      // We don't have building/room IDs perfectly mapped from string in chat, 
-      // but we will append the location string to description, or let action handle it.
-      formData.append('description', `Location: ${finalData.location}\n\n${finalData.description}`);
-      formData.append('building_id', 'Unknown');
-      formData.append('room_id', 'Unknown');
-      // Pass the AI determined severity to the description as well for context
-      formData.append('description', `Location: ${finalData.location}\nSeverity: ${finalData.severity}\n\n${finalData.description}`);
+      formData.append('buildingId', finalData.location || 'Campus');
+      formData.append('floorId', '');
+      formData.append('roomId', finalData.location || 'General');
+      formData.append(
+        'description',
+        `Location: ${finalData.location || 'Not specified'}\nReported Severity: ${finalData.severity || 'MEDIUM'}\n\n${finalData.description || ''}`
+      );
 
       const result = await submitComplaint(formData);
       if (result.error) throw new Error(result.error);

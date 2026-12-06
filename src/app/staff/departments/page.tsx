@@ -21,8 +21,9 @@ export default function DepartmentPerformance() {
       const profMap: Record<string, string> = {}
       profsSnap.docs.forEach(p => {
         const data = p.data()
-        if (data.raw_user_meta_data?.department) {
-          profMap[p.id] = data.raw_user_meta_data.department
+        const dept = data.department || data.raw_user_meta_data?.department
+        if (dept) {
+          profMap[p.id] = dept
         }
       })
 
@@ -44,7 +45,7 @@ export default function DepartmentPerformance() {
         
         if (c.status === 'escalated') stat.escalations++
         
-        if (['resolved', 'verified'].includes(c.status)) {
+        if (['resolved', 'resolved_pending_verification', 'verified'].includes(c.status)) {
           stat.completed++
           const resMs = new Date(c.updated_at).getTime() - new Date(c.created_at).getTime()
           stat.totalMs += resMs

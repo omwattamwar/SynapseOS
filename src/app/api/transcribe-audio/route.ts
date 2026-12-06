@@ -1,16 +1,23 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenAI } from '@google/genai';
+import { getServerActor } from '@/lib/server-auth';
 
 export const runtime = 'nodejs';
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
-
 export async function POST(req: Request) {
-  console.log('Gemini key loaded:', process.env.GEMINI_API_KEY ? 'YES' : 'NO');
   try {
+    const actor = await getServerActor(req);
+    if (!actor) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (!process.env.GEMINI_API_KEY) {
+      return NextResponse.json({ error: 'GEMINI_API_KEY is not configured' }, { status: 503 });
+    }
+
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     const formData = await req.formData();
-    const file = formData.get('audio') as Blob;
-    const language = formData.get('language') as string || 'English';
+    const file = formData.get('audio') as Blob | null;
+    const language = (formData.get('language') as string) || 'English';
 
     if (!file) {
       return NextResponse.json({ error: 'No audio file provided' }, { status: 400 });
@@ -27,7 +34,7 @@ export async function POST(req: Request) {
     const prompt = `Transcribe the following audio accurately in the original language (${language}). Do not output anything other than the exact transcript.`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.6-flash',
+      model: 'gemini-3.5-flash-lite',
       contents: [
         prompt,
         {
@@ -42,10 +49,10 @@ export async function POST(req: Request) {
     const transcript = response.text?.trim() || '';
     return NextResponse.json({ transcript });
 
-  } catch (error: any) {
-    console.error('GEMINI FULL ERROR:', error);
-    console.error('GEMINI ERROR MESSAGE:', error.message);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Transcription failed';
+    console.error('TRANSCRIBE AUDIO ERROR:', message);
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 

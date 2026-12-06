@@ -1,15 +1,7 @@
-import HistoryClient from "./HistoryClient"
-import { cookies } from "next/headers"
+import HistoryClient from "./HistoryClient";
+import { getServerActor } from "@/lib/server-auth";
 
-export default function HistoryPage() {
-  const session = cookies().get("synapseos-session")?.value
-  let uid = ""
-  if (session) {
-    try {
-      uid = JSON.parse(session).uid
-    } catch(e) {}
-  }
-
-  return <HistoryClient uid={uid} />
+export default async function HistoryPage() {
+  const actor = await getServerActor();
+  return <HistoryClient uid={actor?.uid || ""} />;
 }
-

@@ -1,40 +1,51 @@
-import { db } from "@/lib/firebase";
-import { doc, getDoc, updateDoc, addDoc, collection } from "firebase/firestore";
+import { requireAdminDb } from "@/lib/firebase-admin";
 import { calculateBreachProbability } from "./sla-predictor";
 
 export async function checkAndEscalate(complaintId: string): Promise<void> {
   try {
-    const complaintRef = doc(db, 'complaints', complaintId);
-    const snap = await getDoc(complaintRef);
-    if (!snap.exists()) return;
-    
-    const complaint = snap.data();
-    if (complaint.status?.toLowerCase() === 'escalated') return;
+    const adminDb = requireAdminDb();
+    const complaintRef = adminDb.collection("complaints").doc(complaintId);
+    const snap = await complaintRef.get();
+    if (!snap.exists) return;
+
+    const complaint = snap.data() as Record<string, unknown>;
+    if (
+      typeof complaint.status === "string" &&
+      complaint.status.toLowerCase() === "escalated"
+    ) {
+      return;
+    }
 
     const probability = await calculateBreachProbability(complaint);
-    
+
     if (probability > 85) {
-      await updateDoc(complaintRef, {
-        status: 'escalated',
-        escalatedAt: new Date().toISOString(),
-        escalationReason: 'AUTO: SLA breach probability exceeded 85%',
-        updated_at: new Date().toISOString()
+      const nowIso = new Date().toISOString();
+      await complaintRef.update({
+        status: "escalated",
+        escalatedAt: nowIso,
+        escalated_at: nowIso,
+        escalationReason: "AUTO: SLA breach probability exceeded 85%",
+        escalation_reason: "AUTO: SLA breach probability exceeded 85%",
+        updated_at: nowIso,
       });
 
-      // Add a notification document to `notifications` collection for all Admin users
-      // Note: We might assume admins listen to 'ADMIN' target role or global.
-      await addDoc(collection(db, 'notifications'), {
-        title: 'Auto-Escalation Alert',
+      await adminDb.collection("notifications").add({
+        title: "Auto-Escalation Alert",
         message: `Complaint ${complaintId} has been auto-escalated (SLA Breach Probability: ${probability}%).`,
-        type: 'ESCALATION',
-        target_role: 'ADMIN',
-        created_at: new Date().toISOString(),
-        read: false
+        type: "ESCALATION",
+        userId: null,
+        targetRole: "admin",
+        target_role: "ADMIN",
+        complaintId,
+        createdAt: nowIso,
+        created_at: nowIso,
+        read: false,
       });
-      
-      console.log(`[Auto-Escalate] Escalated complaint ${complaintId} with probability ${probability}%`);
     }
   } catch (error) {
-    console.error(`[Auto-Escalate] Error escalating complaint ${complaintId}:`, error);
+    console.error(
+      `[Auto-Escalate] Error escalating complaint ${complaintId}:`,
+      error
+    );
   }
 }

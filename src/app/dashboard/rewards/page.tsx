@@ -1,8 +1,10 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { db } from "@/lib/firebase"
-import { doc, getDoc, updateDoc, collection, getDocs, query, where, orderBy, addDoc, serverTimestamp } from "firebase/firestore"
+import { useState, useEffect, useCallback } from "react"
+import { auth, db } from "@/lib/firebase"
+import { onAuthStateChanged } from "firebase/auth"
+import { doc, getDoc, collection, getDocs, query, where } from "firebase/firestore"
+import { getClientAuthHeaders } from "@/lib/client-auth"
 import { Gift, Coins, ShieldCheck, History, CheckCircle, AlertTriangle, ArrowRight } from "lucide-react"
 
 export default function RewardsPage() {
@@ -21,42 +23,39 @@ export default function RewardsPage() {
     { id: 'voucher_1000', title: '1000 CC Voucher', cost: 1000, desc: 'Premium library privileges' },
   ]
 
-  useEffect(() => {
-    async function loadData() {
-      try {
-        const sessionStr = document.cookie.split('; ').find(row => row.startsWith('synapseos-session='))?.split('=')[1];
-        const session = sessionStr ? JSON.parse(decodeURIComponent(sessionStr)) : null;
-        if (!session?.uid) {
-          setLoading(false);
-          return;
-        }
-
-        const userRef = doc(db, 'profiles', session.uid);
-        const userSnap = await getDoc(userRef);
-        if (userSnap.exists()) {
-          setProfile({ id: userSnap.id, ...userSnap.data() });
-        }
-
-        const qTx = query(
-          collection(db, 'transactions'),
-          where('userId', '==', session.uid)
-        );
-        const txSnap = await getDocs(qTx);
-        const txs = txSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-        txs.sort((a: any, b: any) => {
-          const aTime = a.date?.toMillis?.() || new Date(a.date).getTime();
-          const bTime = b.date?.toMillis?.() || new Date(b.date).getTime();
-          return bTime - aTime;
-        });
-        setTransactions(txs);
-        
-      } catch (e) {
-        console.error("Failed to load rewards data", e);
+  const loadRewardsForUid = useCallback(async (uid: string) => {
+    try {
+      const userSnap = await getDoc(doc(db, 'profiles', uid));
+      if (userSnap.exists()) {
+        setProfile({ id: userSnap.id, ...userSnap.data() });
       }
+
+      const qTx = query(collection(db, 'transactions'), where('userId', '==', uid));
+      const txSnap = await getDocs(qTx);
+      const txs = txSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      txs.sort((a: any, b: any) => {
+        const aTime = a.date?.toMillis?.() || new Date(a.date || 0).getTime();
+        const bTime = b.date?.toMillis?.() || new Date(b.date || 0).getTime();
+        return bTime - aTime;
+      });
+      setTransactions(txs);
+    } catch (e) {
+      console.error("Failed to load rewards data", e);
+    } finally {
       setLoading(false);
     }
-    loadData();
   }, []);
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (user) => {
+      if (user?.uid) {
+        loadRewardsForUid(user.uid);
+      } else {
+        setLoading(false);
+      }
+    });
+    return () => unsub();
+  }, [loadRewardsForUid]);
 
   const handleRedeem = async (reward: typeof REWARDS[0]) => {
     if (!profile) return;
@@ -64,42 +63,27 @@ export default function RewardsPage() {
     if (currentCoins < reward.cost) return;
 
     try {
-      const code = Math.random().toString(36).substring(2, 10).toUpperCase();
-      const newCoins = currentCoins - reward.cost;
-
-      await updateDoc(doc(db, 'profiles', profile.id), {
-        campusCoins: newCoins
+      const headers = await getClientAuthHeaders();
+      const res = await fetch('/api/rewards/redeem', {
+        method: 'POST',
+        headers: {
+          ...headers,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ rewardId: reward.id }),
       });
 
-      await addDoc(collection(db, 'transactions'), {
-        userId: profile.id,
-        amount: -reward.cost,
-        type: 'spend',
-        reason: `Redeemed ${reward.title}`,
-        code: code,
-        date: serverTimestamp()
-      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to redeem reward.');
+      }
 
-      setProfile({ ...profile, campusCoins: newCoins });
-      setRedeemCode(code);
+      setProfile({ ...profile, campusCoins: data.campusCoins });
+      setRedeemCode(data.code);
       setToast({ message: "Successfully redeemed!", type: 'success' });
-      
-      // Refresh transactions
-        const qTx = query(
-          collection(db, 'transactions'),
-          where('userId', '==', profile.id)
-        );
-        const txSnap = await getDocs(qTx);
-        const newTxs = txSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-        newTxs.sort((a: any, b: any) => {
-          const aTime = a.date?.toMillis?.() || new Date(a.date).getTime();
-          const bTime = b.date?.toMillis?.() || new Date(b.date).getTime();
-          return bTime - aTime;
-        });
-        setTransactions(newTxs);
-      
+      await loadRewardsForUid(profile.id);
     } catch (e: any) {
-      setToast({ message: e.message, type: 'error' });
+      setToast({ message: e.message || 'Redemption failed.', type: 'error' });
     }
   }
 
