@@ -1,0 +1,4 @@
+Model,Micro F1,Macro F1,Weighted F1,Exact Match Accuracy,Training Time,Inference Time,Model Size,Advantages,Limitations,Recommended Use
+DistilBERT,~0.41,~0.06,N/A,N/A,~15 min,~50 ms,~260 MB,Standard transformer baseline,Overfits on small data; expensive on CPU,Exploratory baseline
+TF-IDF + OVR Logistic Regression,0.9504,0.8634,0.9447,0.8182,0.2 sec,0.04 ms,0.3 MB,Extremely fast and lightweight,Memorizes exact vocabulary; fails on paraphrasing,Strict-keyword filtering
+SetFit (bge-small-en-v1.5),0.7907,0.4677,0.7363,0.5000,24 min,14.2 ms,128.0 MB,Understands semantic paraphrasing; robust few-shot learning,Biased towards majority classes due to extreme data imbalance,Primary fast-path local classifier

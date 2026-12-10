@@ -1,0 +1,210 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SynapseOS Expert Annotation Schema",
+  "description": "Formal schema for double-blind human expert annotations supporting both per-case triage and pairwise duplicate relationship evaluations.",
+  "oneOf": [
+    { "$ref": "#/definitions/CaseTriageAnnotation" },
+    { "$ref": "#/definitions/PairwiseDuplicateAnnotation" },
+    { "$ref": "#/definitions/ExpertAnnotationPacket" }
+  ],
+  "definitions": {
+    "CaseTriageAnnotation": {
+      "type": "object",
+      "description": "Per-case operational triage priority and safety protocol annotation.",
+      "required": [
+        "annotation_id",
+        "annotation_type",
+        "case_id",
+        "expert_id",
+        "blind_review",
+        "expert_priority_tier",
+        "expert_priority_score_estimate",
+        "safety_action",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "annotation_id": {
+          "type": "string",
+          "pattern": "^ANN_TRIAGE_[A-Z0-9]+_[0-9]{3}$",
+          "description": "Unique triage annotation record identifier (e.g., ANN_TRIAGE_EXP01_042)."
+        },
+        "annotation_type": {
+          "type": "string",
+          "const": "case_triage"
+        },
+        "case_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "description": "Corresponding anonymized complaint record ID."
+        },
+        "expert_id": {
+          "type": "string",
+          "enum": ["EXPERT_01", "EXPERT_02", "EXPERT_03"],
+          "description": "Pseudonymized identifier of the independent expert reviewer."
+        },
+        "blind_review": {
+          "type": "boolean",
+          "const": true,
+          "description": "Must be true to certify the reviewer had zero access to AI predictions, demographic metadata, or reference labels."
+        },
+        "expert_priority_tier": {
+          "type": "string",
+          "enum": ["URGENT", "HIGH", "STANDARD", "ROUTINE"],
+          "description": "Primary operational maintenance urgency tier assigned by the facilities expert."
+        },
+        "expert_priority_score_estimate": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Secondary continuous priority estimate (0 = negligible routine task, 100 = emergency life-safety hazard). Experts must not attempt to reverse-engineer automated formulas."
+        },
+        "safety_action": {
+          "type": "string",
+          "enum": [
+            "NO_IMMEDIATE_ACTION",
+            "ROUTINE_MAINTENANCE",
+            "PRIORITY_MAINTENANCE",
+            "IMMEDIATE_INSPECTION",
+            "EMERGENCY_RESPONSE"
+          ],
+          "description": "Recommended on-site operational safety and dispatch protocol."
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH"],
+          "description": "Reviewer subjective confidence in their triage assessment based solely on available text."
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000,
+          "description": "Professional engineering rationale explaining the priority and safety decision."
+        },
+        "adjudicated": {
+          "type": "boolean",
+          "default": false,
+          "description": "Indicates whether this record is an original independent review (false) or an adjudicated consensus entry (true)."
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "PairwiseDuplicateAnnotation": {
+      "type": "object",
+      "description": "Dedicated pairwise duplicate relationship evaluation between two specific complaint records.",
+      "required": [
+        "annotation_id",
+        "annotation_type",
+        "case_a",
+        "case_b",
+        "expert_id",
+        "blind_review",
+        "duplicate_relationship",
+        "confidence",
+        "rationale"
+      ],
+      "properties": {
+        "annotation_id": {
+          "type": "string",
+          "pattern": "^ANN_PAIR_[A-Z0-9]+_[0-9]{3}_[0-9]{3}$",
+          "description": "Unique pairwise annotation record identifier (e.g., ANN_PAIR_EXP01_012_045)."
+        },
+        "annotation_type": {
+          "type": "string",
+          "const": "pairwise_duplicate"
+        },
+        "case_a": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "description": "First complaint case ID (ordered such that case_a < case_b)."
+        },
+        "case_b": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "description": "Second complaint case ID."
+        },
+        "expert_id": {
+          "type": "string",
+          "enum": ["EXPERT_01", "EXPERT_02", "EXPERT_03"],
+          "description": "Pseudonymized identifier of the independent expert reviewer."
+        },
+        "blind_review": {
+          "type": "boolean",
+          "const": true,
+          "description": "Must be true to certify the reviewer had zero access to AI predictions or existing group labels."
+        },
+        "duplicate_relationship": {
+          "type": "string",
+          "enum": [
+            "NOT_DUPLICATE",
+            "POSSIBLE_DUPLICATE",
+            "ACTIONABLE_DUPLICATE",
+            "INSUFFICIENT_INFORMATION"
+          ],
+          "description": "Expert pairwise duplicate judgment. Reviewers must select INSUFFICIENT_INFORMATION when text details do not permit a definitive judgment."
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH"],
+          "description": "Reviewer confidence in this pairwise duplicate assessment."
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000,
+          "description": "Brief rationale justifying whether cases describe identical physical defects."
+        },
+        "adjudicated": {
+          "type": "boolean",
+          "default": false,
+          "description": "Indicates whether this record is an original independent review (false) or an adjudicated consensus entry (true)."
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "ExpertAnnotationPacket": {
+      "type": "object",
+      "description": "Complete submission packet for an independent reviewer containing both per-case triage and pairwise duplicate evaluations.",
+      "required": [
+        "packet_id",
+        "expert_id",
+        "submission_timestamp",
+        "blind_review",
+        "case_triage_annotations",
+        "pairwise_duplicate_annotations"
+      ],
+      "properties": {
+        "packet_id": {
+          "type": "string",
+          "pattern": "^PACKET_[A-Z0-9]+_[0-9]{8}$"
+        },
+        "expert_id": {
+          "type": "string",
+          "enum": ["EXPERT_01", "EXPERT_02", "EXPERT_03"]
+        },
+        "submission_timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "blind_review": {
+          "type": "boolean",
+          "const": true
+        },
+        "case_triage_annotations": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/CaseTriageAnnotation" }
+        },
+        "pairwise_duplicate_annotations": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/PairwiseDuplicateAnnotation" }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,1243 @@
+{
+  "metadata": {
+    "phase": "Phase 9C",
+    "title": "Real Human-Labeled Data Evaluation",
+    "timestamp": "2026-10-02T12:54:38.572878",
+    "dataset_evaluated": "university_students_complaints_test.csv",
+    "dataset_rows": 59,
+    "research_notice": "Genuinely empirical evaluation on real student complaint data. Does not evaluate multimodal vision, spatial Digital Twin, or MPI expert agreement."
+  },
+  "data_leakage_audit": {
+    "test_records": 59,
+    "train_records": 273,
+    "exact_text_overlap_count": 0,
+    "exact_text_overlap_list": [],
+    "overlapping_group_ids_count": 0,
+    "overlapping_group_ids_list": [],
+    "test_unique_groups": 33,
+    "test_missing_values": {
+      "ID": 0,
+      "Timestamp": 0,
+      "Gender": 0,
+      "Semester": 0,
+      "Student_Dept": 0,
+      "Complaint_Description": 0,
+      "Category": 0,
+      "Responsible_Departments": 0,
+      "Primary_Department": 0,
+      "Aspects": 0,
+      "Severity": 0,
+      "Complaint_Group_ID": 0
+    },
+    "is_leakage_detected": false
+  },
+  "evaluation_a_severity_audit": {
+    "ground_truth_available": true,
+    "ground_truth_distribution": {
+      "High": 23,
+      "Medium": 20,
+      "Urgent": 11,
+      "Low": 5
+    },
+    "offline_model_available": false,
+    "offline_prediction_artifact_found": false,
+    "production_source": "Gemini 1.5 Flash API (invoked dynamically at complaint creation in Next.js Server Action)",
+    "status": "OFFLINE_EVALUATION_NOT_APPLICABLE",
+    "reason": "Production SynapseOS uses the online Gemini API for severity inference. No local offline model weights or pre-saved batch prediction artifacts exist on disk. Strictly adhering to research integrity rules, no arbitrary predictions were manufactured."
+  },
+  "evaluation_b_aspect_classification": {
+    "evaluation_name": "SetFit 21-Class Aspect Multi-Label Evaluation",
+    "sample_size_N": 59,
+    "exact_match_accuracy": 0.5763,
+    "exact_match_accuracy_95_ci": [
+      0.4493,
+      0.6939
+    ],
+    "exact_match_count": 34,
+    "micro_precision": 0.8876,
+    "micro_recall": 0.798,
+    "micro_f1": 0.8404,
+    "macro_precision_active_classes": 0.7768,
+    "macro_recall_active_classes": 0.6212,
+    "macro_f1_active_classes": 0.6413,
+    "active_classes_count": 12,
+    "per_class_performance": {
+      "Canteen": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "Classroom": {
+        "support": 20,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      },
+      "Electrical/AC": {
+        "support": 25,
+        "tp": 23,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.9583,
+        "recall": 0.92,
+        "f1_score": 0.9388
+      },
+      "Elevator": {
+        "support": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "Examination": {
+        "support": 11,
+        "tp": 10,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9091,
+        "f1_score": 0.9524
+      },
+      "Faculty": {
+        "support": 5,
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8333,
+        "recall": 1.0,
+        "f1_score": 0.9091
+      },
+      "Fee/Payment": {
+        "support": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      },
+      "General": {
+        "support": 4,
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1_score": 0.4
+      },
+      "Lab Equipment": {
+        "support": 8,
+        "tp": 3,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.375,
+        "f1_score": 0.5455
+      },
+      "Library": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "Parking": {
+        "support": 4,
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1_score": 0.8571
+      },
+      "Prayer Room": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "Projector": {
+        "support": 8,
+        "tp": 2,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1_score": 0.4
+      },
+      "Registration": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "Research": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "Safety/Discipline": {
+        "support": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "Scheduling": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "Transport": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "Washroom": {
+        "support": 9,
+        "tp": 9,
+        "fp": 8,
+        "fn": 0,
+        "precision": 0.5294,
+        "recall": 1.0,
+        "f1_score": 0.6923
+      },
+      "Water Supply": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "WiFi": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      }
+    },
+    "category_schema_audit": {
+      "is_category_evaluated": false,
+      "reason": "Incompatible schema: SetFit outputs 21 specific infrastructure aspects (e.g., 'Projector', 'Classroom'), whereas the dataset 'Category' column contains 5 broad administrative divisions ('Infrastructure', 'Academic', 'Technical', 'Finance', 'Administrative'). In accordance with Phase 9C rules, no artificial label mapping was invented."
+    },
+    "sample_predictions": [
+      {
+        "id": 2,
+        "text": "Blurry Projectors",
+        "true_aspects": [
+          "Projector"
+        ],
+        "predicted_aspects": [
+          "Projector"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Projector": 0.433
+        }
+      },
+      {
+        "id": 7,
+        "text": "some computers in LAB is very very laggy (7B01-7B08)",
+        "true_aspects": [
+          "Lab Equipment"
+        ],
+        "predicted_aspects": [
+          "Lab Equipment"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Lab Equipment": 0.512
+        }
+      },
+      {
+        "id": 14,
+        "text": "The maximum obtainable grade point for the Improvement Exam of any course has been set to 3.5. It should be increased to 4.00.",
+        "true_aspects": [
+          "Examination"
+        ],
+        "predicted_aspects": [
+          "Examination"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Examination": 0.478
+        }
+      },
+      {
+        "id": 26,
+        "text": "Whiteboards in theory classrooms are damaged",
+        "true_aspects": [
+          "Classroom"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Classroom": 0.921,
+          "Washroom": 0.303
+        }
+      },
+      {
+        "id": 31,
+        "text": "There is no female washroom on the 7th floor, which causes inconvenience; we respectfully request that one of the two existing washrooms be converted into a female washroom.",
+        "true_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Classroom": 0.932,
+          "Washroom": 0.494
+        }
+      },
+      {
+        "id": 39,
+        "text": "Each floor should have one wheelchair available.",
+        "true_aspects": [
+          "Electrical/AC",
+          "Lab Equipment"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Electrical/AC": 0.936
+        }
+      },
+      {
+        "id": 48,
+        "text": "The lab classes lack regular maintenance which hampers the studies.",
+        "true_aspects": [
+          "Electrical/AC",
+          "Lab Equipment"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Electrical/AC": 0.927
+        }
+      },
+      {
+        "id": 49,
+        "text": "The projector screen is not visible from the back of the classroom and the light of the projector is not good in quality.",
+        "true_aspects": [
+          "Classroom",
+          "Electrical/AC",
+          "Projector"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Electrical/AC",
+          "Washroom"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Electrical/AC": 0.803,
+          "Classroom": 0.764,
+          "Washroom": 0.209
+        }
+      },
+      {
+        "id": 50,
+        "text": "The floor of the classroom is not clean.",
+        "true_aspects": [
+          "Classroom"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Classroom": 0.942,
+          "Washroom": 0.353
+        }
+      },
+      {
+        "id": 55,
+        "text": "Teacher's evaluation must be taken when semester final results are being processed or after they have been published. For the faculties who get poor evaluations, they may attend demo classes of faculties who get good evaluations to understand in real time how they teach.",
+        "true_aspects": [
+          "Electrical/AC",
+          "Examination",
+          "Faculty"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC",
+          "Examination",
+          "Faculty"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Electrical/AC": 0.929,
+          "Faculty": 0.312,
+          "Examination": 0.21
+        }
+      },
+      {
+        "id": 61,
+        "text": "All families get holidays during the month of December, but after the semester finals of the Fall semester, students of AUST get one month of semester break in November. Therefore, one week of semester break, followed up later by a two-week winter break during December would be more preferrable and student friendly.",
+        "true_aspects": [
+          "General"
+        ],
+        "predicted_aspects": [],
+        "exact_match": false,
+        "confidence_scores": {}
+      },
+      {
+        "id": 74,
+        "text": "The quiz questions often do not align with the lecture material, which unfairly puts students at a disadvantage and reflects poor planning or oversight by the course organizers.",
+        "true_aspects": [
+          "Examination"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC",
+          "Examination"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Electrical/AC": 0.912,
+          "Examination": 0.26
+        }
+      },
+      {
+        "id": 81,
+        "text": "some computers in LAB is very very laggy (7B01-7B08).",
+        "true_aspects": [
+          "Lab Equipment"
+        ],
+        "predicted_aspects": [
+          "Lab Equipment"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Lab Equipment": 0.517
+        }
+      },
+      {
+        "id": 88,
+        "text": "The maximum obtainable grade point for the Improvement Exam of any course has been set to 3.5. It should be increased to 4.00. Needs attention.",
+        "true_aspects": [
+          "Examination"
+        ],
+        "predicted_aspects": [
+          "Examination"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Examination": 0.472
+        }
+      },
+      {
+        "id": 100,
+        "text": "Whiteboards in theory classrooms are damaged.",
+        "true_aspects": [
+          "Classroom"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Classroom": 0.916,
+          "Washroom": 0.289
+        }
+      },
+      {
+        "id": 105,
+        "text": "There is no female washroom on the 7th floor, which causes inconvenience; we respectfully request that one of the two existing washrooms be converted into a female washroom. Would appreciate a resolution soon.",
+        "true_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Classroom": 0.932,
+          "Washroom": 0.495
+        }
+      },
+      {
+        "id": 113,
+        "text": "Each floor should have one wheelchair accessible.",
+        "true_aspects": [
+          "Electrical/AC"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Electrical/AC": 0.937
+        }
+      },
+      {
+        "id": 122,
+        "text": "The lab classes lack regular maintenance which hampers the studies. Please look into it.",
+        "true_aspects": [
+          "Electrical/AC",
+          "Lab Equipment"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Electrical/AC": 0.924
+        }
+      },
+      {
+        "id": 123,
+        "text": "The projector screen is not visible from the back of the classroom and the light of the projector is not good in quality. Would appreciate a resolution soon.",
+        "true_aspects": [
+          "Classroom",
+          "Electrical/AC",
+          "Projector"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Electrical/AC",
+          "Washroom"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Electrical/AC": 0.804,
+          "Classroom": 0.753,
+          "Washroom": 0.204
+        }
+      },
+      {
+        "id": 129,
+        "text": "Teacher's evaluation must be taken when semester final results are being processed or after they have been published. For the faculties who get subpar evaluations, they may attend demo classes of faculties who get good evaluations to understand in real time how they teach. Kindly verify and take action.",
+        "true_aspects": [
+          "Electrical/AC",
+          "Examination",
+          "Faculty"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC",
+          "Examination",
+          "Faculty"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Electrical/AC": 0.928,
+          "Faculty": 0.306,
+          "Examination": 0.208
+        }
+      },
+      {
+        "id": 135,
+        "text": "All families get holidays during the month of December, but after the semester finals of the Fall semester, students of AUST get one month of semester break in November. Therefore, one week of semester break, followed up later by a two-week winter break during December would be more preferrable and student friendly. Needs attention.",
+        "true_aspects": [
+          "General"
+        ],
+        "predicted_aspects": [],
+        "exact_match": false,
+        "confidence_scores": {}
+      },
+      {
+        "id": 148,
+        "text": "The quiz questions regularly do not align with the lecture material, which inequitably puts students at a setback and reflects inadequate planning or oversight by the course organizers.",
+        "true_aspects": [
+          "Electrical/AC",
+          "Examination"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC",
+          "Examination"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Electrical/AC": 0.904,
+          "Examination": 0.272
+        }
+      },
+      {
+        "id": 154,
+        "text": "Some projectors are not clear. Please look into it.",
+        "true_aspects": [
+          "Projector"
+        ],
+        "predicted_aspects": [
+          "Projector"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Projector": 0.5
+        }
+      },
+      {
+        "id": 162,
+        "text": "The maximum obtainable grade point for the Improvement Exam of any course has been set to 3.5. It should be increased to 4.00. Requesting a quick check.",
+        "true_aspects": [
+          "Examination"
+        ],
+        "predicted_aspects": [
+          "Examination"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Examination": 0.486
+        }
+      },
+      {
+        "id": 167,
+        "text": "The classroom projectors doesnt work well. This is affecting regular activities.",
+        "true_aspects": [
+          "Classroom",
+          "Electrical/AC",
+          "Projector"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Electrical/AC"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Electrical/AC": 0.885,
+          "Classroom": 0.607
+        }
+      },
+      {
+        "id": 179,
+        "text": "There is no female washroom on the 7th floor, which causes inconvenience; we respectfully request that one of the two existing washrooms be converted into a female washroom. Needs attention.",
+        "true_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Classroom": 0.931,
+          "Washroom": 0.492
+        }
+      },
+      {
+        "id": 187,
+        "text": "Each floor should have one wheelchair ready.",
+        "true_aspects": [
+          "Electrical/AC"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Electrical/AC": 0.936
+        }
+      },
+      {
+        "id": 197,
+        "text": "The projector screen is not visible from the back of the classroom and the light of the projector is not good in quality. This is affecting regular activities.",
+        "true_aspects": [
+          "Classroom",
+          "Electrical/AC",
+          "Projector"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Electrical/AC"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Electrical/AC": 0.863,
+          "Classroom": 0.663
+        }
+      },
+      {
+        "id": 203,
+        "text": "Teacher's evaluation must be taken when semester final results are being processed or after they have been published. For the faculties who get inadequate evaluations, they may attend demo classes of faculties who get good evaluations to understand in real time how they teach. Would appreciate a resolution soon.",
+        "true_aspects": [
+          "Electrical/AC",
+          "Examination",
+          "Faculty"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC",
+          "Examination",
+          "Faculty"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Electrical/AC": 0.93,
+          "Faculty": 0.306,
+          "Examination": 0.203
+        }
+      },
+      {
+        "id": 209,
+        "text": "All families get holidays during the month of December, but after the semester finals of the Fall semester, students of AUST get one month of semester break in November. Therefore, one week of semester break, followed up later by a two-week winter break during December would be more preferrable and student friendly. Please look into it.",
+        "true_aspects": [
+          "General"
+        ],
+        "predicted_aspects": [],
+        "exact_match": false,
+        "confidence_scores": {}
+      },
+      {
+        "id": 229,
+        "text": "some computers in LAB is very very laggy (7B01-7B08). Please look into it.",
+        "true_aspects": [
+          "Lab Equipment"
+        ],
+        "predicted_aspects": [
+          "Lab Equipment"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Lab Equipment": 0.501
+        }
+      },
+      {
+        "id": 236,
+        "text": "The maximum obtainable grade point for the Improvement Exam of any course has been set to 3.5. It should be increased to 4.00. This is affecting regular activities.",
+        "true_aspects": [
+          "Electrical/AC",
+          "Examination"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC",
+          "Faculty"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Electrical/AC": 0.935,
+          "Faculty": 0.253
+        }
+      },
+      {
+        "id": 245,
+        "text": "CSE Dept doesnt have qualified teachers. This is affecting regular activities.",
+        "true_aspects": [
+          "Electrical/AC",
+          "Faculty"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC",
+          "Faculty"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Electrical/AC": 0.938,
+          "Faculty": 0.271
+        }
+      },
+      {
+        "id": 248,
+        "text": "Whiteboards in theory classrooms are damaged. Needs attention.",
+        "true_aspects": [
+          "Classroom"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Classroom": 0.929,
+          "Washroom": 0.315
+        }
+      },
+      {
+        "id": 253,
+        "text": "There is no female washroom on the 7th floor, which causes inconvenience; we respectfully request that one of the two existing washrooms be converted into a female washroom. This is affecting regular activities.",
+        "true_aspects": [
+          "Classroom",
+          "Electrical/AC",
+          "Washroom"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Electrical/AC",
+          "Washroom"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Classroom": 0.885,
+          "Electrical/AC": 0.636,
+          "Washroom": 0.39
+        }
+      },
+      {
+        "id": 267,
+        "text": "AC's don't work properly. Kindly verify and take action.",
+        "true_aspects": [
+          "Electrical/AC"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Electrical/AC": 0.934
+        }
+      },
+      {
+        "id": 270,
+        "text": "The lab classes lack regular maintenance which hampers the studies. (variation-3)",
+        "true_aspects": [
+          "Electrical/AC",
+          "Lab Equipment"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Electrical/AC": 0.925
+        }
+      },
+      {
+        "id": 271,
+        "text": "The projector screen is not visible from the back of the classroom and the light of the projector is not good in quality. Kindly verify and take action.",
+        "true_aspects": [
+          "Classroom",
+          "Electrical/AC",
+          "Projector"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Electrical/AC"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Electrical/AC": 0.836,
+          "Classroom": 0.713
+        }
+      },
+      {
+        "id": 272,
+        "text": "The floor of the classroom is not clean. Needs attention.",
+        "true_aspects": [
+          "Classroom"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Classroom": 0.944,
+          "Washroom": 0.36
+        }
+      },
+      {
+        "id": 277,
+        "text": "Teacher's evaluation must be taken when semester final results are being processed or after they have been published. For the faculties who get inadequate evaluations, they may attend demo classes of faculties who get good evaluations to understand in real time how they teach. Needs attention.",
+        "true_aspects": [
+          "Electrical/AC",
+          "Examination",
+          "Faculty"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC",
+          "Examination",
+          "Faculty"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Electrical/AC": 0.929,
+          "Faculty": 0.311,
+          "Examination": 0.207
+        }
+      },
+      {
+        "id": 283,
+        "text": "All families get holidays during the month of December, but after the semester finals of the Fall semester, students of AUST get one month of semester break in November. Therefore, one week of semester break, followed up later by a two-week winter break during December would be more preferrable and student friendly. This is affecting regular activities.",
+        "true_aspects": [
+          "Electrical/AC"
+        ],
+        "predicted_aspects": [],
+        "exact_match": false,
+        "confidence_scores": {}
+      },
+      {
+        "id": 296,
+        "text": "The quiz questions frequently do not align with the lecture material, which in an unfair way puts students at a setback and reflects inadequate planning or oversight by the course organizers.",
+        "true_aspects": [
+          "Electrical/AC",
+          "Examination"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC",
+          "Examination"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Electrical/AC": 0.918,
+          "Examination": 0.241
+        }
+      },
+      {
+        "id": 303,
+        "text": "Air conditioners stop working during afternoon classes.",
+        "true_aspects": [
+          "Electrical/AC"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Electrical/AC": 0.93
+        }
+      },
+      {
+        "id": 307,
+        "text": "Emergency lights in staircases are not operational.",
+        "true_aspects": [
+          "General"
+        ],
+        "predicted_aspects": [
+          "General"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "General": 0.427
+        }
+      },
+      {
+        "id": 329,
+        "text": "Different staff members provide conflicting fee information.",
+        "true_aspects": [
+          "Fee/Payment"
+        ],
+        "predicted_aspects": [
+          "Fee/Payment"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Fee/Payment": 0.746
+        }
+      },
+      {
+        "id": 335,
+        "text": "Duplicate charges appeared in some student accounts.",
+        "true_aspects": [
+          "Electrical/AC"
+        ],
+        "predicted_aspects": [],
+        "exact_match": false,
+        "confidence_scores": {}
+      },
+      {
+        "id": 345,
+        "text": "Students cannot check payment history easily.",
+        "true_aspects": [
+          "Fee/Payment"
+        ],
+        "predicted_aspects": [
+          "Fee/Payment"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Fee/Payment": 0.722
+        }
+      },
+      {
+        "id": 346,
+        "text": "Staff availability is limited during peak payment time",
+        "true_aspects": [
+          "Fee/Payment",
+          "Lab Equipment"
+        ],
+        "predicted_aspects": [
+          "Fee/Payment"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Fee/Payment": 0.579
+        }
+      },
+      {
+        "id": 347,
+        "text": "Insufficient parking spaces during peak hours.",
+        "true_aspects": [
+          "Electrical/AC",
+          "Parking"
+        ],
+        "predicted_aspects": [
+          "Electrical/AC"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Electrical/AC": 0.844
+        }
+      },
+      {
+        "id": 352,
+        "text": "Students park vehicles outside designated zones.",
+        "true_aspects": [
+          "Parking"
+        ],
+        "predicted_aspects": [
+          "Parking"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Parking": 0.593
+        }
+      },
+      {
+        "id": 365,
+        "text": "Cars are parked in restricted areas.",
+        "true_aspects": [
+          "Parking"
+        ],
+        "predicted_aspects": [
+          "Parking"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Parking": 0.593
+        }
+      },
+      {
+        "id": 371,
+        "text": "Parking rules are not clearly communicated",
+        "true_aspects": [
+          "Parking"
+        ],
+        "predicted_aspects": [
+          "Parking"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Parking": 0.713
+        }
+      },
+      {
+        "id": 375,
+        "text": "Broken door locks in several washrooms.",
+        "true_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Classroom": 0.943,
+          "Washroom": 0.451
+        }
+      },
+      {
+        "id": 382,
+        "text": "Washroom lights remain off most of the time.",
+        "true_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Classroom": 0.945,
+          "Washroom": 0.469
+        }
+      },
+      {
+        "id": 383,
+        "text": "Elevator displays incorrect floor numbers.",
+        "true_aspects": [
+          "Elevator",
+          "Projector"
+        ],
+        "predicted_aspects": [],
+        "exact_match": false,
+        "confidence_scores": {}
+      },
+      {
+        "id": 386,
+        "text": "Classroom doors make loud noises when opening.",
+        "true_aspects": [
+          "Classroom",
+          "Safety/Discipline"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "exact_match": false,
+        "confidence_scores": {
+          "Classroom": 0.924,
+          "Washroom": 0.302
+        }
+      },
+      {
+        "id": 388,
+        "text": "Washrooms sometimes have unpleasant odors.",
+        "true_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Classroom": 0.943,
+          "Washroom": 0.486
+        }
+      },
+      {
+        "id": 389,
+        "text": "Broken sinks in several washrooms.",
+        "true_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Classroom": 0.938,
+          "Washroom": 0.445
+        }
+      },
+      {
+        "id": 395,
+        "text": "Broken mirrors in washrooms remain unrepaired.",
+        "true_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "predicted_aspects": [
+          "Classroom",
+          "Washroom"
+        ],
+        "exact_match": true,
+        "confidence_scores": {
+          "Classroom": 0.937,
+          "Washroom": 0.458
+        }
+      }
+    ]
+  },
+  "evaluation_c_duplicate_grouping": {
+    "evaluation_name": "Text-Only Complaint Similarity/Grouping Baselines Against Human Annotations",
+    "scope_notice": "Evaluates text-only pairwise similarity against human Complaint_Group_ID annotations. Does NOT evaluate the full SynapseOS StateReconciliationService (which requires campus building/floor/room history not present in this dataset).",
+    "total_pairs_N": 1711,
+    "ground_truth_positive_duplicate_pairs": 44,
+    "ground_truth_negative_pairs": 1667,
+    "baseline_1_exact_match": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 44,
+      "true_negatives": 1667,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0
+    },
+    "baseline_2_token_jaccard_threshold_0_50": {
+      "threshold": 0.5,
+      "true_positives": 44,
+      "false_positives": 3,
+      "false_negatives": 0,
+      "true_negatives": 1664,
+      "precision": 0.9362,
+      "precision_95_ci": [
+        0.8284,
+        0.9781
+      ],
+      "recall": 1.0,
+      "recall_95_ci": [
+        0.9197,
+        1.0
+      ],
+      "f1_score": 0.967,
+      "false_positive_analysis": {
+        "count": 3,
+        "finding": "All 3 false-positive pairs represent near-verbatim complaint descriptions concerning faculty evaluations that were assigned differing group IDs (Group 51 vs Group 102) by independent student annotators.",
+        "examples": [
+          {
+            "id_a": 55,
+            "id_b": 203,
+            "group_a": 51,
+            "group_b": 102,
+            "jaccard_similarity": 0.8444,
+            "text_a": "Teacher's evaluation must be taken when semester final results are being processed or after they have been published. For the faculties who get poor evaluations, they may attend demo classes of faculties who get good evaluations to understand in real time how they teach.",
+            "text_b": "Teacher's evaluation must be taken when semester final results are being processed or after they have been published. For the faculties who get inadequate evaluations, they may attend demo classes of faculties who get good evaluations to understand in real time how they teach. Would appreciate a resolution soon."
+          },
+          {
+            "id_a": 129,
+            "id_b": 203,
+            "group_a": 51,
+            "group_b": 102,
+            "jaccard_similarity": 0.76,
+            "text_a": "Teacher's evaluation must be taken when semester final results are being processed or after they have been published. For the faculties who get subpar evaluations, they may attend demo classes of faculties who get good evaluations to understand in real time how they teach. Kindly verify and take action.",
+            "text_b": "Teacher's evaluation must be taken when semester final results are being processed or after they have been published. For the faculties who get inadequate evaluations, they may attend demo classes of faculties who get good evaluations to understand in real time how they teach. Would appreciate a resolution soon."
+          },
+          {
+            "id_a": 203,
+            "id_b": 277,
+            "group_a": 102,
+            "group_b": 51,
+            "jaccard_similarity": 0.8478,
+            "text_a": "Teacher's evaluation must be taken when semester final results are being processed or after they have been published. For the faculties who get inadequate evaluations, they may attend demo classes of faculties who get good evaluations to understand in real time how they teach. Would appreciate a resolution soon.",
+            "text_b": "Teacher's evaluation must be taken when semester final results are being processed or after they have been published. For the faculties who get inadequate evaluations, they may attend demo classes of faculties who get good evaluations to understand in real time how they teach. Needs attention."
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+    "Micro_Precision": 0.9664,
+    "Micro_Recall": 0.935,
+    "Micro_F1": 0.9504,
+    "Macro_Precision": 0.8818,
+    "Macro_Recall": 0.8579,
+    "Macro_F1": 0.8634,
+    "Weighted_F1": 0.9447,
+    "Hamming_Loss": 0.0087,
+    "Exact_Match_Accuracy": 0.8182,
+    "Training_Time_sec": 0.2095,
+    "Inference_Time_per_sample_ms": 0.037,
+    "Model_Size_KB": 245.11,
+    "Vectorizer_Size_KB": 56.39
+}

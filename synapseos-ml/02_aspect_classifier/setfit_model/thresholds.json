@@ -1,0 +1,23 @@
+{
+    "Canteen": 0.5,
+    "Classroom": 0.4,
+    "Electrical/AC": 0.5,
+    "Elevator": 0.2,
+    "Examination": 0.2,
+    "Faculty": 0.25,
+    "Fee/Payment": 0.55,
+    "General": 0.2,
+    "Lab Equipment": 0.2,
+    "Library": 0.5,
+    "Parking": 0.2,
+    "Prayer Room": 0.5,
+    "Projector": 0.2,
+    "Registration": 0.5,
+    "Research": 0.5,
+    "Safety/Discipline": 0.5,
+    "Scheduling": 0.5,
+    "Transport": 0.5,
+    "Washroom": 0.2,
+    "Water Supply": 0.5,
+    "WiFi": 0.2
+}

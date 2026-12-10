@@ -34,3 +34,27 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local runtime uploads and credentials
+public/storage_emulator/
+public/uploads/complaints/
+synapseos-ml/.venv/
+synapseos-ml/venv/
+synapseos-ml/**/__pycache__/
+synapseos-ml/.env
+synapseos-ml/.env.local
+synapseos-ml/*service-account*.json
+synapseos-ml/*firebase-adminsdk*.json
+
+synapseos-ml/01_sla_predictor/data/FMUCD_original.zip
+
+synapseos-ml/evaluation/expert_review/researcher_internal/
+
+synapseos-ml/02_aspect_classifier/data/university_students_complaints_train.csv
+synapseos-ml/02_aspect_classifier/data/university_students_complaints_test.csv
+synapseos-ml/02_aspect_classifier/data/stratified_train.csv
+synapseos-ml/02_aspect_classifier/data/stratified_test.csv
+synapseos-ml/evaluation/expert_review/reviewer_bundle/case_packets_blinded.json
+synapseos-ml/evaluation/expert_review/reviewer_bundle/duplicate_pairs_blinded.json
+
+synapseos-ml/02_aspect_classifier/setfit_model/runs/

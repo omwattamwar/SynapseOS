@@ -1,0 +1,2 @@
+synapseos-ml/02_aspect_classifier/distilbert_experiment/final/model.safetensors filter=lfs diff=lfs merge=lfs -text
+synapseos-ml/02_aspect_classifier/setfit_model/model/model.safetensors filter=lfs diff=lfs merge=lfs -text

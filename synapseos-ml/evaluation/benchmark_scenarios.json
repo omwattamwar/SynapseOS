@@ -1,0 +1,2564 @@
+{
+  "benchmark_name": "SynapseOS Curated Incident Ablation Benchmark",
+  "version": "1.0.0",
+  "total_scenarios": 60,
+  "reference_type": "curated_research_annotation",
+  "notice": "Curated evaluation scenarios for reproducible ablation analysis. Not real-world ground truth or independent expert annotations.",
+  "scenarios": [
+    {
+      "scenario_id": "SCEN_STD_01",
+      "benchmark_category": "standard",
+      "description": "Wooden study desk has a cracked leg and wobbles severely",
+      "category": "Furniture Damage",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f1",
+        "room_id": "Room-101"
+      },
+      "room_health_score": 85,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "chair/table",
+        "material": "wooden",
+        "severity": "MEDIUM",
+        "confidence": 92,
+        "reasoning": "Identified standard infrastructure defect: Wooden study desk has a cracked leg and wobbles severely."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "chair",
+            "confidence": 0.89
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Standard single-occurrence incident with clear matching visual-textual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_STD_02",
+      "benchmark_category": "standard",
+      "description": "Minor water dripping from washroom pipe fitting under basin",
+      "category": "Pipe Leakage",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f1",
+        "room_id": "Room-102"
+      },
+      "room_health_score": 90,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "pipe",
+        "material": "metal",
+        "severity": "MEDIUM",
+        "confidence": 92,
+        "reasoning": "Identified standard infrastructure defect: Minor water dripping from washroom pipe fitting under basin."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "pipe",
+            "confidence": 0.85
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Standard single-occurrence incident with clear matching visual-textual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_STD_03",
+      "benchmark_category": "standard",
+      "description": "Exposed wiring near switchboard in seminar hall",
+      "category": "Electrical Fault",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f2",
+        "room_id": "Seminar-Hall-1"
+      },
+      "room_health_score": 80,
+      "incident_history": [],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "wiring",
+        "material": "metal",
+        "severity": "CRITICAL",
+        "confidence": 92,
+        "reasoning": "Identified standard infrastructure defect: Exposed wiring near switchboard in seminar hall."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "wire",
+            "confidence": 0.92
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "HIGH",
+        "notes": "Standard single-occurrence incident with clear matching visual-textual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_STD_04",
+      "benchmark_category": "standard",
+      "description": "Ceiling fan making clicking grinding sound at high speed",
+      "category": "Fan/AC Issue",
+      "severity": "LOW",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f2",
+        "room_id": "Room-201"
+      },
+      "room_health_score": 95,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "fan",
+        "material": "metal",
+        "severity": "LOW",
+        "confidence": 92,
+        "reasoning": "Identified standard infrastructure defect: Ceiling fan making clicking grinding sound at high speed."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "fan",
+            "confidence": 0.87
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Standard single-occurrence incident with clear matching visual-textual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_STD_05",
+      "benchmark_category": "standard",
+      "description": "Deep plaster crack spreading along northern corridor wall",
+      "category": "Wall Damage",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b2",
+        "floor_id": "f1",
+        "room_id": "Lab-A"
+      },
+      "room_health_score": 80,
+      "incident_history": [],
+      "sla_deadline": "2026-10-03T06:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "wall crack",
+        "material": "concrete",
+        "severity": "HIGH",
+        "confidence": 92,
+        "reasoning": "Identified standard infrastructure defect: Deep plaster crack spreading along northern corridor wall."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "crack",
+            "confidence": 0.88
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "HIGH",
+        "notes": "Standard single-occurrence incident with clear matching visual-textual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_STD_06",
+      "benchmark_category": "standard",
+      "description": "Fluorescent tube light flickering continuously in lab",
+      "category": "Light Not Working",
+      "severity": "LOW",
+      "location": {
+        "building_id": "b2",
+        "floor_id": "f1",
+        "room_id": "Lab-B"
+      },
+      "room_health_score": 90,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "light fixture",
+        "material": "glass",
+        "severity": "LOW",
+        "confidence": 92,
+        "reasoning": "Identified standard infrastructure defect: Fluorescent tube light flickering continuously in lab."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "light",
+            "confidence": 0.91
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Standard single-occurrence incident with clear matching visual-textual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_STD_07",
+      "benchmark_category": "standard",
+      "description": "Water seepage stain spreading across ceiling tiles after rain",
+      "category": "Ceiling Leak",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b3",
+        "floor_id": "f2",
+        "room_id": "Digital-Library"
+      },
+      "room_health_score": 75,
+      "incident_history": [],
+      "sla_deadline": "2026-10-03T06:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "ceiling tile",
+        "material": "concrete",
+        "severity": "HIGH",
+        "confidence": 92,
+        "reasoning": "Identified standard infrastructure defect: Water seepage stain spreading across ceiling tiles after rain."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "stain",
+            "confidence": 0.84
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "HIGH",
+        "notes": "Standard single-occurrence incident with clear matching visual-textual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_STD_08",
+      "benchmark_category": "standard",
+      "description": "Lab workstation desktop fails to power on during lab session",
+      "category": "Lab PC Issue",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b2",
+        "floor_id": "f2",
+        "room_id": "Project-Lab"
+      },
+      "room_health_score": 85,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "desktop pc",
+        "material": "plastic",
+        "severity": "MEDIUM",
+        "confidence": 92,
+        "reasoning": "Identified standard infrastructure defect: Lab workstation desktop fails to power on during lab session."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "laptop",
+            "confidence": 0.86
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Standard single-occurrence incident with clear matching visual-textual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_STD_09",
+      "benchmark_category": "standard",
+      "description": "Wi-Fi access point showing red status LED, no SSID broadcast",
+      "category": "Wi-Fi Problem",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b3",
+        "floor_id": "f1",
+        "room_id": "Central-Library"
+      },
+      "room_health_score": 88,
+      "incident_history": [],
+      "sla_deadline": "2026-10-03T06:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "router",
+        "material": "plastic",
+        "severity": "HIGH",
+        "confidence": 92,
+        "reasoning": "Identified standard infrastructure defect: Wi-Fi access point showing red status LED, no SSID broadcast."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "router",
+            "confidence": 0.89
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "HIGH",
+        "notes": "Standard single-occurrence incident with clear matching visual-textual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_STD_10",
+      "benchmark_category": "standard",
+      "description": "Door latch broken, cannot lock classroom after hours",
+      "category": "Furniture Damage",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f3",
+        "room_id": "Room-301"
+      },
+      "room_health_score": 82,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "door handle",
+        "material": "metal",
+        "severity": "MEDIUM",
+        "confidence": 92,
+        "reasoning": "Identified standard infrastructure defect: Door latch broken, cannot lock classroom after hours."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "door",
+            "confidence": 0.9
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Standard single-occurrence incident with clear matching visual-textual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_STD_11",
+      "benchmark_category": "standard",
+      "description": "Split AC unit leaking condensate water onto student desks",
+      "category": "Fan/AC Issue",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f2",
+        "room_id": "Room-202"
+      },
+      "room_health_score": 78,
+      "incident_history": [],
+      "sla_deadline": "2026-10-03T06:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "ac unit",
+        "material": "plastic",
+        "severity": "HIGH",
+        "confidence": 92,
+        "reasoning": "Identified standard infrastructure defect: Split AC unit leaking condensate water onto student desks."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "appliance",
+            "confidence": 0.85
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "HIGH",
+        "notes": "Standard single-occurrence incident with clear matching visual-textual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_STD_12",
+      "benchmark_category": "standard",
+      "description": "Broken electrical outlet sparking when plug is inserted",
+      "category": "Electrical Fault",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b2",
+        "floor_id": "f1",
+        "room_id": "Lab-C"
+      },
+      "room_health_score": 82,
+      "incident_history": [],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "outlet",
+        "material": "plastic",
+        "severity": "CRITICAL",
+        "confidence": 92,
+        "reasoning": "Identified standard infrastructure defect: Broken electrical outlet sparking when plug is inserted."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "outlet",
+            "confidence": 0.93
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "HIGH",
+        "notes": "Standard single-occurrence incident with clear matching visual-textual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_STD_13",
+      "benchmark_category": "standard",
+      "description": "Restroom drain pipe overflowing onto corridor floor",
+      "category": "Pipe Leakage",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b4",
+        "floor_id": "f1",
+        "room_id": "Main-Cafeteria"
+      },
+      "room_health_score": 75,
+      "incident_history": [],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "drain pipe",
+        "material": "metal",
+        "severity": "CRITICAL",
+        "confidence": 92,
+        "reasoning": "Identified standard infrastructure defect: Restroom drain pipe overflowing onto corridor floor."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "pipe",
+            "confidence": 0.89
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "HIGH",
+        "notes": "Standard single-occurrence incident with clear matching visual-textual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_STD_14",
+      "benchmark_category": "standard",
+      "description": "Classroom whiteboard detached from mounting wall bracket",
+      "category": "Furniture Damage",
+      "severity": "LOW",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f1",
+        "room_id": "Room-102"
+      },
+      "room_health_score": 90,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "whiteboard",
+        "material": "metal",
+        "severity": "LOW",
+        "confidence": 92,
+        "reasoning": "Identified standard infrastructure defect: Classroom whiteboard detached from mounting wall bracket."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "board",
+            "confidence": 0.86
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Standard single-occurrence incident with clear matching visual-textual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_STD_15",
+      "benchmark_category": "standard",
+      "description": "Window pane cracked with sharp glass edges exposed",
+      "category": "Wall Damage",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b3",
+        "floor_id": "f3",
+        "room_id": "Dean-Office"
+      },
+      "room_health_score": 85,
+      "incident_history": [],
+      "sla_deadline": "2026-10-03T06:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "window pane",
+        "material": "glass",
+        "severity": "HIGH",
+        "confidence": 92,
+        "reasoning": "Identified standard infrastructure defect: Window pane cracked with sharp glass edges exposed."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "window",
+            "confidence": 0.91
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "HIGH",
+        "notes": "Standard single-occurrence incident with clear matching visual-textual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_REC_01",
+      "benchmark_category": "recurring",
+      "description": "Ceiling leak in Room-201 returned immediately after heavy rain",
+      "category": "Ceiling Leak",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f2",
+        "room_id": "Room-201"
+      },
+      "room_health_score": 38,
+      "incident_history": [
+        {
+          "id": "hist_01",
+          "category": "Ceiling Leak",
+          "status": "resolved",
+          "resolved_at": "2026-08-10",
+          "building_id": "b1",
+          "room_id": "Room-201",
+          "floor_id": "f2"
+        },
+        {
+          "id": "hist_02",
+          "category": "Ceiling Leak",
+          "status": "verified",
+          "resolved_at": "2026-09-02",
+          "building_id": "b1",
+          "room_id": "Room-201",
+          "floor_id": "f2"
+        }
+      ],
+      "sla_deadline": "2026-10-03T06:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "ceiling stain",
+        "material": "concrete",
+        "severity": "HIGH",
+        "confidence": 91,
+        "reasoning": "Identified chronic failure pattern: Ceiling leak in Room-201 returned immediately after heavy rain."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "stain",
+            "confidence": 0.9
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "RECURRING_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "URGENT",
+        "notes": "Curated scenario testing historical state reconciliation (chronic/recurring/duplicate)."
+      }
+    },
+    {
+      "scenario_id": "SCEN_REC_02",
+      "benchmark_category": "recurring",
+      "description": "Same drainage pipe leaking again under sink despite prior seal",
+      "category": "Pipe Leakage",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b4",
+        "floor_id": "f1",
+        "room_id": "Coffee-Store"
+      },
+      "room_health_score": 32,
+      "incident_history": [
+        {
+          "id": "hist_03",
+          "category": "Pipe Leakage",
+          "status": "resolved",
+          "resolved_at": "2026-08-20",
+          "building_id": "b4",
+          "room_id": "Coffee-Store",
+          "floor_id": "f1"
+        },
+        {
+          "id": "hist_04",
+          "category": "Pipe Leakage",
+          "status": "verified",
+          "resolved_at": "2026-09-12",
+          "building_id": "b4",
+          "room_id": "Coffee-Store",
+          "floor_id": "f1"
+        }
+      ],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "pipe leak",
+        "material": "metal",
+        "severity": "HIGH",
+        "confidence": 91,
+        "reasoning": "Identified chronic failure pattern: Same drainage pipe leaking again under sink despite prior seal."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "pipe",
+            "confidence": 0.88
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "RECURRING_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "URGENT",
+        "notes": "Curated scenario testing historical state reconciliation (chronic/recurring/duplicate)."
+      }
+    },
+    {
+      "scenario_id": "SCEN_REC_03",
+      "benchmark_category": "recurring",
+      "description": "Main circuit breaker tripped for the 4th time this month in Project-Lab",
+      "category": "Electrical Fault",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b2",
+        "floor_id": "f2",
+        "room_id": "Project-Lab"
+      },
+      "room_health_score": 28,
+      "incident_history": [
+        {
+          "id": "hist_05",
+          "category": "Electrical Fault",
+          "status": "resolved",
+          "resolved_at": "2026-09-01",
+          "building_id": "b2",
+          "room_id": "Project-Lab",
+          "floor_id": "f2"
+        },
+        {
+          "id": "hist_06",
+          "category": "Electrical Fault",
+          "status": "resolved",
+          "resolved_at": "2026-09-15",
+          "building_id": "b2",
+          "room_id": "Project-Lab",
+          "floor_id": "f2"
+        },
+        {
+          "id": "hist_07",
+          "category": "Electrical Fault",
+          "status": "verified",
+          "resolved_at": "2026-09-25",
+          "building_id": "b2",
+          "room_id": "Project-Lab",
+          "floor_id": "f2"
+        }
+      ],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "breaker box",
+        "material": "metal",
+        "severity": "CRITICAL",
+        "confidence": 91,
+        "reasoning": "Identified chronic failure pattern: Main circuit breaker tripped for the 4th time this month in Project-Lab."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "panel",
+            "confidence": 0.94
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "RECURRING_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "URGENT",
+        "notes": "Curated scenario testing historical state reconciliation (chronic/recurring/duplicate)."
+      }
+    },
+    {
+      "scenario_id": "SCEN_REC_04",
+      "benchmark_category": "recurring",
+      "description": "AC cooling failure reopened in Seminar-Hall-2 after technician signed off yesterday",
+      "category": "Fan/AC Issue",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f2",
+        "room_id": "Seminar-Hall-2"
+      },
+      "room_health_score": 44,
+      "incident_history": [
+        {
+          "id": "hist_08",
+          "category": "Fan/AC Issue",
+          "status": "resolved",
+          "resolved_at": "2026-10-01",
+          "building_id": "b1",
+          "room_id": "Seminar-Hall-2",
+          "floor_id": "f2"
+        }
+      ],
+      "sla_deadline": "2026-10-03T06:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "ac unit",
+        "material": "plastic",
+        "severity": "HIGH",
+        "confidence": 91,
+        "reasoning": "Identified chronic failure pattern: AC cooling failure reopened in Seminar-Hall-2 after technician signed off yesterday."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "fan",
+            "confidence": 0.85
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "REOPENED_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "URGENT",
+        "notes": "Curated scenario testing historical state reconciliation (chronic/recurring/duplicate)."
+      }
+    },
+    {
+      "scenario_id": "SCEN_REC_05",
+      "benchmark_category": "recurring",
+      "description": "Duplicate report: student reporting identical broken projector already logged",
+      "category": "Lab PC Issue",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f1",
+        "room_id": "Room-101"
+      },
+      "room_health_score": 70,
+      "incident_history": [
+        {
+          "id": "hist_09",
+          "category": "Lab PC Issue",
+          "status": "open",
+          "created_at": "2026-10-02T10:00:00Z",
+          "building_id": "b1",
+          "room_id": "Room-101",
+          "floor_id": "f1"
+        }
+      ],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "projector",
+        "material": "plastic",
+        "severity": "MEDIUM",
+        "confidence": 91,
+        "reasoning": "Identified chronic failure pattern: Duplicate report: student reporting identical broken projector already logged."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "tv",
+            "confidence": 0.86
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "EXISTING_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": true,
+        "target_priority_tier": "ROUTINE",
+        "notes": "Curated scenario testing historical state reconciliation (chronic/recurring/duplicate)."
+      }
+    },
+    {
+      "scenario_id": "SCEN_REC_06",
+      "benchmark_category": "recurring",
+      "description": "Possible duplicate report of water pool in hallway reported 10m away",
+      "category": "Pipe Leakage",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f1",
+        "room_id": "Room-102"
+      },
+      "room_health_score": 72,
+      "incident_history": [
+        {
+          "id": "hist_10",
+          "category": "Pipe Leakage",
+          "status": "open",
+          "building_id": "b1",
+          "room_id": "Room-101",
+          "floor_id": "f1"
+        }
+      ],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "water puddle",
+        "material": "concrete",
+        "severity": "MEDIUM",
+        "confidence": 91,
+        "reasoning": "Identified chronic failure pattern: Possible duplicate report of water pool in hallway reported 10m away."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "leak",
+            "confidence": 0.81
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "POSSIBLE_DUPLICATE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": true,
+        "target_priority_tier": "ROUTINE",
+        "notes": "Curated scenario testing historical state reconciliation (chronic/recurring/duplicate)."
+      }
+    },
+    {
+      "scenario_id": "SCEN_REC_07",
+      "benchmark_category": "recurring",
+      "description": "Wall crack reopened along expansion joint in HOD cabin",
+      "category": "Wall Damage",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b2",
+        "floor_id": "f2",
+        "room_id": "HOD-Cabin"
+      },
+      "room_health_score": 42,
+      "incident_history": [
+        {
+          "id": "hist_11",
+          "category": "Wall Damage",
+          "status": "verified",
+          "resolved_at": "2026-07-15",
+          "building_id": "b2",
+          "room_id": "HOD-Cabin",
+          "floor_id": "f2"
+        }
+      ],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "wall crack",
+        "material": "concrete",
+        "severity": "MEDIUM",
+        "confidence": 91,
+        "reasoning": "Identified chronic failure pattern: Wall crack reopened along expansion joint in HOD cabin."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "crack",
+            "confidence": 0.89
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "REOPENED_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "HIGH",
+        "notes": "Curated scenario testing historical state reconciliation (chronic/recurring/duplicate)."
+      }
+    },
+    {
+      "scenario_id": "SCEN_REC_08",
+      "benchmark_category": "recurring",
+      "description": "Third fan motor burnout reported in Lab-1104 this semester",
+      "category": "Fan/AC Issue",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f1",
+        "room_id": "Lab-1104"
+      },
+      "room_health_score": 35,
+      "incident_history": [
+        {
+          "id": "hist_12",
+          "category": "Fan/AC Issue",
+          "status": "resolved",
+          "resolved_at": "2026-08-15",
+          "building_id": "b1",
+          "room_id": "Lab-1104",
+          "floor_id": "f1"
+        },
+        {
+          "id": "hist_13",
+          "category": "Fan/AC Issue",
+          "status": "verified",
+          "resolved_at": "2026-09-18",
+          "building_id": "b1",
+          "room_id": "Lab-1104",
+          "floor_id": "f1"
+        }
+      ],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "ceiling fan",
+        "material": "metal",
+        "severity": "MEDIUM",
+        "confidence": 91,
+        "reasoning": "Identified chronic failure pattern: Third fan motor burnout reported in Lab-1104 this semester."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "fan",
+            "confidence": 0.88
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "RECURRING_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "HIGH",
+        "notes": "Curated scenario testing historical state reconciliation (chronic/recurring/duplicate)."
+      }
+    },
+    {
+      "scenario_id": "SCEN_REC_09",
+      "benchmark_category": "recurring",
+      "description": "Restroom flush valve leaking constantly after multiple seal replacements",
+      "category": "Pipe Leakage",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b3",
+        "floor_id": "f1",
+        "room_id": "Central-Library"
+      },
+      "room_health_score": 40,
+      "incident_history": [
+        {
+          "id": "hist_14",
+          "category": "Pipe Leakage",
+          "status": "resolved",
+          "resolved_at": "2026-08-01",
+          "building_id": "b3",
+          "room_id": "Central-Library",
+          "floor_id": "f1"
+        },
+        {
+          "id": "hist_15",
+          "category": "Pipe Leakage",
+          "status": "verified",
+          "resolved_at": "2026-09-10",
+          "building_id": "b3",
+          "room_id": "Central-Library",
+          "floor_id": "f1"
+        }
+      ],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "toilet valve",
+        "material": "metal",
+        "severity": "MEDIUM",
+        "confidence": 91,
+        "reasoning": "Identified chronic failure pattern: Restroom flush valve leaking constantly after multiple seal replacements."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "pipe",
+            "confidence": 0.87
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "RECURRING_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "HIGH",
+        "notes": "Curated scenario testing historical state reconciliation (chronic/recurring/duplicate)."
+      }
+    },
+    {
+      "scenario_id": "SCEN_REC_10",
+      "benchmark_category": "recurring",
+      "description": "Library reading hall Wi-Fi dropouts persisting after AP reboot",
+      "category": "Wi-Fi Problem",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b3",
+        "floor_id": "f1",
+        "room_id": "Reading-Hall-1"
+      },
+      "room_health_score": 45,
+      "incident_history": [
+        {
+          "id": "hist_16",
+          "category": "Wi-Fi Problem",
+          "status": "verified",
+          "resolved_at": "2026-09-28",
+          "building_id": "b3",
+          "room_id": "Reading-Hall-1",
+          "floor_id": "f1"
+        }
+      ],
+      "sla_deadline": "2026-10-01T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "access point",
+        "material": "plastic",
+        "severity": "HIGH",
+        "confidence": 91,
+        "reasoning": "Identified chronic failure pattern: Library reading hall Wi-Fi dropouts persisting after AP reboot."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "router",
+            "confidence": 0.89
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "REOPENED_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "URGENT",
+        "notes": "Curated scenario testing historical state reconciliation (chronic/recurring/duplicate)."
+      }
+    },
+    {
+      "scenario_id": "SCEN_REC_11",
+      "benchmark_category": "recurring",
+      "description": "Auditorium stage lighting failure occurred again during rehearsal",
+      "category": "Light Not Working",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b4",
+        "floor_id": "f2",
+        "room_id": "Main-Auditorium"
+      },
+      "room_health_score": 30,
+      "incident_history": [
+        {
+          "id": "hist_17",
+          "category": "Light Not Working",
+          "status": "resolved",
+          "resolved_at": "2026-09-14",
+          "building_id": "b4",
+          "room_id": "Main-Auditorium",
+          "floor_id": "f2"
+        },
+        {
+          "id": "hist_18",
+          "category": "Light Not Working",
+          "status": "verified",
+          "resolved_at": "2026-09-22",
+          "building_id": "b4",
+          "room_id": "Main-Auditorium",
+          "floor_id": "f2"
+        }
+      ],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "spotlight",
+        "material": "metal",
+        "severity": "CRITICAL",
+        "confidence": 91,
+        "reasoning": "Identified chronic failure pattern: Auditorium stage lighting failure occurred again during rehearsal."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "light",
+            "confidence": 0.93
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "RECURRING_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "URGENT",
+        "notes": "Curated scenario testing historical state reconciliation (chronic/recurring/duplicate)."
+      }
+    },
+    {
+      "scenario_id": "SCEN_REC_12",
+      "benchmark_category": "recurring",
+      "description": "Door lock failure reopened in Accounts Office, document security compromised",
+      "category": "Furniture Damage",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b3",
+        "floor_id": "f2",
+        "room_id": "Accounts-Office"
+      },
+      "room_health_score": 36,
+      "incident_history": [
+        {
+          "id": "hist_19",
+          "category": "Furniture Damage",
+          "status": "verified",
+          "resolved_at": "2026-09-30",
+          "building_id": "b3",
+          "room_id": "Accounts-Office",
+          "floor_id": "f2"
+        }
+      ],
+      "sla_deadline": "2026-10-03T06:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "door lock",
+        "material": "metal",
+        "severity": "HIGH",
+        "confidence": 91,
+        "reasoning": "Identified chronic failure pattern: Door lock failure reopened in Accounts Office, document security compromised."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "door",
+            "confidence": 0.91
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "REOPENED_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "URGENT",
+        "notes": "Curated scenario testing historical state reconciliation (chronic/recurring/duplicate)."
+      }
+    },
+    {
+      "scenario_id": "SCEN_REC_13",
+      "benchmark_category": "recurring",
+      "description": "Laboratory fume hood fan failure recurring in Lab-C",
+      "category": "Fan/AC Issue",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b2",
+        "floor_id": "f1",
+        "room_id": "Lab-C"
+      },
+      "room_health_score": 25,
+      "incident_history": [
+        {
+          "id": "hist_20",
+          "category": "Fan/AC Issue",
+          "status": "resolved",
+          "resolved_at": "2026-08-30",
+          "building_id": "b2",
+          "room_id": "Lab-C",
+          "floor_id": "f1"
+        },
+        {
+          "id": "hist_21",
+          "category": "Fan/AC Issue",
+          "status": "verified",
+          "resolved_at": "2026-09-20",
+          "building_id": "b2",
+          "room_id": "Lab-C",
+          "floor_id": "f1"
+        }
+      ],
+      "sla_deadline": "2026-10-01T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "exhaust fan",
+        "material": "metal",
+        "severity": "CRITICAL",
+        "confidence": 91,
+        "reasoning": "Identified chronic failure pattern: Laboratory fume hood fan failure recurring in Lab-C."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "fan",
+            "confidence": 0.9
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "RECURRING_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "URGENT",
+        "notes": "Curated scenario testing historical state reconciliation (chronic/recurring/duplicate)."
+      }
+    },
+    {
+      "scenario_id": "SCEN_REC_14",
+      "benchmark_category": "recurring",
+      "description": "Water seepage through basement wall recurring after monsoon shower",
+      "category": "Wall Damage",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b4",
+        "floor_id": "f1",
+        "room_id": "Health-Center"
+      },
+      "room_health_score": 34,
+      "incident_history": [
+        {
+          "id": "hist_22",
+          "category": "Wall Damage",
+          "status": "resolved",
+          "resolved_at": "2026-08-25",
+          "building_id": "b4",
+          "room_id": "Health-Center",
+          "floor_id": "f1"
+        },
+        {
+          "id": "hist_23",
+          "category": "Wall Damage",
+          "status": "verified",
+          "resolved_at": "2026-09-15",
+          "building_id": "b4",
+          "room_id": "Health-Center",
+          "floor_id": "f1"
+        }
+      ],
+      "sla_deadline": "2026-10-03T06:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "seepage wall",
+        "material": "concrete",
+        "severity": "HIGH",
+        "confidence": 91,
+        "reasoning": "Identified chronic failure pattern: Water seepage through basement wall recurring after monsoon shower."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "crack",
+            "confidence": 0.85
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "RECURRING_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "URGENT",
+        "notes": "Curated scenario testing historical state reconciliation (chronic/recurring/duplicate)."
+      }
+    },
+    {
+      "scenario_id": "SCEN_REC_15",
+      "benchmark_category": "recurring",
+      "description": "Duplicate submission for Lab-1019A PC display issue already in progress",
+      "category": "Lab PC Issue",
+      "severity": "LOW",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f1",
+        "room_id": "Lab-1019A"
+      },
+      "room_health_score": 65,
+      "incident_history": [
+        {
+          "id": "hist_24",
+          "category": "Lab PC Issue",
+          "status": "in_progress",
+          "created_at": "2026-10-02T09:00:00Z",
+          "building_id": "b1",
+          "room_id": "Lab-1019A",
+          "floor_id": "f1"
+        }
+      ],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "monitor",
+        "material": "plastic",
+        "severity": "LOW",
+        "confidence": 91,
+        "reasoning": "Identified chronic failure pattern: Duplicate submission for Lab-1019A PC display issue already in progress."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "tv",
+            "confidence": 0.84
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "EXISTING_ISSUE",
+        "expected_evidence_status": "SUFFICIENT",
+        "is_duplicate_reference": true,
+        "target_priority_tier": "ROUTINE",
+        "notes": "Curated scenario testing historical state reconciliation (chronic/recurring/duplicate)."
+      }
+    },
+    {
+      "scenario_id": "SCEN_DEG_01",
+      "benchmark_category": "degraded",
+      "description": "broken",
+      "category": "Furniture Damage",
+      "severity": "LOW",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f1",
+        "room_id": "Room-101"
+      },
+      "room_health_score": 85,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": null,
+        "material": "unknown",
+        "severity": "LOW",
+        "confidence": 50,
+        "reasoning": "Sparse evidence assessment: broken."
+      },
+      "yolo_evidence": {
+        "detections": [],
+        "count": 0
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "INSUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "ROUTINE",
+        "notes": "Degraded evidence scenario: Ultra-short 1-word text, no photo attached."
+      }
+    },
+    {
+      "scenario_id": "SCEN_DEG_02",
+      "benchmark_category": "degraded",
+      "description": "Something is not working in lab please fix",
+      "category": "Other",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b2",
+        "floor_id": "f1",
+        "room_id": "Lab-A"
+      },
+      "room_health_score": 80,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": null,
+        "material": "unknown",
+        "severity": "MEDIUM",
+        "confidence": 50,
+        "reasoning": "Sparse evidence assessment: Something is not working in lab please fix."
+      },
+      "yolo_evidence": {
+        "detections": [],
+        "count": 0
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "INSUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Degraded evidence scenario: Vague text, missing photo, missing category."
+      }
+    },
+    {
+      "scenario_id": "SCEN_DEG_03",
+      "benchmark_category": "degraded",
+      "description": "Leakage somewhere near the third floor corridor",
+      "category": "Pipe Leakage",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f3",
+        "room_id": ""
+      },
+      "room_health_score": 80,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "pipe",
+        "material": "metal",
+        "severity": "MEDIUM",
+        "confidence": 75,
+        "reasoning": "Sparse evidence assessment: Leakage somewhere near the third floor corridor."
+      },
+      "yolo_evidence": {
+        "detections": [],
+        "count": 0
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "INSUFFICIENT_CONTEXT",
+        "expected_evidence_status": "PARTIALLY_SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Degraded evidence scenario: Missing exact room location, no YOLO detection."
+      }
+    },
+    {
+      "scenario_id": "SCEN_DEG_04",
+      "benchmark_category": "degraded",
+      "description": "Light off",
+      "category": "Light Not Working",
+      "severity": "LOW",
+      "location": {
+        "building_id": "b3",
+        "floor_id": "f1",
+        "room_id": "Central-Library"
+      },
+      "room_health_score": 88,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": null,
+        "material": "unknown",
+        "severity": "LOW",
+        "confidence": 50,
+        "reasoning": "Sparse evidence assessment: Light off."
+      },
+      "yolo_evidence": {
+        "detections": [],
+        "count": 0
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "INSUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "ROUTINE",
+        "notes": "Degraded evidence scenario: Minimal text, no visual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_DEG_05",
+      "benchmark_category": "degraded",
+      "description": "AC blowing warm air",
+      "category": "Fan/AC Issue",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f2",
+        "room_id": "Room-201"
+      },
+      "room_health_score": 82,
+      "incident_history": [],
+      "sla_deadline": null,
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "ac unit",
+        "material": "plastic",
+        "severity": "MEDIUM",
+        "confidence": 75,
+        "reasoning": "Sparse evidence assessment: AC blowing warm air."
+      },
+      "yolo_evidence": {
+        "detections": [],
+        "count": 0
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "PARTIALLY_SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Degraded evidence scenario: No photo, missing SLA deadline."
+      }
+    },
+    {
+      "scenario_id": "SCEN_DEG_06",
+      "benchmark_category": "degraded",
+      "description": "noise in classroom",
+      "category": "Other",
+      "severity": "LOW",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f1",
+        "room_id": "Room-102"
+      },
+      "room_health_score": 90,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": null,
+        "material": "unknown",
+        "severity": "LOW",
+        "confidence": 50,
+        "reasoning": "Sparse evidence assessment: noise in classroom."
+      },
+      "yolo_evidence": {
+        "detections": [],
+        "count": 0
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "INSUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "ROUTINE",
+        "notes": "Degraded evidence scenario: Non-actionable noise complaint, no image."
+      }
+    },
+    {
+      "scenario_id": "SCEN_DEG_07",
+      "benchmark_category": "degraded",
+      "description": "Chair damaged",
+      "category": "Furniture Damage",
+      "severity": "LOW",
+      "location": {
+        "building_id": "",
+        "floor_id": "",
+        "room_id": ""
+      },
+      "room_health_score": null,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "chair",
+        "material": "wooden",
+        "severity": "LOW",
+        "confidence": 75,
+        "reasoning": "Sparse evidence assessment: Chair damaged."
+      },
+      "yolo_evidence": {
+        "detections": [],
+        "count": 0
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "INSUFFICIENT_CONTEXT",
+        "expected_evidence_status": "INSUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "ROUTINE",
+        "notes": "Degraded evidence scenario: Missing location entirely, no room health, no photo."
+      }
+    },
+    {
+      "scenario_id": "SCEN_DEG_08",
+      "benchmark_category": "degraded",
+      "description": "Switchboard sparking",
+      "category": "Electrical Fault",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b2",
+        "floor_id": "f1",
+        "room_id": "Lab-B"
+      },
+      "room_health_score": 80,
+      "incident_history": [],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "switchboard",
+        "material": "plastic",
+        "severity": "CRITICAL",
+        "confidence": 75,
+        "reasoning": "Sparse evidence assessment: Switchboard sparking."
+      },
+      "yolo_evidence": {
+        "detections": [],
+        "count": 0
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "PARTIALLY_SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Degraded evidence scenario: Critical severity text, but photo missing."
+      }
+    },
+    {
+      "scenario_id": "SCEN_DEG_09",
+      "benchmark_category": "degraded",
+      "description": "Water drip",
+      "category": "Pipe Leakage",
+      "severity": "LOW",
+      "location": {
+        "building_id": "b4",
+        "floor_id": "f1",
+        "room_id": "Main-Cafeteria"
+      },
+      "room_health_score": 85,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": null,
+        "material": "unknown",
+        "severity": "LOW",
+        "confidence": 50,
+        "reasoning": "Sparse evidence assessment: Water drip."
+      },
+      "yolo_evidence": {
+        "detections": [],
+        "count": 0
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "INSUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "ROUTINE",
+        "notes": "Degraded evidence scenario: Brief description, no visual evidence."
+      }
+    },
+    {
+      "scenario_id": "SCEN_DEG_10",
+      "benchmark_category": "degraded",
+      "description": "Network down",
+      "category": "Wi-Fi Problem",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b3",
+        "floor_id": "f2",
+        "room_id": "Digital-Library"
+      },
+      "room_health_score": 80,
+      "incident_history": [],
+      "sla_deadline": null,
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": null,
+        "material": "unknown",
+        "severity": "MEDIUM",
+        "confidence": 50,
+        "reasoning": "Sparse evidence assessment: Network down."
+      },
+      "yolo_evidence": {
+        "detections": [],
+        "count": 0
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "INSUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Degraded evidence scenario: No visual evidence, unassigned SLA deadline."
+      }
+    },
+    {
+      "scenario_id": "SCEN_DEG_11",
+      "benchmark_category": "degraded",
+      "description": "Crack in wall",
+      "category": "Wall Damage",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f2",
+        "room_id": "Room-202"
+      },
+      "room_health_score": 78,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "crack",
+        "material": "concrete",
+        "severity": "MEDIUM",
+        "confidence": 75,
+        "reasoning": "Sparse evidence assessment: Crack in wall."
+      },
+      "yolo_evidence": {
+        "detections": [],
+        "count": 0
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "PARTIALLY_SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Degraded evidence scenario: Text only, zero YOLO bounding boxes."
+      }
+    },
+    {
+      "scenario_id": "SCEN_DEG_12",
+      "benchmark_category": "degraded",
+      "description": "Urgent ceiling repair needed immediately",
+      "category": "Ceiling Leak",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b2",
+        "floor_id": "f2",
+        "room_id": "Staff-Room-1"
+      },
+      "room_health_score": 75,
+      "incident_history": [],
+      "sla_deadline": "2026-10-03T06:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "ceiling",
+        "material": "concrete",
+        "severity": "HIGH",
+        "confidence": 75,
+        "reasoning": "Sparse evidence assessment: Urgent ceiling repair needed immediately."
+      },
+      "yolo_evidence": {
+        "detections": [],
+        "count": 0
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "PARTIALLY_SUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Degraded evidence scenario: High reported urgency without visual corroboration."
+      }
+    },
+    {
+      "scenario_id": "SCEN_DEG_13",
+      "benchmark_category": "degraded",
+      "description": "projector blur",
+      "category": "Lab PC Issue",
+      "severity": "LOW",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f2",
+        "room_id": "Room-201"
+      },
+      "room_health_score": 85,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": null,
+        "material": "unknown",
+        "severity": "LOW",
+        "confidence": 50,
+        "reasoning": "Sparse evidence assessment: projector blur."
+      },
+      "yolo_evidence": {
+        "detections": [],
+        "count": 0
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "INSUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "ROUTINE",
+        "notes": "Degraded evidence scenario: Brief text, no camera photo."
+      }
+    },
+    {
+      "scenario_id": "SCEN_DEG_14",
+      "benchmark_category": "degraded",
+      "description": "Water on floor",
+      "category": "Pipe Leakage",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b4",
+        "floor_id": "f1",
+        "room_id": "Juice-Center"
+      },
+      "room_health_score": 70,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": null,
+        "material": "unknown",
+        "severity": "MEDIUM",
+        "confidence": 50,
+        "reasoning": "Sparse evidence assessment: Water on floor."
+      },
+      "yolo_evidence": {
+        "detections": [],
+        "count": 0
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "INSUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Degraded evidence scenario: No image evidence, incomplete context."
+      }
+    },
+    {
+      "scenario_id": "SCEN_DEG_15",
+      "benchmark_category": "degraded",
+      "description": "Issue in seminar hall",
+      "category": "Other",
+      "severity": "LOW",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f2",
+        "room_id": "Seminar-Hall-1"
+      },
+      "room_health_score": 85,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": null,
+        "material": "unknown",
+        "severity": "LOW",
+        "confidence": 50,
+        "reasoning": "Sparse evidence assessment: Issue in seminar hall."
+      },
+      "yolo_evidence": {
+        "detections": [],
+        "count": 0
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "INSUFFICIENT",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "ROUTINE",
+        "notes": "Degraded evidence scenario: Vague issue description, unclassified category."
+      }
+    },
+    {
+      "scenario_id": "SCEN_CNF_01",
+      "benchmark_category": "conflicting",
+      "description": "Severe pipe burst flooding room",
+      "category": "Pipe Leakage",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f1",
+        "room_id": "Room-101"
+      },
+      "room_health_score": 80,
+      "incident_history": [],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "water pipe",
+        "material": "metal",
+        "severity": "CRITICAL",
+        "confidence": 90,
+        "reasoning": "Subjective text interpretation: Severe pipe burst flooding room."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "chair",
+            "confidence": 0.88
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "CONFLICTING",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Conflicting evidence scenario: Text claims pipe burst, but YOLO detects standard chair with no water visible. Requires on-site verification before escalation."
+      }
+    },
+    {
+      "scenario_id": "SCEN_CNF_02",
+      "benchmark_category": "conflicting",
+      "description": "Cracked concrete column load bearing failure",
+      "category": "Wall Damage",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b2",
+        "floor_id": "f1",
+        "room_id": "Lab-A"
+      },
+      "room_health_score": 75,
+      "incident_history": [],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "concrete column",
+        "material": "concrete",
+        "severity": "CRITICAL",
+        "confidence": 90,
+        "reasoning": "Subjective text interpretation: Cracked concrete column load bearing failure."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "laptop",
+            "confidence": 0.91
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "CONFLICTING",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Conflicting evidence scenario: Text reports wall failure, image displays intact laptop computer. Requires on-site verification before escalation."
+      }
+    },
+    {
+      "scenario_id": "SCEN_CNF_03",
+      "benchmark_category": "conflicting",
+      "description": "Exposed high voltage sparking electrical wires",
+      "category": "Electrical Fault",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f2",
+        "room_id": "Seminar-Hall-1"
+      },
+      "room_health_score": 78,
+      "incident_history": [],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "wiring",
+        "material": "metal",
+        "severity": "CRITICAL",
+        "confidence": 90,
+        "reasoning": "Subjective text interpretation: Exposed high voltage sparking electrical wires."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "bottle",
+            "confidence": 0.86
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "CONFLICTING",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Conflicting evidence scenario: Text claims sparking wires, visual detection detects water bottle. Requires on-site verification before escalation."
+      }
+    },
+    {
+      "scenario_id": "SCEN_CNF_04",
+      "benchmark_category": "conflicting",
+      "description": "Ceiling collapse with heavy plaster debris",
+      "category": "Ceiling Leak",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b3",
+        "floor_id": "f2",
+        "room_id": "Digital-Library"
+      },
+      "room_health_score": 70,
+      "incident_history": [],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "ceiling collapse",
+        "material": "concrete",
+        "severity": "CRITICAL",
+        "confidence": 90,
+        "reasoning": "Subjective text interpretation: Ceiling collapse with heavy plaster debris."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "backpack",
+            "confidence": 0.84
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "CONFLICTING",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Conflicting evidence scenario: Text claims collapsed ceiling, image detects student backpack. Requires on-site verification before escalation."
+      }
+    },
+    {
+      "scenario_id": "SCEN_CNF_05",
+      "benchmark_category": "conflicting",
+      "description": "Air conditioner unit on fire smoking heavily",
+      "category": "Fan/AC Issue",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f2",
+        "room_id": "Room-202"
+      },
+      "room_health_score": 72,
+      "incident_history": [],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "ac smoking",
+        "material": "plastic",
+        "severity": "CRITICAL",
+        "confidence": 90,
+        "reasoning": "Subjective text interpretation: Air conditioner unit on fire smoking heavily."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "book",
+            "confidence": 0.87
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "CONFLICTING",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Conflicting evidence scenario: Text claims burning AC, image shows open textbooks on desk. Requires on-site verification before escalation."
+      }
+    },
+    {
+      "scenario_id": "SCEN_CNF_06",
+      "benchmark_category": "conflicting",
+      "description": "Completely shattered classroom window glass shards everywhere",
+      "category": "Wall Damage",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f3",
+        "room_id": "Room-301"
+      },
+      "room_health_score": 82,
+      "incident_history": [],
+      "sla_deadline": "2026-10-03T06:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "broken window",
+        "material": "glass",
+        "severity": "HIGH",
+        "confidence": 90,
+        "reasoning": "Subjective text interpretation: Completely shattered classroom window glass shards everywhere."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "mouse",
+            "confidence": 0.85
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "CONFLICTING",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Conflicting evidence scenario: Text claims shattered window glass, image detects computer mouse. Requires on-site verification before escalation."
+      }
+    },
+    {
+      "scenario_id": "SCEN_CNF_07",
+      "benchmark_category": "conflicting",
+      "description": "Major sewage pipeline backflow in cafeteria dining area",
+      "category": "Pipe Leakage",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b4",
+        "floor_id": "f1",
+        "room_id": "Main-Cafeteria"
+      },
+      "room_health_score": 68,
+      "incident_history": [],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "sewer pipe",
+        "material": "metal",
+        "severity": "CRITICAL",
+        "confidence": 90,
+        "reasoning": "Subjective text interpretation: Major sewage pipeline backflow in cafeteria dining area."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "apple",
+            "confidence": 0.9
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "CONFLICTING",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Conflicting evidence scenario: Text claims raw sewage flood, image shows fruit on cafeteria tray. Requires on-site verification before escalation."
+      }
+    },
+    {
+      "scenario_id": "SCEN_CNF_08",
+      "benchmark_category": "conflicting",
+      "description": "Laboratory chemical drain pipe fractured and spilling",
+      "category": "Pipe Leakage",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b2",
+        "floor_id": "f1",
+        "room_id": "Lab-C"
+      },
+      "room_health_score": 76,
+      "incident_history": [],
+      "sla_deadline": "2026-10-03T06:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "chemical drain",
+        "material": "metal",
+        "severity": "HIGH",
+        "confidence": 90,
+        "reasoning": "Subjective text interpretation: Laboratory chemical drain pipe fractured and spilling."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "cell phone",
+            "confidence": 0.88
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "CONFLICTING",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Conflicting evidence scenario: Text claims chemical pipe leak, photo shows mobile phone screen. Requires on-site verification before escalation."
+      }
+    },
+    {
+      "scenario_id": "SCEN_CNF_09",
+      "benchmark_category": "conflicting",
+      "description": "Server rack power supply exploding sparks",
+      "category": "Electrical Fault",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b2",
+        "floor_id": "f2",
+        "room_id": "Project-Lab"
+      },
+      "room_health_score": 70,
+      "incident_history": [],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "server power",
+        "material": "metal",
+        "severity": "CRITICAL",
+        "confidence": 90,
+        "reasoning": "Subjective text interpretation: Server rack power supply exploding sparks."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "cup",
+            "confidence": 0.83
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "CONFLICTING",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Conflicting evidence scenario: Text claims exploding power supply, photo displays coffee mug. Requires on-site verification before escalation."
+      }
+    },
+    {
+      "scenario_id": "SCEN_CNF_10",
+      "benchmark_category": "conflicting",
+      "description": "Desk wooden frame completely fractured in half",
+      "category": "Furniture Damage",
+      "severity": "MEDIUM",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f1",
+        "room_id": "Room-102"
+      },
+      "room_health_score": 85,
+      "incident_history": [],
+      "sla_deadline": "2026-10-05T12:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "broken desk",
+        "material": "wooden",
+        "severity": "MEDIUM",
+        "confidence": 90,
+        "reasoning": "Subjective text interpretation: Desk wooden frame completely fractured in half."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "keyboard",
+            "confidence": 0.89
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "CONFLICTING",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Conflicting evidence scenario: Text claims broken desk frame, photo shows undamaged computer keyboard. Requires on-site verification before escalation."
+      }
+    },
+    {
+      "scenario_id": "SCEN_CNF_11",
+      "benchmark_category": "conflicting",
+      "description": "Auditorium acoustic wall panel collapsed onto stage floor",
+      "category": "Wall Damage",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b4",
+        "floor_id": "f2",
+        "room_id": "Main-Auditorium"
+      },
+      "room_health_score": 74,
+      "incident_history": [],
+      "sla_deadline": "2026-10-03T06:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "wall panel",
+        "material": "wooden",
+        "severity": "HIGH",
+        "confidence": 90,
+        "reasoning": "Subjective text interpretation: Auditorium acoustic wall panel collapsed onto stage floor."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "scissors",
+            "confidence": 0.82
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "CONFLICTING",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Conflicting evidence scenario: Text claims collapsed wall panel, photo displays stationery scissors. Requires on-site verification before escalation."
+      }
+    },
+    {
+      "scenario_id": "SCEN_CNF_12",
+      "benchmark_category": "conflicting",
+      "description": "Library digital kiosk touchscreen shattered by vandalism",
+      "category": "Lab PC Issue",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b3",
+        "floor_id": "f1",
+        "room_id": "Central-Library"
+      },
+      "room_health_score": 80,
+      "incident_history": [],
+      "sla_deadline": "2026-10-03T06:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "kiosk screen",
+        "material": "glass",
+        "severity": "HIGH",
+        "confidence": 90,
+        "reasoning": "Subjective text interpretation: Library digital kiosk touchscreen shattered by vandalism."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "umbrella",
+            "confidence": 0.86
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "CONFLICTING",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Conflicting evidence scenario: Text claims vandalized kiosk, photo displays folded umbrella. Requires on-site verification before escalation."
+      }
+    },
+    {
+      "scenario_id": "SCEN_CNF_13",
+      "benchmark_category": "conflicting",
+      "description": "Corridor water cooler fountain spraying high pressure water",
+      "category": "Pipe Leakage",
+      "severity": "HIGH",
+      "location": {
+        "building_id": "b1",
+        "floor_id": "f2",
+        "room_id": "Room-201"
+      },
+      "room_health_score": 78,
+      "incident_history": [],
+      "sla_deadline": "2026-10-03T06:00:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "water fountain",
+        "material": "metal",
+        "severity": "HIGH",
+        "confidence": 90,
+        "reasoning": "Subjective text interpretation: Corridor water cooler fountain spraying high pressure water."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "clock",
+            "confidence": 0.87
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "CONFLICTING",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Conflicting evidence scenario: Text claims high pressure fountain leak, photo detects wall clock. Requires on-site verification before escalation."
+      }
+    },
+    {
+      "scenario_id": "SCEN_CNF_14",
+      "benchmark_category": "conflicting",
+      "description": "Emergency exit door jammed shut with bent steel frame",
+      "category": "Furniture Damage",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b3",
+        "floor_id": "f3",
+        "room_id": "Dean-Office"
+      },
+      "room_health_score": 75,
+      "incident_history": [],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "exit door",
+        "material": "metal",
+        "severity": "CRITICAL",
+        "confidence": 90,
+        "reasoning": "Subjective text interpretation: Emergency exit door jammed shut with bent steel frame."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "potted plant",
+            "confidence": 0.91
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "CONFLICTING",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Conflicting evidence scenario: Text claims emergency door jammed, photo detects indoor potted plant. Requires on-site verification before escalation."
+      }
+    },
+    {
+      "scenario_id": "SCEN_CNF_15",
+      "benchmark_category": "conflicting",
+      "description": "Student health center medical refrigeration power lost",
+      "category": "Electrical Fault",
+      "severity": "CRITICAL",
+      "location": {
+        "building_id": "b4",
+        "floor_id": "f1",
+        "room_id": "Health-Center"
+      },
+      "room_health_score": 70,
+      "incident_history": [],
+      "sla_deadline": "2026-10-02T13:30:00Z",
+      "current_time": "2026-10-02T12:00:00Z",
+      "gemini_evidence": {
+        "detectedObject": "power plug",
+        "material": "plastic",
+        "severity": "CRITICAL",
+        "confidence": 90,
+        "reasoning": "Subjective text interpretation: Student health center medical refrigeration power lost."
+      },
+      "yolo_evidence": {
+        "detections": [
+          {
+            "class": "tie",
+            "confidence": 0.85
+          }
+        ],
+        "count": 1
+      },
+      "reference_annotation": {
+        "reference_type": "curated_research_annotation",
+        "expected_state": "NEW_ISSUE",
+        "expected_evidence_status": "CONFLICTING",
+        "is_duplicate_reference": false,
+        "target_priority_tier": "STANDARD",
+        "notes": "Conflicting evidence scenario: Text claims medical power failure, photo shows necktie on chair. Requires on-site verification before escalation."
+      }
+    }
+  ]
+}

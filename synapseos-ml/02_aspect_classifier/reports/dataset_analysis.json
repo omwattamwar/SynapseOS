@@ -1,0 +1,11 @@
+{
+    "Total Samples": 332,
+    "Null Text Rows": 0,
+    "Duplicate Complaint Texts": 5,
+    "Average Complaint Length (words)": 18.23,
+    "Median Complaint Length (words)": 14.0,
+    "Label Cardinality (avg labels/sample)": 1.864,
+    "Label Density": 0.0888,
+    "Single-Label Complaints (%)": 43.07,
+    "Multi-Label Complaints (%)": 56.93
+}

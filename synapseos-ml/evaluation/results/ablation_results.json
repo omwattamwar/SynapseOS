@@ -1,0 +1,4320 @@
+{
+  "metadata": {
+    "benchmark_name": "SynapseOS Curated Incident Ablation Benchmark",
+    "total_scenarios": 60,
+    "total_evaluations": 240,
+    "reference_type": "curated_research_annotation",
+    "notice": "Curated benchmark evaluation. Not real-world prevalence or expert ground truth."
+  },
+  "summary_statistics": {
+    "TEXT_ONLY": {
+      "count": 60,
+      "mean_priority_score": 35.0,
+      "median_priority_score": 40.0,
+      "min_priority_score": 10,
+      "max_priority_score": 65,
+      "mean_latency_ms": 0.002,
+      "tier_distribution": {
+        "URGENT": 0,
+        "HIGH": 16,
+        "STANDARD": 17,
+        "ROUTINE": 27
+      },
+      "state_distribution": {
+        "UNASSESSED": 60
+      },
+      "evidence_status_distribution": {
+        "UNASSESSED": 60
+      },
+      "provenance_availability_rate": 0.0
+    },
+    "MULTIMODAL": {
+      "count": 60,
+      "mean_priority_score": 38.75,
+      "median_priority_score": 45.0,
+      "min_priority_score": 10,
+      "max_priority_score": 70,
+      "mean_latency_ms": 0.002,
+      "tier_distribution": {
+        "URGENT": 0,
+        "HIGH": 17,
+        "STANDARD": 16,
+        "ROUTINE": 27
+      },
+      "state_distribution": {
+        "UNASSESSED": 60
+      },
+      "evidence_status_distribution": {
+        "UNASSESSED": 60
+      },
+      "provenance_availability_rate": 0.0
+    },
+    "FUSION": {
+      "count": 60,
+      "mean_priority_score": 36.25,
+      "median_priority_score": 45.0,
+      "min_priority_score": 0,
+      "max_priority_score": 70,
+      "mean_latency_ms": 0.004,
+      "tier_distribution": {
+        "URGENT": 0,
+        "HIGH": 16,
+        "STANDARD": 16,
+        "ROUTINE": 28
+      },
+      "state_distribution": {
+        "UNASSESSED": 60
+      },
+      "evidence_status_distribution": {
+        "CONFLICTING": 15,
+        "SUFFICIENT": 45
+      },
+      "provenance_availability_rate": 0.0
+    },
+    "SYNAPSEOS_FULL": {
+      "count": 60,
+      "mean_priority_score": 41.5,
+      "median_priority_score": 40.0,
+      "min_priority_score": 10,
+      "max_priority_score": 100,
+      "mean_latency_ms": 0.013,
+      "tier_distribution": {
+        "URGENT": 5,
+        "HIGH": 17,
+        "STANDARD": 14,
+        "ROUTINE": 24
+      },
+      "state_distribution": {
+        "EXISTING_ISSUE": 2,
+        "INSUFFICIENT_CONTEXT": 1,
+        "NEW_ISSUE": 44,
+        "POSSIBLE_DUPLICATE": 1,
+        "RECURRING_ISSUE": 8,
+        "REOPENED_ISSUE": 4
+      },
+      "evidence_status_distribution": {
+        "CONFLICTING": 14,
+        "INSUFFICIENT": 1,
+        "PARTIALLY_SUFFICIENT": 33,
+        "SUFFICIENT": 12
+      },
+      "provenance_availability_rate": 1.0
+    }
+  },
+  "category_breakdown_synapseos_full": {
+    "standard": {
+      "count": 15,
+      "mean_priority_score": 32.67,
+      "median_priority_score": 40,
+      "min_priority_score": 10,
+      "max_priority_score": 60,
+      "mean_latency_ms": 0.016,
+      "tier_distribution": {
+        "URGENT": 0,
+        "HIGH": 3,
+        "STANDARD": 5,
+        "ROUTINE": 7
+      },
+      "state_distribution": {
+        "NEW_ISSUE": 15
+      },
+      "evidence_status_distribution": {
+        "PARTIALLY_SUFFICIENT": 15
+      },
+      "provenance_availability_rate": 1.0
+    },
+    "recurring": {
+      "count": 15,
+      "mean_priority_score": 63.33,
+      "median_priority_score": 70,
+      "min_priority_score": 10,
+      "max_priority_score": 100,
+      "mean_latency_ms": 0.013,
+      "tier_distribution": {
+        "URGENT": 5,
+        "HIGH": 4,
+        "STANDARD": 3,
+        "ROUTINE": 3
+      },
+      "state_distribution": {
+        "EXISTING_ISSUE": 2,
+        "POSSIBLE_DUPLICATE": 1,
+        "RECURRING_ISSUE": 8,
+        "REOPENED_ISSUE": 4
+      },
+      "evidence_status_distribution": {
+        "PARTIALLY_SUFFICIENT": 3,
+        "SUFFICIENT": 12
+      },
+      "provenance_availability_rate": 1.0
+    },
+    "degraded": {
+      "count": 15,
+      "mean_priority_score": 19.33,
+      "median_priority_score": 20,
+      "min_priority_score": 10,
+      "max_priority_score": 60,
+      "mean_latency_ms": 0.011,
+      "tier_distribution": {
+        "URGENT": 0,
+        "HIGH": 1,
+        "STANDARD": 1,
+        "ROUTINE": 13
+      },
+      "state_distribution": {
+        "INSUFFICIENT_CONTEXT": 1,
+        "NEW_ISSUE": 14
+      },
+      "evidence_status_distribution": {
+        "CONFLICTING": 14,
+        "INSUFFICIENT": 1
+      },
+      "provenance_availability_rate": 1.0
+    },
+    "conflicting": {
+      "count": 15,
+      "mean_priority_score": 50.67,
+      "median_priority_score": 60,
+      "min_priority_score": 20,
+      "max_priority_score": 60,
+      "mean_latency_ms": 0.01,
+      "tier_distribution": {
+        "URGENT": 0,
+        "HIGH": 9,
+        "STANDARD": 5,
+        "ROUTINE": 1
+      },
+      "state_distribution": {
+        "NEW_ISSUE": 15
+      },
+      "evidence_status_distribution": {
+        "PARTIALLY_SUFFICIENT": 15
+      },
+      "provenance_availability_rate": 1.0
+    }
+  },
+  "duplicate_detection_metrics": {
+    "true_positives": 3,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "true_negatives": 57,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0
+  },
+  "detailed_evaluations": [
+    {
+      "scenario_id": "SCEN_STD_01",
+      "benchmark_category": "standard",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0111,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_01",
+      "benchmark_category": "standard",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0145,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_01",
+      "benchmark_category": "standard",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0128,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_01",
+      "benchmark_category": "standard",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0447,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (85.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_02",
+      "benchmark_category": "standard",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0034,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_02",
+      "benchmark_category": "standard",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0027,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_02",
+      "benchmark_category": "standard",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0063,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_02",
+      "benchmark_category": "standard",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0229,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (90.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_03",
+      "benchmark_category": "standard",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0022,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_03",
+      "benchmark_category": "standard",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0021,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_03",
+      "benchmark_category": "standard",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0079,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_03",
+      "benchmark_category": "standard",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0182,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (80.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_04",
+      "benchmark_category": "standard",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0023,
+      "relevant_decision_factors": [
+        "Unimodal text severity: LOW (+10)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_04",
+      "benchmark_category": "standard",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 15,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0034,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_04",
+      "benchmark_category": "standard",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 15,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0056,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_04",
+      "benchmark_category": "standard",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0201,
+      "relevant_decision_factors": [
+        "LOW severity (+10)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (95.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_05",
+      "benchmark_category": "standard",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0023,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_05",
+      "benchmark_category": "standard",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.003,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_05",
+      "benchmark_category": "standard",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0041,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_05",
+      "benchmark_category": "standard",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.014,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 24h (18.0h remaining) (+10)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (80.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_06",
+      "benchmark_category": "standard",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0022,
+      "relevant_decision_factors": [
+        "Unimodal text severity: LOW (+10)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_06",
+      "benchmark_category": "standard",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 15,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0032,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_06",
+      "benchmark_category": "standard",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 15,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0059,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_06",
+      "benchmark_category": "standard",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0198,
+      "relevant_decision_factors": [
+        "LOW severity (+10)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (90.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_07",
+      "benchmark_category": "standard",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0019,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_07",
+      "benchmark_category": "standard",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_07",
+      "benchmark_category": "standard",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0048,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_07",
+      "benchmark_category": "standard",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0168,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 24h (18.0h remaining) (+10)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (75.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_08",
+      "benchmark_category": "standard",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0024,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_08",
+      "benchmark_category": "standard",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_08",
+      "benchmark_category": "standard",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0034,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_08",
+      "benchmark_category": "standard",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0116,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (85.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_09",
+      "benchmark_category": "standard",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_09",
+      "benchmark_category": "standard",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_09",
+      "benchmark_category": "standard",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0031,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_09",
+      "benchmark_category": "standard",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0109,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 24h (18.0h remaining) (+10)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (88.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_10",
+      "benchmark_category": "standard",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_10",
+      "benchmark_category": "standard",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_10",
+      "benchmark_category": "standard",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.003,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_10",
+      "benchmark_category": "standard",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0105,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (82.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_11",
+      "benchmark_category": "standard",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0017,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_11",
+      "benchmark_category": "standard",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_11",
+      "benchmark_category": "standard",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0044,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_11",
+      "benchmark_category": "standard",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0114,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 24h (18.0h remaining) (+10)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (78.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_12",
+      "benchmark_category": "standard",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_12",
+      "benchmark_category": "standard",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_12",
+      "benchmark_category": "standard",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0033,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_12",
+      "benchmark_category": "standard",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0106,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (82.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_13",
+      "benchmark_category": "standard",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_13",
+      "benchmark_category": "standard",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0013,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_13",
+      "benchmark_category": "standard",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0031,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_13",
+      "benchmark_category": "standard",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0122,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (75.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_14",
+      "benchmark_category": "standard",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0017,
+      "relevant_decision_factors": [
+        "Unimodal text severity: LOW (+10)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_14",
+      "benchmark_category": "standard",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 15,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_14",
+      "benchmark_category": "standard",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 15,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0033,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_14",
+      "benchmark_category": "standard",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0111,
+      "relevant_decision_factors": [
+        "LOW severity (+10)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (90.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_15",
+      "benchmark_category": "standard",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0025,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_15",
+      "benchmark_category": "standard",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0021,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_15",
+      "benchmark_category": "standard",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0032,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_STD_15",
+      "benchmark_category": "standard",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0098,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 24h (18.0h remaining) (+10)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (85.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_01",
+      "benchmark_category": "recurring",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_01",
+      "benchmark_category": "recurring",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_01",
+      "benchmark_category": "recurring",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0029,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_01",
+      "benchmark_category": "recurring",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "RECURRING_ISSUE",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 75,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.02,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 24h (18.0h remaining) (+10)",
+        "Recurring issue at this location (+20)",
+        "Room health below 50 (38.0) (+15)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_02",
+      "benchmark_category": "recurring",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 50,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_02",
+      "benchmark_category": "recurring",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 55,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_02",
+      "benchmark_category": "recurring",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 55,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0034,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+20)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_02",
+      "benchmark_category": "recurring",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "RECURRING_ISSUE",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 85,
+      "priority_tier": "URGENT",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.014,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "Recurring issue at this location (+20)",
+        "Room health below 50 (32.0) (+15)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_03",
+      "benchmark_category": "recurring",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_03",
+      "benchmark_category": "recurring",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_03",
+      "benchmark_category": "recurring",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0032,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_03",
+      "benchmark_category": "recurring",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "RECURRING_ISSUE",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 95,
+      "priority_tier": "URGENT",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0128,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "Recurring issue at this location (+20)",
+        "Room health below 50 (28.0) (+15)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_04",
+      "benchmark_category": "recurring",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0018,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_04",
+      "benchmark_category": "recurring",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_04",
+      "benchmark_category": "recurring",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0044,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_04",
+      "benchmark_category": "recurring",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "REOPENED_ISSUE",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 70,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.012,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 24h (18.0h remaining) (+10)",
+        "Previously reopened issue (+15)",
+        "Room health below 50 (44.0) (+15)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_05",
+      "benchmark_category": "recurring",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0018,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_05",
+      "benchmark_category": "recurring",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0017,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_05",
+      "benchmark_category": "recurring",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0034,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_05",
+      "benchmark_category": "recurring",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "EXISTING_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0131,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline in 72.0h (+0)",
+        "State: EXISTING_ISSUE (+0)",
+        "Room health adequate (70.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_06",
+      "benchmark_category": "recurring",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_06",
+      "benchmark_category": "recurring",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_06",
+      "benchmark_category": "recurring",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0032,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_06",
+      "benchmark_category": "recurring",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "POSSIBLE_DUPLICATE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.014,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline in 72.0h (+0)",
+        "Possible duplicate of existing complaint (-10)",
+        "Room health adequate (72.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_07",
+      "benchmark_category": "recurring",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_07",
+      "benchmark_category": "recurring",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_07",
+      "benchmark_category": "recurring",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0032,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_07",
+      "benchmark_category": "recurring",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "REOPENED_ISSUE",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 50,
+      "priority_tier": "STANDARD",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0122,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline in 72.0h (+0)",
+        "Previously reopened issue (+15)",
+        "Room health below 50 (42.0) (+15)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_08",
+      "benchmark_category": "recurring",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_08",
+      "benchmark_category": "recurring",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_08",
+      "benchmark_category": "recurring",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0032,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_08",
+      "benchmark_category": "recurring",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "RECURRING_ISSUE",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 55,
+      "priority_tier": "STANDARD",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0115,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline in 72.0h (+0)",
+        "Recurring issue at this location (+20)",
+        "Room health below 50 (35.0) (+15)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_09",
+      "benchmark_category": "recurring",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_09",
+      "benchmark_category": "recurring",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_09",
+      "benchmark_category": "recurring",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0031,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_09",
+      "benchmark_category": "recurring",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "RECURRING_ISSUE",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 55,
+      "priority_tier": "STANDARD",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0107,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline in 72.0h (+0)",
+        "Recurring issue at this location (+20)",
+        "Room health below 50 (40.0) (+15)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_10",
+      "benchmark_category": "recurring",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 55,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+25)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_10",
+      "benchmark_category": "recurring",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+25)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_10",
+      "benchmark_category": "recurring",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.003,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+25)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_10",
+      "benchmark_category": "recurring",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "REOPENED_ISSUE",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 85,
+      "priority_tier": "URGENT",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.014,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA overdue by 24.0h (+25)",
+        "Previously reopened issue (+15)",
+        "Room health below 50 (45.0) (+15)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_11",
+      "benchmark_category": "recurring",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0018,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_11",
+      "benchmark_category": "recurring",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_11",
+      "benchmark_category": "recurring",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0037,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_11",
+      "benchmark_category": "recurring",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "RECURRING_ISSUE",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 95,
+      "priority_tier": "URGENT",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0148,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "Recurring issue at this location (+20)",
+        "Room health below 50 (30.0) (+15)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_12",
+      "benchmark_category": "recurring",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0017,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_12",
+      "benchmark_category": "recurring",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_12",
+      "benchmark_category": "recurring",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0031,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_12",
+      "benchmark_category": "recurring",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "REOPENED_ISSUE",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 70,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0111,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 24h (18.0h remaining) (+10)",
+        "Previously reopened issue (+15)",
+        "Room health below 50 (36.0) (+15)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_13",
+      "benchmark_category": "recurring",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+25)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_13",
+      "benchmark_category": "recurring",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 70,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+25)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_13",
+      "benchmark_category": "recurring",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 70,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0033,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+25)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_13",
+      "benchmark_category": "recurring",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "RECURRING_ISSUE",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 100,
+      "priority_tier": "URGENT",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0119,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA overdue by 24.0h (+25)",
+        "Recurring issue at this location (+20)",
+        "Room health below 50 (25.0) (+15)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_14",
+      "benchmark_category": "recurring",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_14",
+      "benchmark_category": "recurring",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_14",
+      "benchmark_category": "recurring",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0034,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_14",
+      "benchmark_category": "recurring",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "RECURRING_ISSUE",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 75,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0114,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 24h (18.0h remaining) (+10)",
+        "Recurring issue at this location (+20)",
+        "Room health below 50 (34.0) (+15)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_15",
+      "benchmark_category": "recurring",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Unimodal text severity: LOW (+10)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_15",
+      "benchmark_category": "recurring",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 15,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_15",
+      "benchmark_category": "recurring",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 15,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0034,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_REC_15",
+      "benchmark_category": "recurring",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "EXISTING_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0125,
+      "relevant_decision_factors": [
+        "LOW severity (+10)",
+        "SLA deadline in 72.0h (+0)",
+        "State: EXISTING_ISSUE (+0)",
+        "Room health adequate (65.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_01",
+      "benchmark_category": "degraded",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Unimodal text severity: LOW (+10)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_01",
+      "benchmark_category": "degraded",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 0 (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_01",
+      "benchmark_category": "degraded",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 0,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0049,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Fusion agreement: conflicting (-10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_01",
+      "benchmark_category": "degraded",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0134,
+      "relevant_decision_factors": [
+        "LOW severity (+10)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (85.0) (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_02",
+      "benchmark_category": "degraded",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_02",
+      "benchmark_category": "degraded",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 0 (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_02",
+      "benchmark_category": "degraded",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0035,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: conflicting (-10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_02",
+      "benchmark_category": "degraded",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0127,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (80.0) (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_03",
+      "benchmark_category": "degraded",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_03",
+      "benchmark_category": "degraded",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 0 (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_03",
+      "benchmark_category": "degraded",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0041,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: conflicting (-10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_03",
+      "benchmark_category": "degraded",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0109,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (80.0) (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_04",
+      "benchmark_category": "degraded",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Unimodal text severity: LOW (+10)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_04",
+      "benchmark_category": "degraded",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 0 (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_04",
+      "benchmark_category": "degraded",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 0,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0052,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Fusion agreement: conflicting (-10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_04",
+      "benchmark_category": "degraded",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0107,
+      "relevant_decision_factors": [
+        "LOW severity (+10)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (88.0) (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_05",
+      "benchmark_category": "degraded",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0008,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_05",
+      "benchmark_category": "degraded",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0007,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 0 (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_05",
+      "benchmark_category": "degraded",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0035,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: conflicting (-10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_05",
+      "benchmark_category": "degraded",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0108,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline unavailable (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (82.0) (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_06",
+      "benchmark_category": "degraded",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0018,
+      "relevant_decision_factors": [
+        "Unimodal text severity: LOW (+10)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_06",
+      "benchmark_category": "degraded",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0022,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 0 (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_06",
+      "benchmark_category": "degraded",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 0,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0038,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Fusion agreement: conflicting (-10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_06",
+      "benchmark_category": "degraded",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.01,
+      "relevant_decision_factors": [
+        "LOW severity (+10)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (90.0) (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_07",
+      "benchmark_category": "degraded",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Unimodal text severity: LOW (+10)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_07",
+      "benchmark_category": "degraded",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0017,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 0 (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_07",
+      "benchmark_category": "degraded",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 0,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0041,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Fusion agreement: conflicting (-10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_07",
+      "benchmark_category": "degraded",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "INSUFFICIENT_CONTEXT",
+      "evidence_status": "INSUFFICIENT",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0127,
+      "relevant_decision_factors": [
+        "LOW severity (+10)",
+        "SLA deadline in 72.0h (+0)",
+        "State: INSUFFICIENT_CONTEXT (+0)",
+        "Room health unavailable (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_08",
+      "benchmark_category": "degraded",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0017,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_08",
+      "benchmark_category": "degraded",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 0 (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_08",
+      "benchmark_category": "degraded",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 50,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0037,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Fusion agreement: conflicting (-10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_08",
+      "benchmark_category": "degraded",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0108,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (80.0) (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_09",
+      "benchmark_category": "degraded",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Unimodal text severity: LOW (+10)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_09",
+      "benchmark_category": "degraded",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 0 (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_09",
+      "benchmark_category": "degraded",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 0,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0033,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Fusion agreement: conflicting (-10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_09",
+      "benchmark_category": "degraded",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0103,
+      "relevant_decision_factors": [
+        "LOW severity (+10)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (85.0) (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_10",
+      "benchmark_category": "degraded",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0009,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_10",
+      "benchmark_category": "degraded",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0007,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 0 (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_10",
+      "benchmark_category": "degraded",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0025,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: conflicting (-10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_10",
+      "benchmark_category": "degraded",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0105,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline unavailable (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (80.0) (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_11",
+      "benchmark_category": "degraded",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_11",
+      "benchmark_category": "degraded",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0013,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 0 (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_11",
+      "benchmark_category": "degraded",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0031,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: conflicting (-10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_11",
+      "benchmark_category": "degraded",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0102,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (78.0) (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_12",
+      "benchmark_category": "degraded",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0018,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_12",
+      "benchmark_category": "degraded",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0024,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Raw visual detection count: 0 (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_12",
+      "benchmark_category": "degraded",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 30,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0031,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Fusion agreement: conflicting (-10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_12",
+      "benchmark_category": "degraded",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0092,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 24h (18.0h remaining) (+10)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (75.0) (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_13",
+      "benchmark_category": "degraded",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Unimodal text severity: LOW (+10)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_13",
+      "benchmark_category": "degraded",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 0 (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_13",
+      "benchmark_category": "degraded",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 0,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0031,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Fusion agreement: conflicting (-10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_13",
+      "benchmark_category": "degraded",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0141,
+      "relevant_decision_factors": [
+        "LOW severity (+10)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (85.0) (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_14",
+      "benchmark_category": "degraded",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_14",
+      "benchmark_category": "degraded",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 0 (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_14",
+      "benchmark_category": "degraded",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0029,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: conflicting (-10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_14",
+      "benchmark_category": "degraded",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.009,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (70.0) (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_15",
+      "benchmark_category": "degraded",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Unimodal text severity: LOW (+10)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_15",
+      "benchmark_category": "degraded",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 0 (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_15",
+      "benchmark_category": "degraded",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 0,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.003,
+      "relevant_decision_factors": [
+        "Text severity: LOW (+10)",
+        "SLA urgency (+0)",
+        "Fusion agreement: conflicting (-10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_DEG_15",
+      "benchmark_category": "degraded",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "CONFLICTING",
+      "priority_score": 10,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0091,
+      "relevant_decision_factors": [
+        "LOW severity (+10)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (85.0) (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_01",
+      "benchmark_category": "conflicting",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_01",
+      "benchmark_category": "conflicting",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_01",
+      "benchmark_category": "conflicting",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0036,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_01",
+      "benchmark_category": "conflicting",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0114,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (80.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_02",
+      "benchmark_category": "conflicting",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0013,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_02",
+      "benchmark_category": "conflicting",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0013,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_02",
+      "benchmark_category": "conflicting",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0029,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_02",
+      "benchmark_category": "conflicting",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0095,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (75.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_03",
+      "benchmark_category": "conflicting",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0013,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_03",
+      "benchmark_category": "conflicting",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_03",
+      "benchmark_category": "conflicting",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0028,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_03",
+      "benchmark_category": "conflicting",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0086,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (78.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_04",
+      "benchmark_category": "conflicting",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0013,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_04",
+      "benchmark_category": "conflicting",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0013,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_04",
+      "benchmark_category": "conflicting",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0028,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_04",
+      "benchmark_category": "conflicting",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0086,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (70.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_05",
+      "benchmark_category": "conflicting",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_05",
+      "benchmark_category": "conflicting",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0022,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_05",
+      "benchmark_category": "conflicting",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0036,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_05",
+      "benchmark_category": "conflicting",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0113,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (72.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_06",
+      "benchmark_category": "conflicting",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_06",
+      "benchmark_category": "conflicting",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_06",
+      "benchmark_category": "conflicting",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0036,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_06",
+      "benchmark_category": "conflicting",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0126,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 24h (18.0h remaining) (+10)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (82.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_07",
+      "benchmark_category": "conflicting",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_07",
+      "benchmark_category": "conflicting",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0013,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_07",
+      "benchmark_category": "conflicting",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0028,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_07",
+      "benchmark_category": "conflicting",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0089,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (68.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_08",
+      "benchmark_category": "conflicting",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_08",
+      "benchmark_category": "conflicting",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_08",
+      "benchmark_category": "conflicting",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0029,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_08",
+      "benchmark_category": "conflicting",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0096,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 24h (18.0h remaining) (+10)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (76.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_09",
+      "benchmark_category": "conflicting",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_09",
+      "benchmark_category": "conflicting",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_09",
+      "benchmark_category": "conflicting",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0029,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_09",
+      "benchmark_category": "conflicting",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0088,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (70.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_10",
+      "benchmark_category": "conflicting",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0015,
+      "relevant_decision_factors": [
+        "Unimodal text severity: MEDIUM (+20)",
+        "SLA urgency (+0)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_10",
+      "benchmark_category": "conflicting",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0013,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_10",
+      "benchmark_category": "conflicting",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 25,
+      "priority_tier": "ROUTINE",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.003,
+      "relevant_decision_factors": [
+        "Text severity: MEDIUM (+20)",
+        "SLA urgency (+0)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_10",
+      "benchmark_category": "conflicting",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 20,
+      "priority_tier": "ROUTINE",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0103,
+      "relevant_decision_factors": [
+        "MEDIUM severity (+20)",
+        "SLA deadline in 72.0h (+0)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (85.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_11",
+      "benchmark_category": "conflicting",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0017,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_11",
+      "benchmark_category": "conflicting",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0013,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_11",
+      "benchmark_category": "conflicting",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0031,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_11",
+      "benchmark_category": "conflicting",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0089,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 24h (18.0h remaining) (+10)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (74.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_12",
+      "benchmark_category": "conflicting",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0017,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_12",
+      "benchmark_category": "conflicting",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_12",
+      "benchmark_category": "conflicting",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0032,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_12",
+      "benchmark_category": "conflicting",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0093,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 24h (18.0h remaining) (+10)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (80.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_13",
+      "benchmark_category": "conflicting",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0016,
+      "relevant_decision_factors": [
+        "Unimodal text severity: HIGH (+30)",
+        "SLA urgency (+10)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_13",
+      "benchmark_category": "conflicting",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_13",
+      "benchmark_category": "conflicting",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 45,
+      "priority_tier": "STANDARD",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0041,
+      "relevant_decision_factors": [
+        "Text severity: HIGH (+30)",
+        "SLA urgency (+10)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_13",
+      "benchmark_category": "conflicting",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 40,
+      "priority_tier": "STANDARD",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0085,
+      "relevant_decision_factors": [
+        "HIGH severity (+30)",
+        "SLA deadline within 24h (18.0h remaining) (+10)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (78.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_14",
+      "benchmark_category": "conflicting",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0014,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_14",
+      "benchmark_category": "conflicting",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0013,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_14",
+      "benchmark_category": "conflicting",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0028,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_14",
+      "benchmark_category": "conflicting",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0097,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (75.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_15",
+      "benchmark_category": "conflicting",
+      "condition": "TEXT_ONLY",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0013,
+      "relevant_decision_factors": [
+        "Unimodal text severity: CRITICAL (+40)",
+        "SLA urgency (+20)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_15",
+      "benchmark_category": "conflicting",
+      "condition": "MULTIMODAL",
+      "state": "UNASSESSED",
+      "evidence_status": "UNASSESSED",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0013,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Raw visual detection count: 1 (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_15",
+      "benchmark_category": "conflicting",
+      "condition": "FUSION",
+      "state": "UNASSESSED",
+      "evidence_status": "SUFFICIENT",
+      "priority_score": 65,
+      "priority_tier": "HIGH",
+      "explanation_available": false,
+      "provenance_available": false,
+      "decision_latency_ms": 0.0028,
+      "relevant_decision_factors": [
+        "Text severity: CRITICAL (+40)",
+        "SLA urgency (+20)",
+        "Fusion agreement: strong (+5)"
+      ]
+    },
+    {
+      "scenario_id": "SCEN_CNF_15",
+      "benchmark_category": "conflicting",
+      "condition": "SYNAPSEOS_FULL",
+      "state": "NEW_ISSUE",
+      "evidence_status": "PARTIALLY_SUFFICIENT",
+      "priority_score": 60,
+      "priority_tier": "HIGH",
+      "explanation_available": true,
+      "provenance_available": true,
+      "decision_latency_ms": 0.0097,
+      "relevant_decision_factors": [
+        "CRITICAL severity (+40)",
+        "SLA deadline within 2h (1.5h remaining) (+20)",
+        "State: NEW_ISSUE (+0)",
+        "Room health adequate (70.0) (+0)",
+        "Evidence is partially sufficient"
+      ]
+    }
+  ]
+}

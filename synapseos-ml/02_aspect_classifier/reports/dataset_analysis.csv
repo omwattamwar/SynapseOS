@@ -1,0 +1,2 @@
+Total Samples,Null Text Rows,Duplicate Complaint Texts,Average Complaint Length (words),Median Complaint Length (words),Label Cardinality (avg labels/sample),Label Density,Single-Label Complaints (%),Multi-Label Complaints (%)
+332,0,5,18.23,14.0,1.864,0.0888,43.07,56.93
